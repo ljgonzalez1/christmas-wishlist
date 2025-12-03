@@ -14,7 +14,7 @@ import { normalizeUserName, areNamesEqual } from "@/lib/utils/normalize";
 import { VALID_PASSWORDS, SECURITY_CONFIG, STAR_CONFIG } from "@/lib/config";
 import { StarryBackground } from "@/components/StarryBackground";
 
-// Dummy data - usuarios existentes
+// Usuarios iniciales "seed" para poblar la API si está vacía
 const EXISTING_USERS = [
   "María García",
   "Juan Pérez",
@@ -23,20 +23,41 @@ const EXISTING_USERS = [
   "Sofia Rodríguez"
 ];
 
+// Base URL de la API FastAPI
+const API_BASE = "http://localhost:8000/api/v1";
+
+// Tipo de usuario según la respuesta de la API
+type ApiUser = {
+  id: number;
+  name: string;
+};
+
+// Clave para guardar el usuario actual en localStorage
+const CURRENT_USER_KEY = "navidad.currentUser";
+
 const Auth = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
+
+  // Estado de autenticación / formularios
   const [newUserName, setNewUserName] = useState("");
   const [newUserPassword, setNewUserPassword] = useState("");
-  const [selectedUser, setSelectedUser] = useState("");
+  const [selectedUser, setSelectedUser] = useState(""); // aquí guardaremos el ID del usuario (en string)
   const [existingUserPassword, setExistingUserPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+
+  // Estado de bloqueo por intentos (solo frontend)
   const [isLocked, setIsLocked] = useState(false);
   const [remainingTime, setRemainingTime] = useState(0);
 
+  // Usuarios cargados desde la API
+  const [users, setUsers] = useState<ApiUser[]>([]);
+  const [isLoadingUsers, setIsLoadingUsers] = useState(false);
+
+  // ---------------------------------------------------------------------------
   // Inicializar localStorage y verificar estado de bloqueo
+  // ---------------------------------------------------------------------------
   useEffect(() => {
-    // Inicializar variables si no existen
     if (localStorage.getItem("locked") === null) {
       localStorage.setItem("locked", "false");
     }
@@ -44,7 +65,6 @@ const Auth = () => {
       localStorage.setItem("attempts", "0");
     }
 
-    // Verificar si está bloqueado
     const locked = localStorage.getItem("locked") === "true";
     const lockTime = localStorage.getItem("lockTime");
 
@@ -56,7 +76,6 @@ const Auth = () => {
         setIsLocked(true);
         setRemainingTime(Math.ceil(timeRemaining / 1000));
       } else {
-        // Timeout pasado, desbloquear
         localStorage.setItem("locked", "false");
         localStorage.setItem("attempts", "0");
         setIsLocked(false);
@@ -64,7 +83,9 @@ const Auth = () => {
     }
   }, []);
 
-  // Timer para actualizar el tiempo restante
+  // ---------------------------------------------------------------------------
+  // Timer para actualizar el tiempo restante de bloqueo
+  // ---------------------------------------------------------------------------
   useEffect(() => {
     if (!isLocked) return;
 
@@ -88,8 +109,74 @@ const Auth = () => {
     return () => clearInterval(interval);
   }, [isLocked]);
 
+  // ---------------------------------------------------------------------------
+  // Cargar usuarios desde la API y, si está vacía, sembrar EXISTING_USERS
+  // ---------------------------------------------------------------------------
+  useEffect(() => {
+    const loadUsers = async () => {
+      setIsLoadingUsers(true);
+      try {
+        const res = await fetch(`${API_BASE}/users`);
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+
+        const data = (await res.json()) as ApiUser[];
+
+        if (data.length === 0) {
+          // La "BD" en memoria está vacía -> crear los usuarios por defecto
+          const createdUsers: ApiUser[] = [];
+
+          for (const name of EXISTING_USERS) {
+            try {
+              const createRes = await fetch(`${API_BASE}/users/new`, {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                },
+                body: JSON.stringify({ name }),
+              });
+
+              if (!createRes.ok) {
+                // Si hay conflicto (usuario ya existe) o error, lo ignoramos en este contexto
+                continue;
+              }
+
+              const body = await createRes.json();
+              if (body?.success && typeof body.id === "number") {
+                createdUsers.push({
+                  id: body.id,
+                  name: body.name ?? name,
+                });
+              }
+            } catch {
+              // Ignoramos errores individuales de creación; no son críticos para esta pantalla
+            }
+          }
+
+          setUsers(createdUsers);
+        } else {
+          setUsers(data);
+        }
+      } catch (error) {
+        console.error(error);
+        toast({
+          title: show(TEXT.AUTH.TOAST.ERROR_TITLE),
+          description: "No se pudieron cargar los usuarios. Revisa que la API esté disponible.",
+          variant: "destructive",
+        });
+      } finally {
+        setIsLoadingUsers(false);
+      }
+    };
+
+    loadUsers();
+  }, [toast]);
+
+  // ---------------------------------------------------------------------------
+  // Validación de contraseña (solo frontend, inseguro a propósito)
+  // ---------------------------------------------------------------------------
   const validatePassword = (password: string): boolean => {
-    // Verificar si está bloqueado
     const locked = localStorage.getItem("locked") === "true";
     const lockTime = localStorage.getItem("lockTime");
 
@@ -97,7 +184,9 @@ const Auth = () => {
       const timePassed = Date.now() - parseInt(lockTime);
 
       if (timePassed < SECURITY_CONFIG.LOCKOUT_DURATION_MS) {
-        const minutesRemaining = Math.ceil((SECURITY_CONFIG.LOCKOUT_DURATION_MS - timePassed) / 1000 / 60);
+        const minutesRemaining = Math.ceil(
+          (SECURITY_CONFIG.LOCKOUT_DURATION_MS - timePassed) / 1000 / 60
+        );
         toast({
           title: show(TEXT.AUTH.SECURITY.LOCKED_TITLE),
           description: show(TEXT.AUTH.SECURITY.LOCKED_MESSAGE, minutesRemaining),
@@ -105,26 +194,22 @@ const Auth = () => {
         });
         return false;
       } else {
-        // Timeout pasado, desbloquear
         localStorage.setItem("locked", "false");
         localStorage.setItem("attempts", "0");
         setIsLocked(false);
       }
     }
 
-    // Validar contraseña (case insensitive)
     const isValid = VALID_PASSWORDS.some(
       validPass => validPass.toLowerCase() === password.trim().toLowerCase()
     );
 
     if (!isValid) {
-      // Incrementar intentos fallidos
       const currentAttempts = parseInt(localStorage.getItem("attempts") || "0");
       const newAttempts = currentAttempts + 1;
       localStorage.setItem("attempts", newAttempts.toString());
 
       if (newAttempts >= SECURITY_CONFIG.MAX_ATTEMPTS) {
-        // Bloquear
         localStorage.setItem("locked", "true");
         localStorage.setItem("lockTime", Date.now().toString());
         setIsLocked(true);
@@ -136,18 +221,23 @@ const Auth = () => {
       } else {
         toast({
           title: show(TEXT.AUTH.SECURITY.PASSWORD_INCORRECT_TITLE),
-          description: show(TEXT.AUTH.SECURITY.PASSWORD_INCORRECT_MESSAGE, SECURITY_CONFIG.MAX_ATTEMPTS - newAttempts),
+          description: show(
+            TEXT.AUTH.SECURITY.PASSWORD_INCORRECT_MESSAGE,
+            SECURITY_CONFIG.MAX_ATTEMPTS - newAttempts
+          ),
           variant: "destructive",
         });
       }
       return false;
     }
 
-    // Contraseña correcta, resetear intentos
     localStorage.setItem("attempts", "0");
     return true;
   };
 
+  // ---------------------------------------------------------------------------
+  // Crear usuario nuevo -> POST /users/new
+  // ---------------------------------------------------------------------------
   const handleNewUser = async () => {
     if (!newUserName.trim()) {
       toast({
@@ -167,14 +257,13 @@ const Auth = () => {
       return;
     }
 
-    // Validar contraseña
     if (!validatePassword(newUserPassword)) {
       return;
     }
 
-    // Validar si el nombre ya existe usando normalización
-    const userExists = EXISTING_USERS.some(existingUser =>
-      areNamesEqual(existingUser, newUserName)
+    // Verificar si ya existe un usuario con ese nombre, usando la lista de la API
+    const userExists = users.some(user =>
+      areNamesEqual(user.name, newUserName)
     );
 
     if (userExists) {
@@ -188,19 +277,71 @@ const Auth = () => {
 
     setIsLoading(true);
 
-    // Simular llamada API POST
-    await new Promise(resolve => setTimeout(resolve, 1000));
+    try {
+      const res = await fetch(`${API_BASE}/users/new`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ name: newUserName.trim() }),
+      });
 
-    toast({
-      title: show(TEXT.AUTH.TOAST.WELCOME_NEW_TITLE),
-      description: show(TEXT.AUTH.TOAST.WELCOME_NEW_MESSAGE, newUserName),
-    });
+      const body = await res.json().catch(() => null as any);
 
-    setIsLoading(false);
-    navigate("/dashboard");
+      if (!res.ok || !body?.success || typeof body.id !== "number") {
+        const message =
+          body?.details ||
+          body?.error ||
+          body?.detail ||
+          "No se pudo crear el usuario. Intenta nuevamente.";
+        throw new Error(message);
+      }
+
+      const createdUser: ApiUser = {
+        id: body.id,
+        name: body.name ?? newUserName.trim(),
+      };
+
+      // Actualizar lista en memoria
+      setUsers(prev => [...prev, createdUser]);
+
+      // Guardar usuario "logueado" en localStorage (frontend-only)
+      localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(createdUser));
+
+      toast({
+        title: show(TEXT.AUTH.TOAST.WELCOME_NEW_TITLE),
+        description: show(TEXT.AUTH.TOAST.WELCOME_NEW_MESSAGE, createdUser.name),
+      });
+
+      navigate("/dashboard");
+    } catch (error) {
+      console.error(error);
+      toast({
+        title: show(TEXT.AUTH.TOAST.ERROR_TITLE),
+        description:
+          error instanceof Error
+            ? error.message
+            : "No se pudo crear el usuario. Intenta nuevamente.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsLoading(false);
+    }
   };
 
+  // ---------------------------------------------------------------------------
+  // Usuario existente -> selecciona desde los usuarios de la API
+  // ---------------------------------------------------------------------------
   const handleExistingUser = async () => {
+    if (users.length === 0) {
+      toast({
+        title: show(TEXT.AUTH.TOAST.ERROR_TITLE),
+        description: "No hay usuarios registrados todavía. Crea uno nuevo primero.",
+        variant: "destructive",
+      });
+      return;
+    }
+
     if (!selectedUser) {
       toast({
         title: show(TEXT.AUTH.TOAST.ERROR_TITLE),
@@ -219,25 +360,41 @@ const Auth = () => {
       return;
     }
 
-    // Validar contraseña
     if (!validatePassword(existingUserPassword)) {
+      return;
+    }
+
+    const user = users.find(u => String(u.id) === selectedUser);
+
+    if (!user) {
+      toast({
+        title: show(TEXT.AUTH.TOAST.ERROR_TITLE),
+        description: "El usuario seleccionado no existe en la API.",
+        variant: "destructive",
+      });
       return;
     }
 
     setIsLoading(true);
 
-    // Simular llamada API GET
-    await new Promise(resolve => setTimeout(resolve, 1000));
+    try {
+      // Guardamos el usuario actual en localStorage, sin token ni nada (inseguro a propósito)
+      localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(user));
 
-    toast({
-      title: show(TEXT.AUTH.TOAST.WELCOME_BACK_TITLE),
-      description: show(TEXT.AUTH.TOAST.WELCOME_BACK_MESSAGE, selectedUser),
-    });
+      toast({
+        title: show(TEXT.AUTH.TOAST.WELCOME_BACK_TITLE),
+        description: show(TEXT.AUTH.TOAST.WELCOME_BACK_MESSAGE, user.name),
+      });
 
-    setIsLoading(false);
-    navigate("/dashboard");
+      navigate("/dashboard");
+    } finally {
+      setIsLoading(false);
+    }
   };
 
+  // ---------------------------------------------------------------------------
+  // Render
+  // ---------------------------------------------------------------------------
   return (
     <div className="min-h-screen relative overflow-hidden flex items-center justify-center p-4">
       {/* Skip to main content link for accessibility */}
@@ -306,7 +463,10 @@ const Auth = () => {
                   >
                     <Lock className="w-4 h-4 text-destructive" aria-hidden="true" />
                     <p className="text-xs text-destructive">
-                      {show(TEXT.AUTH.SECURITY.LOCKED_COUNTDOWN_LABEL, { minutes: Math.floor(remainingTime / 60), seconds: remainingTime % 60 })}
+                      {show(
+                        TEXT.AUTH.SECURITY.LOCKED_COUNTDOWN_LABEL,
+                        { minutes: Math.floor(remainingTime / 60), seconds: remainingTime % 60 }
+                      )}
                     </p>
                   </div>
                 )}
@@ -368,7 +528,10 @@ const Auth = () => {
                   >
                     <Lock className="w-4 h-4 text-destructive" aria-hidden="true" />
                     <p className="text-xs text-destructive">
-                      {show(TEXT.AUTH.SECURITY.LOCKED_COUNTDOWN_LABEL, { minutes: Math.floor(remainingTime / 60), seconds: remainingTime % 60 })}
+                      {show(
+                        TEXT.AUTH.SECURITY.LOCKED_COUNTDOWN_LABEL,
+                        { minutes: Math.floor(remainingTime / 60), seconds: remainingTime % 60 }
+                      )}
                     </p>
                   </div>
                 )}
@@ -377,20 +540,38 @@ const Auth = () => {
                     {show(TEXT.AUTH.EXISTING_USER.SELECT_LABEL)}
                     <span className="sr-only">{TEXT.ACCESSIBILITY.REQUIRED_FIELD}</span>
                   </Label>
-                  <Select value={selectedUser} onValueChange={setSelectedUser} disabled={isLocked}>
-                    <SelectTrigger id="user-select" aria-required="true" aria-describedby="user-select-help">
-                      <SelectValue placeholder={show(TEXT.AUTH.EXISTING_USER.SELECT_PLACEHOLDER)} />
+                  <Select
+                    value={selectedUser}
+                    onValueChange={setSelectedUser}
+                    disabled={isLocked || isLoadingUsers || users.length === 0}
+                  >
+                    <SelectTrigger
+                      id="user-select"
+                      aria-required="true"
+                      aria-describedby="user-select-help"
+                    >
+                      <SelectValue
+                        placeholder={
+                          isLoadingUsers
+                            ? "Cargando usuarios..."
+                            : show(TEXT.AUTH.EXISTING_USER.SELECT_PLACEHOLDER)
+                        }
+                      />
                     </SelectTrigger>
                     <SelectContent className="bg-popover">
-                      {EXISTING_USERS.map((user) => (
-                        <SelectItem key={user} value={user}>
-                          {user}
+                      {users.map((user) => (
+                        <SelectItem key={user.id} value={String(user.id)}>
+                          {user.name}
                         </SelectItem>
                       ))}
                     </SelectContent>
                   </Select>
                   <p id="user-select-help" className="text-xs text-muted-foreground">
-                    {show(TEXT.AUTH.EXISTING_USER.SELECT_HELP)}
+                    {isLoadingUsers
+                      ? "Cargando usuarios desde la API…"
+                      : users.length === 0
+                        ? "No hay usuarios registrados todavía. Crea uno nuevo primero."
+                        : show(TEXT.AUTH.EXISTING_USER.SELECT_HELP)}
                   </p>
                 </div>
                 <div className="space-y-2">
