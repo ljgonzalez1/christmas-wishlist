@@ -382,6 +382,30 @@ def get_gift_image(gift_id: int):
     return GiftImageResponse(id=gift.id, image_webp_base64=gift.image_webp_base64)
 
 
+@app.delete(f"{API_PREFIX}/users/{{uid}}")
+def delete_user(uid: int):
+    """
+    Borra un usuario por UID.
+    (Opcional: aquí podrías también borrar sus gifts asociados).
+    """
+    user = users.pop(uid, None)
+    if user is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="User not found",
+        )
+
+    # Opcional: limpiar regalos del usuario
+    # for gift_id, gift in list(gifts.items()):
+    #     if gift.uid == uid or gift.taken_by_uid == uid:
+    #         del gifts[gift_id]
+    #
+    # for eg_id, eg in list(external_gifts.items()):
+    #     if eg.uid == uid:
+    #         del external_gifts[eg_id]
+
+    return {"success": True, "deleted_user_id": uid}
+
 @app.patch(f"{API_PREFIX}/gifts/{{gift_id}}", response_model=GiftOut)
 def update_gift(gift_id: int, payload: GiftUpdate):
     """

@@ -10,52 +10,40 @@ import { useToast } from "@/hooks/use-toast";
 import { Gift, UserPlus, LogIn, Lock } from "lucide-react";
 import christmasHero from "@/assets/christmas-hero.jpg";
 import { TEXT, show } from "@/lib/text";
-import { normalizeUserName, areNamesEqual } from "@/lib/utils/normalize";
+import { areNamesEqual } from "@/lib/utils/normalize";
 import { VALID_PASSWORDS, SECURITY_CONFIG, STAR_CONFIG } from "@/lib/config";
 import { StarryBackground } from "@/components/StarryBackground";
 
-// Usuarios iniciales "seed" para poblar la API si está vacía
-const EXISTING_USERS = [
-  "María García",
-  "Juan Pérez",
-  "Ana Martínez",
-  "Carlos López",
-  "Sofia Rodríguez"
-];
-
-// Base URL de la API FastAPI
 const API_BASE = "http://localhost:8000/api/v1";
 
-// Tipo de usuario según la respuesta de la API
 type ApiUser = {
   id: number;
   name: string;
 };
 
-// Clave para guardar el usuario actual en localStorage
 const CURRENT_USER_KEY = "navidad.currentUser";
 
 const Auth = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
 
-  // Estado de autenticación / formularios
+  // Estado de formularios
   const [newUserName, setNewUserName] = useState("");
   const [newUserPassword, setNewUserPassword] = useState("");
-  const [selectedUser, setSelectedUser] = useState(""); // aquí guardaremos el ID del usuario (en string)
+  const [selectedUser, setSelectedUser] = useState(""); // id de usuario como string
   const [existingUserPassword, setExistingUserPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
-  // Estado de bloqueo por intentos (solo frontend)
+  // Estado de bloqueo
   const [isLocked, setIsLocked] = useState(false);
   const [remainingTime, setRemainingTime] = useState(0);
 
-  // Usuarios cargados desde la API
+  // Usuarios desde API
   const [users, setUsers] = useState<ApiUser[]>([]);
   const [isLoadingUsers, setIsLoadingUsers] = useState(false);
 
   // ---------------------------------------------------------------------------
-  // Inicializar localStorage y verificar estado de bloqueo
+  // Inicializar localStorage y estado de bloqueo
   // ---------------------------------------------------------------------------
   useEffect(() => {
     if (localStorage.getItem("locked") === null) {
@@ -84,7 +72,7 @@ const Auth = () => {
   }, []);
 
   // ---------------------------------------------------------------------------
-  // Timer para actualizar el tiempo restante de bloqueo
+  // Timer de cuenta regresiva de bloqueo
   // ---------------------------------------------------------------------------
   useEffect(() => {
     if (!isLocked) return;
@@ -110,7 +98,7 @@ const Auth = () => {
   }, [isLocked]);
 
   // ---------------------------------------------------------------------------
-  // Cargar usuarios desde la API y, si está vacía, sembrar EXISTING_USERS
+  // Cargar usuarios reales desde la API
   // ---------------------------------------------------------------------------
   useEffect(() => {
     const loadUsers = async () => {
@@ -120,44 +108,8 @@ const Auth = () => {
         if (!res.ok) {
           throw new Error(`HTTP ${res.status}`);
         }
-
         const data = (await res.json()) as ApiUser[];
-
-        if (data.length === 0) {
-          // La "BD" en memoria está vacía -> crear los usuarios por defecto
-          const createdUsers: ApiUser[] = [];
-
-          for (const name of EXISTING_USERS) {
-            try {
-              const createRes = await fetch(`${API_BASE}/users/new`, {
-                method: "POST",
-                headers: {
-                  "Content-Type": "application/json",
-                },
-                body: JSON.stringify({ name }),
-              });
-
-              if (!createRes.ok) {
-                // Si hay conflicto (usuario ya existe) o error, lo ignoramos en este contexto
-                continue;
-              }
-
-              const body = await createRes.json();
-              if (body?.success && typeof body.id === "number") {
-                createdUsers.push({
-                  id: body.id,
-                  name: body.name ?? name,
-                });
-              }
-            } catch {
-              // Ignoramos errores individuales de creación; no son críticos para esta pantalla
-            }
-          }
-
-          setUsers(createdUsers);
-        } else {
-          setUsers(data);
-        }
+        setUsers(data);
       } catch (error) {
         console.error(error);
         toast({
@@ -174,7 +126,7 @@ const Auth = () => {
   }, [toast]);
 
   // ---------------------------------------------------------------------------
-  // Validación de contraseña (solo frontend, inseguro a propósito)
+  // Validación de contraseña (lógica local, insegura a propósito)
   // ---------------------------------------------------------------------------
   const validatePassword = (password: string): boolean => {
     const locked = localStorage.getItem("locked") === "true";
@@ -261,7 +213,7 @@ const Auth = () => {
       return;
     }
 
-    // Verificar si ya existe un usuario con ese nombre, usando la lista de la API
+    // Validar si el nombre ya existe según los usuarios reales de la API
     const userExists = users.some(user =>
       areNamesEqual(user.name, newUserName)
     );
@@ -302,10 +254,8 @@ const Auth = () => {
         name: body.name ?? newUserName.trim(),
       };
 
-      // Actualizar lista en memoria
       setUsers(prev => [...prev, createdUser]);
 
-      // Guardar usuario "logueado" en localStorage (frontend-only)
       localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(createdUser));
 
       toast({
@@ -330,7 +280,7 @@ const Auth = () => {
   };
 
   // ---------------------------------------------------------------------------
-  // Usuario existente -> selecciona desde los usuarios de la API
+  // Usuario existente -> iniciar sesión usando usuarios reales de la API
   // ---------------------------------------------------------------------------
   const handleExistingUser = async () => {
     if (users.length === 0) {
@@ -378,7 +328,7 @@ const Auth = () => {
     setIsLoading(true);
 
     try {
-      // Guardamos el usuario actual en localStorage, sin token ni nada (inseguro a propósito)
+      // Persistimos usuario actual solo en frontend (sin tokens, inseguro a propósito)
       localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(user));
 
       toast({
@@ -554,7 +504,9 @@ const Auth = () => {
                         placeholder={
                           isLoadingUsers
                             ? "Cargando usuarios..."
-                            : show(TEXT.AUTH.EXISTING_USER.SELECT_PLACEHOLDER)
+                            : users.length === 0
+                              ? "No hay usuarios registrados. Crea uno nuevo."
+                              : show(TEXT.AUTH.EXISTING_USER.SELECT_PLACEHOLDER)
                         }
                       />
                     </SelectTrigger>
