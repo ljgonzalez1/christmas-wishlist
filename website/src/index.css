@@ -1,0 +1,250 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here.
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 98%;
+    --foreground: 145 63% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 145 63% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 145 63% 12%;
+
+    --primary: 355 78% 56%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 145 63% 42%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 145 20% 95%;
+    --muted-foreground: 145 20% 45%;
+
+    --accent: 43 96% 56%;
+    --accent-foreground: 145 63% 12%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 145 20% 88%;
+    --input: 145 20% 88%;
+    --ring: 355 78% 56%;
+
+    --radius: 0.75rem;
+
+    /* Christmas theme colors */
+    --christmas-red: 355 78% 56%;
+    --christmas-green: 145 63% 42%;
+    --christmas-green-dark: 145 63% 32%;
+    --christmas-gold: 48 100% 67%;
+    --christmas-snow: 0 0% 98%;
+
+    /* Gradients */
+    --gradient-christmas: linear-gradient(135deg, hsl(var(--christmas-red)) 0%, hsl(var(--christmas-green)) 100%);
+    --gradient-festive: linear-gradient(180deg, hsl(var(--christmas-green-dark)) 0%, hsl(var(--christmas-green)) 100%);
+
+    /* Shadows */
+    --shadow-christmas: 0 10px 40px -10px hsl(var(--christmas-red) / 0.4);
+    --shadow-glow: 0 0 30px hsl(var(--christmas-gold) / 0.3);
+
+    /* Animation */
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 145 63% 8%;
+    --foreground: 0 0% 98%;
+
+    --card: 145 63% 12%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 145 63% 12%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 355 78% 56%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 145 63% 42%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 145 30% 20%;
+    --muted-foreground: 145 20% 65%;
+
+    --accent: 43 96% 56%;
+    --accent-foreground: 145 63% 12%;
+
+    --destructive: 0 62.8% 40%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 145 30% 25%;
+    --input: 145 30% 25%;
+    --ring: 355 78% 56%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Mountains of Christmas', cursive;
+  }
+
+  /* Accessibility: Focus styles */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+
+  /* Accessibility: Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* Accessibility: Screen reader only class */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  .sr-only:focus,
+  .sr-only.focus\:not-sr-only:focus {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: 0;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+  }
+
+  /* High contrast mode support */
+  @media (prefers-contrast: high) {
+    :root {
+      --border: 0 0% 20%;
+      --ring: 0 0% 0%;
+    }
+  }
+}
+
+@layer utilities {
+  .text-gradient-christmas {
+    @apply bg-gradient-to-r from-[hsl(var(--christmas-red))] to-[hsl(var(--christmas-green))] bg-clip-text text-transparent;
+  }
+
+  .bg-gradient-christmas {
+    background: var(--gradient-christmas);
+  }
+
+  .bg-gradient-festive {
+    background: var(--gradient-festive);
+  }
+
+  .shadow-christmas {
+    box-shadow: var(--shadow-christmas);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  @keyframes snowfall {
+    0% {
+      transform: translateY(-10vh) translateX(0);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(100vh) translateX(10vw);
+      opacity: 0.3;
+    }
+  }
+
+  @keyframes sparkle {
+    0%, 100% {
+      opacity: 0;
+      transform: scale(0);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .animate-snowfall {
+    animation: snowfall 10s linear infinite;
+  }
+
+  .animate-sparkle {
+    animation: sparkle 2s ease-in-out infinite;
+  }
+
+  @keyframes particle-burst {
+    0% {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1;
+    }
+    100% {
+      transform: translate(
+          calc(-50% + var(--particle-x)),
+          calc(-50% + var(--particle-y))
+      ) scale(0);
+      opacity: 0;
+    }
+  }
+
+  .animate-particle {
+    animation: particle-burst 1s ease-out forwards;
+  }
+}
