@@ -1,6 +1,7 @@
 from typing import Optional, List, Dict
 from fastapi import FastAPI, HTTPException, status, Query
 from fastapi.responses import JSONResponse
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, HttpUrl
 import random
 
@@ -15,6 +16,18 @@ app = FastAPI(
 )
 
 API_PREFIX = "/api/v1"
+
+# -------------------------------------------------------------------
+# CORS - abierto para desarrollo
+# -------------------------------------------------------------------
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],      # en desarrollo, acceso desde cualquier origen
+    allow_credentials=False,  # debe ser False si allow_origins=["*"]
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 # -------------------------------------------------------------------
 # Modelos Pydantic (requests / responses)
@@ -430,7 +443,6 @@ def delete_gift(gift_id: int):
 
 
 # Asignar / liberar quién regala un gift -----------------------------
-# (usando las rutas que propusiste)
 
 
 @app.get(f"{API_PREFIX}/gift/gift")
@@ -440,8 +452,6 @@ def take_gift(
 ):
     """
     Asigna que 'giver_uid' va a regalar el gift 'gift_id'.
-
-    NOTA: Es un GET con efecto de escritura porque así se definió la ruta.
     """
     gift = get_gift_or_404(gift_id)
 
