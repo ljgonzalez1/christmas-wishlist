@@ -408,7 +408,7 @@ def create_user(payload: UserCreate, db: Session = Depends(get_db)):
     )
 
 
-@app.patch(f"{API_PREFIX}/users/{uid}/budget")
+@app.patch(f"{API_PREFIX}/users/{{uid}}/budget")
 def patch_user_budget(uid: int, payload: UserBudgetPatch, db: Session = Depends(get_db)):
     """
     Actualiza el presupuesto de un usuario.
@@ -515,7 +515,7 @@ def list_gifts(db: Session = Depends(get_db)):
     ]
 
 
-@app.get(f"{API_PREFIX}/gifts/{gift_id}/image", response_model=GiftImageResponse)
+@app.get(f"{API_PREFIX}/gifts/{{gift_id}}/image", response_model=GiftImageResponse)
 def get_gift_image(gift_id: int, db: Session = Depends(get_db)):
     """
     Devuelve la imagen (webp en base64) de un gift específico.
@@ -529,7 +529,7 @@ def get_gift_image(gift_id: int, db: Session = Depends(get_db)):
     return GiftImageResponse(id=gift.id, image_webp_base64=gift.image_webp_base64)
 
 
-@app.patch(f"{API_PREFIX}/gifts/{gift_id}", response_model=GiftOut)
+@app.patch(f"{API_PREFIX}/gifts/{{gift_id}}", response_model=GiftOut)
 def update_gift(gift_id: int, payload: GiftUpdate, db: Session = Depends(get_db)):
     """
     Edita parámetros de un gift.
@@ -574,7 +574,7 @@ def update_gift(gift_id: int, payload: GiftUpdate, db: Session = Depends(get_db)
     )
 
 
-@app.delete(f"{API_PREFIX}/gifts/{gift_id}")
+@app.delete(f"{API_PREFIX}/gifts/{{gift_id}}")
 def delete_gift(gift_id: int, db: Session = Depends(get_db)):
     """
     Borra un gift, sólo si nadie lo ha tomado.
@@ -644,7 +644,7 @@ def take_gift(
     }
 
 
-@app.delete(f"{API_PREFIX}/gift/gift/{gift_id}")
+@app.delete(f"{API_PREFIX}/gift/gift/{{gift_id}}")
 def release_gift(gift_id: int, db: Session = Depends(get_db)):
     """
     Libera un gift: deja de estar tomado (no lo borra).
@@ -748,7 +748,7 @@ def list_external_gifts(db: Session = Depends(get_db)):
     ]
 
 
-@app.delete(f"{API_PREFIX}/external/{external_gift_id}")
+@app.delete(f"{API_PREFIX}/external/{{external_gift_id}}")
 def delete_external_gift(external_gift_id: int, db: Session = Depends(get_db)):
     """
     Borra un regalo externo.
@@ -760,7 +760,7 @@ def delete_external_gift(external_gift_id: int, db: Session = Depends(get_db)):
 
 
 @app.patch(
-    f"{API_PREFIX}/external/{external_gift_id}",
+    f"{API_PREFIX}/external/{{external_gift_id}}",
     response_model=ExternalGiftOut,
 )
 def update_external_gift(
