@@ -1,9 +1,27 @@
-from typing import Optional, List, Dict
-from fastapi import FastAPI, HTTPException, status, Query
+from typing import Optional, List
+import os
+import random
+
+from fastapi import FastAPI, HTTPException, status, Query, Depends
 from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, HttpUrl
-import random
+
+from sqlalchemy import (
+    create_engine,
+    Column,
+    Integer,
+    String,
+    Text,
+    ForeignKey,
+)
+from sqlalchemy.orm import (
+    declarative_base,
+    relationship,
+    sessionmaker,
+    Session,
+)
+
 
 # -------------------------------------------------------------------
 # Configuración principal de la app
@@ -30,6 +48,87 @@ app.add_middleware(
 )
 
 # -------------------------------------------------------------------
+# Configuración SQLAlchemy / PostgreSQL
+# -------------------------------------------------------------------
+
+POSTGRES_USER = "postgres_usr"
+POSTGRES_PASSWORD = "postgresql_pass"
+POSTGRES_DB = "postgresql_db"
+POSTGRES_HOST = "127.0.0.1"
+POSTGRES_PORT = 5432
+
+DATABASE_URL = (
+    f"postgresql+psycopg2://{POSTGRES_USER}:{POSTGRES_PASSWORD}"
+    f"@{POSTGRES_HOST}:{POSTGRES_PORT}/{POSTGRES_DB}"
+)
+
+engine = create_engine(DATABASE_URL, future=True)
+SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False, future=True)
+Base = declarative_base()
+
+# -------------------------------------------------------------------
+# Modelos ORM (SQLAlchemy)
+# -------------------------------------------------------------------
+
+class User(Base):
+    __tablename__ = "users"
+
+    id = Column(Integer, primary_key=True, index=True)  # UID en rango 1532–159622
+    name = Column(String(200), nullable=False, unique=True, index=True)
+    budget = Column(Integer, nullable=False, default=0)
+
+    gifts = relationship(
+        "Gift",
+        back_populates="user",
+        cascade="all, delete-orphan",
+        foreign_keys="Gift.uid",
+    )
+    external_gifts = relationship(
+        "ExternalGift",
+        back_populates="user",
+        cascade="all, delete-orphan",
+        foreign_keys="ExternalGift.uid",
+    )
+
+
+class Gift(Base):
+    __tablename__ = "gifts"
+
+    id = Column(Integer, primary_key=True, index=True)
+    uid = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    name = Column(String(200), nullable=False)
+    location = Column(String(300), nullable=True)
+    link = Column(String, nullable=True)
+    image_webp_base64 = Column(Text, nullable=True)
+    description = Column(Text, nullable=True)
+    price = Column(Integer, nullable=True)
+    taken_by_uid = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+
+    user = relationship("User", foreign_keys=[uid], back_populates="gifts")
+    taken_by = relationship("User", foreign_keys=[taken_by_uid])
+
+
+class ExternalGift(Base):
+    __tablename__ = "external_gifts"
+
+    id = Column(Integer, primary_key=True, index=True)
+    uid = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    recipient = Column(String(200), nullable=False)
+    name = Column(String(200), nullable=False)
+    location = Column(String(300), nullable=True)
+    link = Column(String, nullable=True)
+    image_webp_base64 = Column(Text, nullable=True)
+    description = Column(Text, nullable=True)
+    price = Column(Integer, nullable=True)
+
+    user = relationship("User", foreign_keys=[uid], back_populates="external_gifts")
+
+
+# Crea las tablas en la base de datos (en desarrollo)
+Base.metadata.create_all(bind=engine)
+
+
+# -------------------------------------------------------------------
 # Modelos Pydantic (requests / responses)
 # -------------------------------------------------------------------
 
@@ -50,6 +149,9 @@ class UserOut(BaseModel):
     id: int
     name: str
     budget: int = 0
+
+    class Config:
+        from_attributes = True
 
 
 class UserBudgetPatch(BaseModel):
@@ -75,7 +177,7 @@ class GiftCreate(BaseModel):
     link: Optional[HttpUrl] = None
     image_webp_base64: Optional[str] = Field(
         None,
-        description="Imagen en formato 'data:image/webp;base64,AAAA...'"
+        description="Imagen en formato 'data:image/webp;base64,AAAA...'",
     )
     description: Optional[str] = None
     price: Optional[int] = Field(None, ge=0)
@@ -103,6 +205,9 @@ class GiftOut(BaseModel):
         description="UID de quien va a regalar este gift, si aplica",
     )
 
+    class Config:
+        from_attributes = True
+
 
 class GiftImageResponse(BaseModel):
     id: int
@@ -117,7 +222,7 @@ class ExternalGiftCreate(BaseModel):
     link: Optional[HttpUrl] = None
     image_webp_base64: Optional[str] = Field(
         None,
-        description="Imagen en formato 'data:image/webp;base64,AAAA...'"
+        description="Imagen en formato 'data:image/webp;base64,AAAA...'",
     )
     description: Optional[str] = None
     price: Optional[int] = Field(None, ge=0)
@@ -144,63 +249,40 @@ class ExternalGiftOut(BaseModel):
     description: Optional[str]
     price: Optional[int]
 
+    class Config:
+        from_attributes = True
+
 
 # -------------------------------------------------------------------
-# "Base de datos" en memoria (para desarrollo)
+# Dependencia de base de datos
 # -------------------------------------------------------------------
 
-# users: clave = uid (entero aleatorio entre 1532 y 159622)
-users: Dict[int, UserOut] = {}
-
-
-# gifts: clave = gift_id incremental
-class GiftInternal(BaseModel):
-    id: int
-    uid: int
-    name: str
-    location: Optional[str] = None
-    link: Optional[HttpUrl] = None
-    image_webp_base64: Optional[str] = None
-    description: Optional[str] = None
-    price: Optional[int] = None
-    taken_by_uid: Optional[int] = None
-
-
-gifts: Dict[int, GiftInternal] = {}
-_next_gift_id: int = 1
-
-
-# external gifts: clave = external_gift_id incremental
-class ExternalGiftInternal(BaseModel):
-    id: int
-    uid: int
-    recipient: str
-    name: str
-    location: Optional[str] = None
-    link: Optional[HttpUrl] = None
-    image_webp_base64: Optional[str] = None
-    description: Optional[str] = None
-    price: Optional[int] = None
-
-
-external_gifts: Dict[int, ExternalGiftInternal] = {}
-_next_external_gift_id: int = 1
-
-# Rango de IDs públicos de usuarios
-USER_UID_MIN = 1532
-USER_UID_MAX = 159_622
+def get_db() -> Session:
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
 
 
 # -------------------------------------------------------------------
 # Helpers
 # -------------------------------------------------------------------
 
-def generate_unique_user_id() -> int:
-    """Genera un UID entre USER_UID_MIN y USER_UID_MAX, sin colisión."""
+# Rango de IDs públicos de usuarios
+USER_UID_MIN = 1532
+USER_UID_MAX = 159_622
+
+
+def generate_unique_user_id(db: Session) -> int:
+    """
+    Genera un UID entre USER_UID_MIN y USER_UID_MAX que no exista en la tabla users.
+    """
     max_attempts = 10000
     for _ in range(max_attempts):
         candidate = random.randint(USER_UID_MIN, USER_UID_MAX)
-        if candidate not in users:
+        exists = db.query(User).filter(User.id == candidate).first()
+        if not exists:
             return candidate
     raise RuntimeError("No se pudo generar un UID único para usuario.")
 
@@ -216,8 +298,8 @@ def error_response(
     return JSONResponse(status_code=status_code, content=payload)
 
 
-def get_user_or_404(uid: int) -> UserOut:
-    user = users.get(uid)
+def get_user_or_404(db: Session, uid: int) -> User:
+    user = db.query(User).filter(User.id == uid).first()
     if not user:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
@@ -226,8 +308,8 @@ def get_user_or_404(uid: int) -> UserOut:
     return user
 
 
-def get_gift_or_404(gift_id: int) -> GiftInternal:
-    gift = gifts.get(gift_id)
+def get_gift_or_404(db: Session, gift_id: int) -> Gift:
+    gift = db.query(Gift).filter(Gift.id == gift_id).first()
     if not gift:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
@@ -236,8 +318,8 @@ def get_gift_or_404(gift_id: int) -> GiftInternal:
     return gift
 
 
-def get_external_gift_or_404(external_gift_id: int) -> ExternalGiftInternal:
-    gift = external_gifts.get(external_gift_id)
+def get_external_gift_or_404(db: Session, external_gift_id: int) -> ExternalGift:
+    gift = db.query(ExternalGift).filter(ExternalGift.id == external_gift_id).first()
     if not gift:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
@@ -266,15 +348,16 @@ def heartbeat():
 
 
 @app.get(f"{API_PREFIX}/users", response_model=List[UserOut])
-def list_users():
+def list_users(db: Session = Depends(get_db)):
     """
     Lista todos los usuarios registrados.
     """
-    return list(users.values())
+    users_db = db.query(User).order_by(User.id.asc()).all()
+    return [UserOut(id=u.id, name=u.name, budget=u.budget) for u in users_db]
 
 
 @app.post(f"{API_PREFIX}/users/new")
-def create_user(payload: UserCreate):
+def create_user(payload: UserCreate, db: Session = Depends(get_db)):
     """
     Crea un nuevo usuario.
 
@@ -298,60 +381,37 @@ def create_user(payload: UserCreate):
         )
 
     # Verificar si ya existe un usuario con ese nombre
-    for u in users.values():
-        if u.name == name:
-            return error_response(
-                status.HTTP_409_CONFLICT,
-                "USER_ALREADY_EXISTS",
-                "A user with that name already exists.",
-            )
+    existing = db.query(User).filter(User.name == name).first()
+    if existing:
+        return error_response(
+            status.HTTP_409_CONFLICT,
+            "USER_ALREADY_EXISTS",
+            "A user with that name already exists.",
+        )
 
-    uid = generate_unique_user_id()
+    uid = generate_unique_user_id(db)
     budget = payload.budget if payload.budget is not None else 0
 
-    user = UserOut(id=uid, name=name, budget=budget)
-    users[uid] = user
+    user = User(id=uid, name=name, budget=budget)
+    db.add(user)
+    db.commit()
+    db.refresh(user)
 
     return JSONResponse(
         status_code=status.HTTP_201_CREATED,
-        content={"success": True, "id": uid, "name": name, "budget": budget},
+        content={
+            "success": True,
+            "id": user.id,
+            "name": user.name,
+            "budget": user.budget,
+        },
     )
 
 
-@app.patch(f"{API_PREFIX}/users/{{uid}}/budget")
-def patch_user_budget(uid: int, payload: UserBudgetPatch):
+@app.patch(f"{API_PREFIX}/users/{uid}/budget")
+def patch_user_budget(uid: int, payload: UserBudgetPatch, db: Session = Depends(get_db)):
     """
     Actualiza el presupuesto de un usuario.
-
-    Request:
-      PATCH /api/v1/users/{uid}/budget
-      {
-        "budget": 60000
-      }
-
-    Respuestas esperadas según contrato:
-
-    - 200 OK
-      {
-        "success": true,
-        "id": integer,
-        "name": string,
-        "budget": integer
-      }
-
-    - 400 INVALID_BUDGET (budget < 0)
-      {
-        "success": false,
-        "error": "INVALID_BUDGET",
-        "details": "Budget must be >= 0."
-      }
-
-    - 404 USER_NOT_FOUND
-      {
-        "success": false,
-        "error": "USER_NOT_FOUND",
-        "details": "User with given uid does not exist."
-      }
     """
     # Validar presupuesto manualmente para controlar el formato de error
     if payload.budget < 0:
@@ -361,7 +421,7 @@ def patch_user_budget(uid: int, payload: UserBudgetPatch):
             "Budget must be >= 0.",
         )
 
-    user = users.get(uid)
+    user = db.query(User).filter(User.id == uid).first()
     if user is None:
         return error_response(
             status.HTTP_404_NOT_FOUND,
@@ -369,15 +429,15 @@ def patch_user_budget(uid: int, payload: UserBudgetPatch):
             "User with given uid does not exist.",
         )
 
-    # Actualizar en la "BD" en memoria
-    updated_user = UserOut(id=user.id, name=user.name, budget=payload.budget)
-    users[uid] = updated_user
+    user.budget = payload.budget
+    db.commit()
+    db.refresh(user)
 
     return {
         "success": True,
-        "id": updated_user.id,
-        "name": updated_user.name,
-        "budget": updated_user.budget,
+        "id": user.id,
+        "name": user.name,
+        "budget": user.budget,
     }
 
 
@@ -385,7 +445,7 @@ def patch_user_budget(uid: int, payload: UserBudgetPatch):
 
 
 @app.post(f"{API_PREFIX}/gifts/new")
-def create_gift(payload: GiftCreate):
+def create_gift(payload: GiftCreate, db: Session = Depends(get_db)):
     """
     Crea un nuevo gift (regalo solicitado por un usuario).
 
@@ -393,7 +453,7 @@ def create_gift(payload: GiftCreate):
     """
     # Validar usuario
     try:
-        get_user_or_404(payload.uid)
+        get_user_or_404(db, payload.uid)
     except HTTPException:
         return error_response(
             status.HTTP_404_NOT_FOUND,
@@ -409,61 +469,58 @@ def create_gift(payload: GiftCreate):
             "Field 'name' must not be empty.",
         )
 
-    global _next_gift_id
-    gift_id = _next_gift_id
-    _next_gift_id += 1
-
-    gift_internal = GiftInternal(
-        id=gift_id,
+    gift = Gift(
         uid=payload.uid,
         name=name,
         location=payload.location,
-        link=payload.link,
+        link=str(payload.link) if payload.link is not None else None,
         image_webp_base64=payload.image_webp_base64,
         description=payload.description,
         price=payload.price,
         taken_by_uid=None,
     )
-    gifts[gift_id] = gift_internal
+    db.add(gift)
+    db.commit()
+    db.refresh(gift)
 
     return JSONResponse(
         status_code=status.HTTP_201_CREATED,
         content={
             "success": True,
-            "id": gift_id,
-            "name": name,
+            "id": gift.id,
+            "name": gift.name,
         },
     )
 
 
 @app.get(f"{API_PREFIX}/gifts", response_model=List[GiftOut])
-def list_gifts():
+def list_gifts(db: Session = Depends(get_db)):
     """
     Lista todos los gifts (sin incluir la imagen).
     """
-    result: List[GiftOut] = []
-    for gift in gifts.values():
-        result.append(
-            GiftOut(
-                id=gift.id,
-                uid=gift.uid,
-                name=gift.name,
-                location=gift.location,
-                link=gift.link,
-                description=gift.description,
-                price=gift.price,
-                taken_by_uid=gift.taken_by_uid,
-            )
+    gifts = db.query(Gift).order_by(Gift.id.asc()).all()
+    # Pydantic GiftOut con from_attributes=True mapeará desde el ORM
+    return [
+        GiftOut(
+            id=g.id,
+            uid=g.uid,
+            name=g.name,
+            location=g.location,
+            link=g.link,
+            description=g.description,
+            price=g.price,
+            taken_by_uid=g.taken_by_uid,
         )
-    return result
+        for g in gifts
+    ]
 
 
-@app.get(f"{API_PREFIX}/gifts/{{gift_id}}/image", response_model=GiftImageResponse)
-def get_gift_image(gift_id: int):
+@app.get(f"{API_PREFIX}/gifts/{gift_id}/image", response_model=GiftImageResponse)
+def get_gift_image(gift_id: int, db: Session = Depends(get_db)):
     """
     Devuelve la imagen (webp en base64) de un gift específico.
     """
-    gift = get_gift_or_404(gift_id)
+    gift = get_gift_or_404(db, gift_id)
     if not gift.image_webp_base64:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
@@ -472,17 +529,17 @@ def get_gift_image(gift_id: int):
     return GiftImageResponse(id=gift.id, image_webp_base64=gift.image_webp_base64)
 
 
-@app.patch(f"{API_PREFIX}/gifts/{{gift_id}}", response_model=GiftOut)
-def update_gift(gift_id: int, payload: GiftUpdate):
+@app.patch(f"{API_PREFIX}/gifts/{gift_id}", response_model=GiftOut)
+def update_gift(gift_id: int, payload: GiftUpdate, db: Session = Depends(get_db)):
     """
     Edita parámetros de un gift.
     No permite cambiar uid ni taken_by_uid.
     """
-    gift = get_gift_or_404(gift_id)
+    gift = get_gift_or_404(db, gift_id)
 
     update_data = payload.dict(exclude_unset=True)
     if "name" in update_data:
-        new_name = update_data["name"].strip()
+        new_name = (update_data["name"] or "").strip()
         if not new_name:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
@@ -492,7 +549,8 @@ def update_gift(gift_id: int, payload: GiftUpdate):
     if "location" in update_data:
         gift.location = update_data["location"]
     if "link" in update_data:
-        gift.link = update_data["link"]
+        link_val = update_data["link"]
+        gift.link = str(link_val) if link_val is not None else None
     if "image_webp_base64" in update_data:
         gift.image_webp_base64 = update_data["image_webp_base64"]
     if "description" in update_data:
@@ -500,7 +558,9 @@ def update_gift(gift_id: int, payload: GiftUpdate):
     if "price" in update_data:
         gift.price = update_data["price"]
 
-    gifts[gift_id] = gift
+    db.add(gift)
+    db.commit()
+    db.refresh(gift)
 
     return GiftOut(
         id=gift.id,
@@ -514,12 +574,12 @@ def update_gift(gift_id: int, payload: GiftUpdate):
     )
 
 
-@app.delete(f"{API_PREFIX}/gifts/{{gift_id}}")
-def delete_gift(gift_id: int):
+@app.delete(f"{API_PREFIX}/gifts/{gift_id}")
+def delete_gift(gift_id: int, db: Session = Depends(get_db)):
     """
     Borra un gift, sólo si nadie lo ha tomado.
     """
-    gift = get_gift_or_404(gift_id)
+    gift = get_gift_or_404(db, gift_id)
 
     if gift.taken_by_uid is not None:
         return error_response(
@@ -528,7 +588,8 @@ def delete_gift(gift_id: int):
             "Gift cannot be deleted because it is already taken.",
         )
 
-    del gifts[gift_id]
+    db.delete(gift)
+    db.commit()
     return {"success": True}
 
 
@@ -539,15 +600,16 @@ def delete_gift(gift_id: int):
 def take_gift(
         gift_id: int = Query(..., description="ID del regalo"),
         giver_uid: int = Query(..., description="UID de quien va a regalar"),
+        db: Session = Depends(get_db),
 ):
     """
     Asigna que 'giver_uid' va a regalar el gift 'gift_id'.
     """
-    gift = get_gift_or_404(gift_id)
+    gift = get_gift_or_404(db, gift_id)
 
     # Validar usuario que regala
     try:
-        get_user_or_404(giver_uid)
+        get_user_or_404(db, giver_uid)
     except HTTPException:
         return error_response(
             status.HTTP_404_NOT_FOUND,
@@ -571,21 +633,23 @@ def take_gift(
         )
 
     gift.taken_by_uid = giver_uid
-    gifts[gift_id] = gift
+    db.add(gift)
+    db.commit()
+    db.refresh(gift)
 
     return {
         "success": True,
-        "gift_id": gift_id,
+        "gift_id": gift.id,
         "giver_uid": giver_uid,
     }
 
 
-@app.delete(f"{API_PREFIX}/gift/gift/{{gift_id}}")
-def release_gift(gift_id: int):
+@app.delete(f"{API_PREFIX}/gift/gift/{gift_id}")
+def release_gift(gift_id: int, db: Session = Depends(get_db)):
     """
     Libera un gift: deja de estar tomado (no lo borra).
     """
-    gift = get_gift_or_404(gift_id)
+    gift = get_gift_or_404(db, gift_id)
 
     if gift.taken_by_uid is None:
         return error_response(
@@ -595,7 +659,9 @@ def release_gift(gift_id: int):
         )
 
     gift.taken_by_uid = None
-    gifts[gift_id] = gift
+    db.add(gift)
+    db.commit()
+    db.refresh(gift)
 
     return {"success": True}
 
@@ -604,14 +670,14 @@ def release_gift(gift_id: int):
 
 
 @app.post(f"{API_PREFIX}/external/new")
-def create_external_gift(payload: ExternalGiftCreate):
+def create_external_gift(payload: ExternalGiftCreate, db: Session = Depends(get_db)):
     """
     Crea un regalo externo (no asociado a un usuario receptor interno).
     Campos obligatorios: uid, recipient, name
     """
     # Validar usuario que hará el regalo
     try:
-        get_user_or_404(payload.uid)
+        get_user_or_404(db, payload.uid)
     except HTTPException:
         return error_response(
             status.HTTP_404_NOT_FOUND,
@@ -635,84 +701,82 @@ def create_external_gift(payload: ExternalGiftCreate):
             "Field 'name' must not be empty.",
         )
 
-    global _next_external_gift_id
-    eg_id = _next_external_gift_id
-    _next_external_gift_id += 1
-
-    gift_internal = ExternalGiftInternal(
-        id=eg_id,
+    gift = ExternalGift(
         uid=payload.uid,
         recipient=recipient,
         name=name,
         location=payload.location,
-        link=payload.link,
+        link=str(payload.link) if payload.link is not None else None,
         image_webp_base64=payload.image_webp_base64,
         description=payload.description,
         price=payload.price,
     )
-    external_gifts[eg_id] = gift_internal
+    db.add(gift)
+    db.commit()
+    db.refresh(gift)
 
     return JSONResponse(
         status_code=status.HTTP_201_CREATED,
         content={
             "success": True,
-            "external_gift_id": eg_id,
-            "name": name,
+            "external_gift_id": gift.id,
+            "name": gift.name,
         },
     )
 
 
 @app.get(f"{API_PREFIX}/external", response_model=List[ExternalGiftOut])
-def list_external_gifts():
+def list_external_gifts(db: Session = Depends(get_db)):
     """
     Lista todos los regalos externos.
     (Incluye la imagen en base64 si está almacenada.)
     """
-    result: List[ExternalGiftOut] = []
-    for gift in external_gifts.values():
-        result.append(
-            ExternalGiftOut(
-                id=gift.id,
-                uid=gift.uid,
-                recipient=gift.recipient,
-                name=gift.name,
-                location=gift.location,
-                link=gift.link,
-                image_webp_base64=gift.image_webp_base64,
-                description=gift.description,
-                price=gift.price,
-            )
+    gifts = db.query(ExternalGift).order_by(ExternalGift.id.asc()).all()
+    return [
+        ExternalGiftOut(
+            id=g.id,
+            uid=g.uid,
+            recipient=g.recipient,
+            name=g.name,
+            location=g.location,
+            link=g.link,
+            image_webp_base64=g.image_webp_base64,
+            description=g.description,
+            price=g.price,
         )
-    return result
+        for g in gifts
+    ]
 
 
-@app.delete(f"{API_PREFIX}/external/{{external_gift_id}}")
-def delete_external_gift(external_gift_id: int):
+@app.delete(f"{API_PREFIX}/external/{external_gift_id}")
+def delete_external_gift(external_gift_id: int, db: Session = Depends(get_db)):
     """
     Borra un regalo externo.
     """
-    _ = get_external_gift_or_404(external_gift_id)
-    del external_gifts[external_gift_id]
+    gift = get_external_gift_or_404(db, external_gift_id)
+    db.delete(gift)
+    db.commit()
     return {"success": True}
 
 
 @app.patch(
-    f"{API_PREFIX}/external/{{external_gift_id}}",
+    f"{API_PREFIX}/external/{external_gift_id}",
     response_model=ExternalGiftOut,
 )
 def update_external_gift(
         external_gift_id: int,
         payload: ExternalGiftUpdate,
+        db: Session = Depends(get_db),
 ):
     """
     Edita parámetros de un regalo externo.
     """
-    gift = get_external_gift_or_404(external_gift_id)
+    gift = get_external_gift_or_404(db, external_gift_id)
 
     data = payload.dict(exclude_unset=True)
 
     if "recipient" in data:
-        new_recipient = data["recipient"].strip()
+        new_recipient = (data["recipient"] or "").strip()
         if not new_recipient:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
@@ -721,7 +785,7 @@ def update_external_gift(
         gift.recipient = new_recipient
 
     if "name" in data:
-        new_name = data["name"].strip()
+        new_name = (data["name"] or "").strip()
         if not new_name:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
@@ -732,7 +796,8 @@ def update_external_gift(
     if "location" in data:
         gift.location = data["location"]
     if "link" in data:
-        gift.link = data["link"]
+        link_val = data["link"]
+        gift.link = str(link_val) if link_val is not None else None
     if "image_webp_base64" in data:
         gift.image_webp_base64 = data["image_webp_base64"]
     if "description" in data:
@@ -740,7 +805,9 @@ def update_external_gift(
     if "price" in data:
         gift.price = data["price"]
 
-    external_gifts[external_gift_id] = gift
+    db.add(gift)
+    db.commit()
+    db.refresh(gift)
 
     return ExternalGiftOut(
         id=gift.id,
