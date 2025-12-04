@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -10,6 +10,16 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -21,7 +31,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Pencil, Plus, Trash2, X } from "lucide-react";
+import { Pencil, Plus, Trash2, X, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { convertImageToWebP } from "@/lib/imageUtils";
 import { Gift, RequestedGift, AdditionalGift } from "@/types/gift";
@@ -31,30 +41,26 @@ import { IMAGE_CONFIG, STAR_CONFIG } from "@/lib/config";
 import ReactMarkdown from "react-markdown";
 import christmasHero from "@/assets/christmas-hero.jpg";
 import { StarryBackground } from "@/components/StarryBackground";
+import * as api from "@/lib/api";
 
 const Dashboard = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
   const isMobile = useIsMobile();
 
-  const [currentUser] = useState("María García");
-  const [budget, setBudget] = useState(50000);
+  // User state from localStorage (set during auth)
+  const [currentUserId, setCurrentUserId] = useState<number | null>(null);
+  const [currentUserName, setCurrentUserName] = useState("");
+  const [budget, setBudget] = useState(0);
   const [isBudgetDialogOpen, setIsBudgetDialogOpen] = useState(false);
   const [tempBudget, setTempBudget] = useState(budget);
+  const [isLoading, setIsLoading] = useState(true);
 
-  // My Wishes
-  const [myWishes, setMyWishes] = useState<Gift[]>([
-    {
-      id: "1",
-      name: "Libro de Cocina Italiana",
-      description: "Un libro con **recetas auténticas** de Italia",
-      link: "https://example.com/libro",
-      price: 15000,
-      place: "Librería Nacional",
-      imageBase64: "",
-      createdAt: new Date().toISOString(),
-    },
-  ]);
+  // Users map for resolving names
+  const [usersMap, setUsersMap] = useState<Map<number, string>>(new Map());
+
+  // My Wishes (gifts where uid = currentUserId)
+  const [myWishes, setMyWishes] = useState<Gift[]>([]);
   const [isMyWishDialogOpen, setIsMyWishDialogOpen] = useState(false);
   const [isMyWishDetailOpen, setIsMyWishDetailOpen] = useState(false);
   const [editingMyWish, setEditingMyWish] = useState<Gift | null>(null);
@@ -68,35 +74,14 @@ const Dashboard = () => {
     imageBase64: "",
   });
 
-  // Requested Gifts (Pool)
-  const [requestedGifts, setRequestedGifts] = useState<RequestedGift[]>([
-    {
-      id: "r1",
-      whoWants: "Juan Pérez",
-      name: "Audífonos Bluetooth",
-      description: "Audífonos con *cancelación de ruido*",
-      price: 25000,
-      place: "Tienda Electrónica",
-      link: "https://example.com/audifonos",
-      imageBase64: "",
-      createdAt: new Date().toISOString(),
-    },
-    {
-      id: "r2",
-      whoWants: "Ana López",
-      name: "Set de Té",
-      description: "Set con tetera y tazas",
-      price: 12000,
-      claimedBy: "Pedro Gómez",
-      createdAt: new Date().toISOString(),
-    },
-  ]);
+  // Requested Gifts (Pool - gifts from other users)
+  const [allGifts, setAllGifts] = useState<api.ApiGift[]>([]);
   const [myClaimedGifts, setMyClaimedGifts] = useState<RequestedGift[]>([]);
   const [isRequestedSelectOpen, setIsRequestedSelectOpen] = useState(false);
   const [isRequestedDetailOpen, setIsRequestedDetailOpen] = useState(false);
   const [selectedRequestedDetail, setSelectedRequestedDetail] = useState<RequestedGift | null>(null);
 
-  // Additional Gifts
+  // Additional Gifts (External gifts)
   const [additionalGifts, setAdditionalGifts] = useState<AdditionalGift[]>([]);
   const [isAdditionalDialogOpen, setIsAdditionalDialogOpen] = useState(false);
   const [isAdditionalDetailOpen, setIsAdditionalDetailOpen] = useState(false);
@@ -116,19 +101,138 @@ const Dashboard = () => {
   const [imageViewerOpen, setImageViewerOpen] = useState(false);
   const [viewingImage, setViewingImage] = useState("");
 
+  // Delete confirmation modal
+  const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
+  const [pendingDelete, setPendingDelete] = useState<{
+    type: "myWish" | "claimed" | "additional";
+    id: string;
+    name: string;
+  } | null>(null);
+
+  // Load user and fetch all data
+  const loadData = useCallback(async () => {
+    try {
+      setIsLoading(true);
+
+      // Get current user from localStorage
+      const storedUser = localStorage.getItem("currentUser");
+      const storedUserId = localStorage.getItem("currentUserId");
+
+      if (!storedUser || !storedUserId) {
+        navigate("/auth");
+        return;
+      }
+
+      const userId = parseInt(storedUserId);
+      setCurrentUserId(userId);
+      setCurrentUserName(storedUser);
+
+      // Fetch all data in parallel
+      const [usersData, giftsData, externalData] = await Promise.all([
+        api.getUsers(),
+        api.getGifts(),
+        api.getExternalGifts(),
+      ]);
+
+      // Build users map
+      const uMap = new Map<number, string>();
+      usersData.forEach(u => uMap.set(u.id, u.name));
+      setUsersMap(uMap);
+
+      // Get current user's budget
+      const currentUserData = usersData.find(u => u.id === userId);
+      if (currentUserData) {
+        setBudget(currentUserData.budget);
+        setTempBudget(currentUserData.budget);
+      }
+
+      // Store all gifts for reference
+      setAllGifts(giftsData);
+
+      // Separate my wishes from pool
+      const myGifts = giftsData.filter(g => g.uid === userId);
+
+      // Fetch images for my gifts
+      const myWishesWithImages: Gift[] = await Promise.all(
+        myGifts.map(async (g) => {
+          let imageBase64 = "";
+          try {
+            const imgData = await api.getGiftImage(g.id);
+            imageBase64 = imgData.image_webp_base64 || "";
+          } catch {
+            // No image
+          }
+          return {
+            id: g.id.toString(),
+            name: g.name,
+            description: g.description || undefined,
+            link: g.link || undefined,
+            imageBase64,
+            price: g.price || 0,
+            place: g.location || undefined,
+            createdAt: new Date().toISOString(),
+          };
+        })
+      );
+      setMyWishes(myWishesWithImages);
+
+      // Get claimed gifts (gifts taken by current user)
+      const claimedGifts = giftsData.filter(g => g.taken_by_uid === userId && g.uid !== userId);
+      const claimedWithImages: RequestedGift[] = await Promise.all(
+        claimedGifts.map(async (g) => {
+          let imageBase64 = "";
+          try {
+            const imgData = await api.getGiftImage(g.id);
+            imageBase64 = imgData.image_webp_base64 || "";
+          } catch {
+            // No image
+          }
+          return {
+            id: g.id.toString(),
+            whoWants: uMap.get(g.uid) || "Desconocido",
+            name: g.name,
+            description: g.description || undefined,
+            link: g.link || undefined,
+            imageBase64,
+            price: g.price || 0,
+            place: g.location || undefined,
+            claimedBy: currentUserData?.name,
+            createdAt: new Date().toISOString(),
+          };
+        })
+      );
+      setMyClaimedGifts(claimedWithImages);
+
+      // External gifts (additional gifts for this user)
+      const myExternal = externalData.filter(g => g.uid === userId);
+      const additionalMapped: AdditionalGift[] = myExternal.map(g => ({
+        id: g.id.toString(),
+        recipient: g.recipient,
+        name: g.name,
+        description: g.description || undefined,
+        link: g.link || undefined,
+        imageBase64: g.image_webp_base64 || undefined,
+        price: g.price || 0,
+        place: g.location || undefined,
+        createdAt: new Date().toISOString(),
+      }));
+      setAdditionalGifts(additionalMapped);
+
+    } catch (error) {
+      console.error("Error loading data:", error);
+      toast({
+        variant: "destructive",
+        title: "Error al cargar datos",
+        description: "No se pudo conectar con el servidor",
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  }, [navigate, toast]);
+
   useEffect(() => {
-    const storedBudget = localStorage.getItem("userBudget");
-    if (storedBudget) setBudget(parseFloat(storedBudget));
-
-    const storedWishes = localStorage.getItem("myWishes");
-    if (storedWishes) setMyWishes(JSON.parse(storedWishes));
-
-    const storedClaimed = localStorage.getItem("myClaimedGifts");
-    if (storedClaimed) setMyClaimedGifts(JSON.parse(storedClaimed));
-
-    const storedAdditional = localStorage.getItem("additionalGifts");
-    if (storedAdditional) setAdditionalGifts(JSON.parse(storedAdditional));
-  }, []);
+    loadData();
+  }, [loadData]);
 
   const totalExpenses = [...myClaimedGifts, ...additionalGifts].reduce(
     (sum, gift) => sum + gift.price,
@@ -138,17 +242,26 @@ const Dashboard = () => {
 
   const handleLogout = () => {
     localStorage.removeItem("currentUser");
+    localStorage.removeItem("currentUserId");
     navigate("/auth");
   };
 
-  const handleSaveBudget = () => {
-    setBudget(tempBudget);
-    localStorage.setItem("userBudget", tempBudget.toString());
-    setIsBudgetDialogOpen(false);
-    toast({
-      title: "Presupuesto actualizado",
-      description: `Nuevo presupuesto: $${tempBudget.toLocaleString()}`,
-    });
+  const handleSaveBudget = async () => {
+    if (!currentUserId) return;
+    try {
+      await api.updateUserBudget(currentUserId, tempBudget);
+      setBudget(tempBudget);
+      setIsBudgetDialogOpen(false);
+      toast({
+        title: "Presupuesto actualizado",
+        description: `Nuevo presupuesto: $${tempBudget.toLocaleString()}`,
+      });
+    } catch (error) {
+      toast({
+        variant: "destructive",
+        title: "Error al actualizar presupuesto",
+      });
+    }
   };
 
   // My Wishes functions
@@ -179,7 +292,9 @@ const Dashboard = () => {
     }
   };
 
-  const handleSaveMyWish = () => {
+  const handleSaveMyWish = async () => {
+    if (!currentUserId) return;
+
     if (!myWishForm.name) {
       toast({
         variant: "destructive",
@@ -202,52 +317,65 @@ const Dashboard = () => {
       return;
     }
 
-    if (editingMyWish) {
-      const updated = myWishes.map((w) =>
-        w.id === editingMyWish.id
-          ? {
-            ...w,
-            description: myWishForm.description,
-            link: myWishForm.link,
-            place: myWishForm.place,
-            imageBase64: myWishForm.imageBase64,
-          }
-          : w
-      );
-      setMyWishes(updated);
-      localStorage.setItem("myWishes", JSON.stringify(updated));
-    } else {
-      const newWish: Gift = {
-        id: Date.now().toString(),
-        name: myWishForm.name,
-        description: myWishForm.description,
-        link: myWishForm.link,
-        price: Number(myWishForm.price),
-        place: myWishForm.place,
-        imageBase64: myWishForm.imageBase64,
-        createdAt: new Date().toISOString(),
-      };
-      const updated = [...myWishes, newWish];
-      setMyWishes(updated);
-      localStorage.setItem("myWishes", JSON.stringify(updated));
-    }
+    try {
+      if (editingMyWish) {
+        // Update existing gift
+        await api.updateGift(parseInt(editingMyWish.id), {
+          description: myWishForm.description || undefined,
+          link: myWishForm.link || undefined,
+          location: myWishForm.place || undefined,
+          image_webp_base64: myWishForm.imageBase64 || undefined,
+        });
+      } else {
+        // Create new gift
+        await api.createGift({
+          uid: currentUserId,
+          name: myWishForm.name,
+          description: myWishForm.description || undefined,
+          link: myWishForm.link || undefined,
+          location: myWishForm.place || undefined,
+          image_webp_base64: myWishForm.imageBase64 || undefined,
+          price: Number(myWishForm.price),
+        });
+      }
 
-    setIsMyWishDialogOpen(false);
-    setEditingMyWish(null);
-    setMyWishForm({
-      name: "",
-      description: "",
-      link: "",
-      price: "",
-      place: "",
-      imageBase64: "",
-    });
+      // Reload data
+      await loadData();
+
+      setIsMyWishDialogOpen(false);
+      setEditingMyWish(null);
+      setMyWishForm({
+        name: "",
+        description: "",
+        link: "",
+        price: "",
+        place: "",
+        imageBase64: "",
+      });
+
+      toast({
+        title: editingMyWish ? "Regalo actualizado" : "Regalo agregado",
+      });
+    } catch (error) {
+      toast({
+        variant: "destructive",
+        title: "Error al guardar regalo",
+      });
+    }
   };
 
-  const handleDeleteMyWish = (id: string) => {
-    const updated = myWishes.filter((w) => w.id !== id);
-    setMyWishes(updated);
-    localStorage.setItem("myWishes", JSON.stringify(updated));
+  const handleDeleteMyWish = async (id: string) => {
+    try {
+      await api.deleteGift(parseInt(id));
+      await loadData();
+      toast({ title: "Regalo eliminado" });
+    } catch (error: any) {
+      toast({
+        variant: "destructive",
+        title: "Error al eliminar",
+        description: error.message,
+      });
+    }
   };
 
   const openEditMyWish = (wish: Gift) => {
@@ -269,25 +397,40 @@ const Dashboard = () => {
   };
 
   // Requested Gifts functions
-  const handleClaimGift = (gift: RequestedGift) => {
-    const updated = [...myClaimedGifts, gift];
-    setMyClaimedGifts(updated);
-    localStorage.setItem("myClaimedGifts", JSON.stringify(updated));
-    setIsRequestedSelectOpen(false);
-    toast({
-      title: "Regalo comprometido",
-      description: `Has comprometido regalar "${gift.name}" a ${gift.whoWants}`,
-    });
+  const handleClaimGift = async (gift: RequestedGift) => {
+    if (!currentUserId) return;
+    try {
+      await api.claimGift(parseInt(gift.id), currentUserId);
+      await loadData();
+      setIsRequestedSelectOpen(false);
+      toast({
+        title: "Regalo comprometido",
+        description: `Has comprometido regalar "${gift.name}" a ${gift.whoWants}`,
+      });
+    } catch (error: any) {
+      toast({
+        variant: "destructive",
+        title: "Error al reclamar regalo",
+        description: error.message,
+      });
+    }
   };
 
-  const handleUnclaimGift = (id: string) => {
-    const updated = myClaimedGifts.filter((g) => g.id !== id);
-    setMyClaimedGifts(updated);
-    localStorage.setItem("myClaimedGifts", JSON.stringify(updated));
-    toast({
-      title: "Regalo liberado",
-      description: "El regalo ha sido liberado de vuelta al pool",
-    });
+  const handleUnclaimGift = async (id: string) => {
+    try {
+      await api.unclaimGift(parseInt(id));
+      await loadData();
+      toast({
+        title: "Regalo liberado",
+        description: "El regalo ha sido liberado de vuelta al pool",
+      });
+    } catch (error: any) {
+      toast({
+        variant: "destructive",
+        title: "Error al liberar regalo",
+        description: error.message,
+      });
+    }
   };
 
   const openRequestedDetail = (gift: RequestedGift) => {
@@ -295,8 +438,19 @@ const Dashboard = () => {
     setIsRequestedDetailOpen(true);
   };
 
-  const availableRequestedGifts = requestedGifts
-    .filter((g) => !g.claimedBy && !myClaimedGifts.find((c) => c.id === g.id))
+  // Available gifts from pool (not mine, not taken)
+  const availableRequestedGifts: RequestedGift[] = allGifts
+    .filter((g) => g.uid !== currentUserId && !g.taken_by_uid)
+    .map((g) => ({
+      id: g.id.toString(),
+      whoWants: usersMap.get(g.uid) || "Desconocido",
+      name: g.name,
+      description: g.description || undefined,
+      link: g.link || undefined,
+      price: g.price || 0,
+      place: g.location || undefined,
+      createdAt: new Date().toISOString(),
+    }))
     .sort((a, b) => {
       const nameCompare = a.whoWants.localeCompare(b.whoWants);
       if (nameCompare !== 0) return nameCompare;
@@ -331,7 +485,9 @@ const Dashboard = () => {
     }
   };
 
-  const handleSaveAdditional = () => {
+  const handleSaveAdditional = async () => {
+    if (!currentUserId) return;
+
     if (!additionalForm.recipient) {
       toast({
         variant: "destructive",
@@ -361,57 +517,94 @@ const Dashboard = () => {
       return;
     }
 
-    if (editingAdditional) {
-      const updated = additionalGifts.map((g) =>
-        g.id === editingAdditional.id
-          ? {
-            ...g,
-            recipient: additionalForm.recipient,
-            name: additionalForm.name,
-            description: additionalForm.description,
-            link: additionalForm.link,
-            price: Number(additionalForm.price),
-            place: additionalForm.place,
-            imageBase64: additionalForm.imageBase64,
-          }
-          : g
-      );
-      setAdditionalGifts(updated);
-      localStorage.setItem("additionalGifts", JSON.stringify(updated));
-    } else {
-      const newGift: AdditionalGift = {
-        id: Date.now().toString(),
-        recipient: additionalForm.recipient,
-        name: additionalForm.name,
-        description: additionalForm.description,
-        link: additionalForm.link,
-        price: Number(additionalForm.price),
-        place: additionalForm.place,
-        imageBase64: additionalForm.imageBase64,
-        createdAt: new Date().toISOString(),
-      };
-      const updated = [...additionalGifts, newGift];
-      setAdditionalGifts(updated);
-      localStorage.setItem("additionalGifts", JSON.stringify(updated));
-    }
+    try {
+      if (editingAdditional) {
+        await api.updateExternalGift(parseInt(editingAdditional.id), {
+          recipient: additionalForm.recipient,
+          name: additionalForm.name,
+          description: additionalForm.description || undefined,
+          link: additionalForm.link || undefined,
+          location: additionalForm.place || undefined,
+          image_webp_base64: additionalForm.imageBase64 || undefined,
+          price: Number(additionalForm.price),
+        });
+      } else {
+        await api.createExternalGift({
+          uid: currentUserId,
+          recipient: additionalForm.recipient,
+          name: additionalForm.name,
+          description: additionalForm.description || undefined,
+          link: additionalForm.link || undefined,
+          location: additionalForm.place || undefined,
+          image_webp_base64: additionalForm.imageBase64 || undefined,
+          price: Number(additionalForm.price),
+        });
+      }
 
-    setIsAdditionalDialogOpen(false);
-    setEditingAdditional(null);
-    setAdditionalForm({
-      recipient: "",
-      name: "",
-      description: "",
-      link: "",
-      price: "",
-      place: "",
-      imageBase64: "",
-    });
+      await loadData();
+
+      setIsAdditionalDialogOpen(false);
+      setEditingAdditional(null);
+      setAdditionalForm({
+        recipient: "",
+        name: "",
+        description: "",
+        link: "",
+        price: "",
+        place: "",
+        imageBase64: "",
+      });
+
+      toast({
+        title: editingAdditional ? "Regalo actualizado" : "Regalo agregado",
+      });
+    } catch (error) {
+      toast({
+        variant: "destructive",
+        title: "Error al guardar regalo",
+      });
+    }
   };
 
-  const handleDeleteAdditional = (id: string) => {
-    const updated = additionalGifts.filter((g) => g.id !== id);
-    setAdditionalGifts(updated);
-    localStorage.setItem("additionalGifts", JSON.stringify(updated));
+  const handleDeleteAdditional = async (id: string) => {
+    try {
+      await api.deleteExternalGift(parseInt(id));
+      await loadData();
+      toast({ title: "Regalo eliminado" });
+    } catch (error: any) {
+      toast({
+        variant: "destructive",
+        title: "Error al eliminar",
+        description: error.message,
+      });
+    }
+  };
+
+  // Delete confirmation handlers
+  const requestDelete = (type: "myWish" | "claimed" | "additional", id: string, name: string) => {
+    setPendingDelete({ type, id, name });
+    setDeleteConfirmOpen(true);
+  };
+
+  const confirmDelete = async () => {
+    if (!pendingDelete) return;
+
+    const { type, id } = pendingDelete;
+    setDeleteConfirmOpen(false);
+
+    if (type === "myWish") {
+      await handleDeleteMyWish(id);
+    } else if (type === "claimed") {
+      await handleUnclaimGift(id);
+    } else if (type === "additional") {
+      await handleDeleteAdditional(id);
+    }
+
+    setPendingDelete(null);
+    // Close detail modals if open
+    setIsMyWishDetailOpen(false);
+    setIsRequestedDetailOpen(false);
+    setIsAdditionalDetailOpen(false);
   };
 
   const openEditAdditional = (gift: AdditionalGift) => {
@@ -437,6 +630,25 @@ const Dashboard = () => {
     setViewingImage(imageBase64);
     setImageViewerOpen(true);
   };
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center relative overflow-hidden">
+        <div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{
+            backgroundImage: `url(${christmasHero})`,
+            filter: "brightness(0.6)"
+          }}
+        />
+        <StarryBackground starCount={STAR_CONFIG.LANDING_STAR_COUNT} aria-hidden="true" />
+        <div className="relative z-10 flex flex-col items-center gap-4">
+          <Loader2 className="h-12 w-12 animate-spin text-christmas-snow" />
+          <p className="text-christmas-snow text-lg">Cargando...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen relative overflow-hidden">
@@ -475,7 +687,7 @@ const Dashboard = () => {
             <div>
               <h1 className="text-3xl font-bold text-christmas-snow drop-shadow-lg">{TEXT.DASHBOARD.TITLE}</h1>
               <p className="text-christmas-snow/80 mt-1 drop-shadow" aria-live="polite">
-                {TEXT.DASHBOARD.GREETING ? TEXT.DASHBOARD.GREETING(currentUser) : `Hola, ${currentUser}`}
+                {TEXT.DASHBOARD.GREETING ? TEXT.DASHBOARD.GREETING(currentUserName) : `Hola, ${currentUserName}`}
               </p>
             </div>
             <nav aria-label={TEXT.ACCESSIBILITY.MAIN_NAVIGATION}>
@@ -500,9 +712,12 @@ const Dashboard = () => {
                     ${budget.toLocaleString()}
                   </p>
                 </div>
-                <Dialog open={isBudgetDialogOpen} onOpenChange={setIsBudgetDialogOpen}>
+                <Dialog open={isBudgetDialogOpen} onOpenChange={(open) => {
+                  if (open) setTempBudget(budget);
+                  setIsBudgetDialogOpen(open);
+                }}>
                   <DialogTrigger asChild>
-                    <Button variant="outline" size="sm" onClick={() => setTempBudget(budget)}>
+                    <Button variant="outline" size="sm">
                       <Pencil className="h-4 w-4 mr-2" />
                       {TEXT.DASHBOARD.BUDGET.EDIT_BUTTON}
                     </Button>
@@ -700,6 +915,9 @@ const Dashboard = () => {
                     <p className="text-sm text-muted-foreground">${wish.price.toLocaleString()}</p>
                   </div>
                 ))}
+                {myWishes.length === 0 && (
+                  <p className="text-center text-muted-foreground py-4">No tienes deseos agregados</p>
+                )}
               </div>
             ) : (
               <Table>
@@ -763,7 +981,7 @@ const Dashboard = () => {
                           <Button
                             variant="ghost"
                             size="icon"
-                            onClick={() => handleDeleteMyWish(wish.id)}
+                            onClick={() => requestDelete("myWish", wish.id, wish.name)}
                           >
                             <Trash2 className="h-4 w-4" />
                           </Button>
@@ -771,6 +989,13 @@ const Dashboard = () => {
                       </TableCell>
                     </TableRow>
                   ))}
+                  {myWishes.length === 0 && (
+                    <TableRow>
+                      <TableCell colSpan={7} className="text-center text-muted-foreground py-4">
+                        No tienes deseos agregados
+                      </TableCell>
+                    </TableRow>
+                  )}
                 </TableBody>
               </Table>
             )}
@@ -832,12 +1057,14 @@ const Dashboard = () => {
                     <p className="text-sm font-semibold">${gift.price.toLocaleString()}</p>
                   </div>
                 ))}
+                {myClaimedGifts.length === 0 && (
+                  <p className="text-center text-muted-foreground py-4">No has comprometido ningún regalo</p>
+                )}
               </div>
             ) : (
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>{TEXT.DASHBOARD.REQUESTED_GIFTS.TABLE_CLAIMED}</TableHead>
                     <TableHead>{TEXT.DASHBOARD.REQUESTED_GIFTS.TABLE_WHO_WANTS}</TableHead>
                     <TableHead>{TEXT.DASHBOARD.REQUESTED_GIFTS.TABLE_NAME}</TableHead>
                     <TableHead>{TEXT.DASHBOARD.REQUESTED_GIFTS.TABLE_PRICE}</TableHead>
@@ -846,32 +1073,35 @@ const Dashboard = () => {
                 </TableHeader>
                 <TableBody>
                   {myClaimedGifts.map((gift) => (
-                    <TableRow key={gift.id}>
-                      <TableCell>✓</TableCell>
+                    <TableRow
+                      key={gift.id}
+                      className="cursor-pointer hover:bg-accent"
+                      onClick={() => openRequestedDetail(gift)}
+                    >
                       <TableCell>{gift.whoWants}</TableCell>
-                      <TableCell
-                        className="font-medium cursor-pointer hover:text-primary"
-                        onClick={() => openRequestedDetail(gift)}
-                      >
-                        {gift.name}
-                      </TableCell>
-                      <TableCell
-                        className="cursor-pointer hover:text-primary"
-                        onClick={() => openRequestedDetail(gift)}
-                      >
-                        ${gift.price.toLocaleString()}
-                      </TableCell>
+                      <TableCell className="font-medium">{gift.name}</TableCell>
+                      <TableCell>${gift.price.toLocaleString()}</TableCell>
                       <TableCell>
                         <Button
                           variant="ghost"
                           size="icon"
-                          onClick={() => handleUnclaimGift(gift.id)}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            requestDelete("claimed", gift.id, gift.name);
+                          }}
                         >
                           <Trash2 className="h-4 w-4" />
                         </Button>
                       </TableCell>
                     </TableRow>
                   ))}
+                  {myClaimedGifts.length === 0 && (
+                    <TableRow>
+                      <TableCell colSpan={4} className="text-center text-muted-foreground py-4">
+                        No has comprometido ningún regalo
+                      </TableCell>
+                    </TableRow>
+                  )}
                 </TableBody>
               </Table>
             )}
@@ -1041,6 +1271,9 @@ const Dashboard = () => {
                     <p className="text-sm font-semibold">${gift.price.toLocaleString()}</p>
                   </div>
                 ))}
+                {additionalGifts.length === 0 && (
+                  <p className="text-center text-muted-foreground py-4">No tienes regalos adicionales</p>
+                )}
               </div>
             ) : (
               <Table>
@@ -1058,14 +1291,21 @@ const Dashboard = () => {
                 </TableHeader>
                 <TableBody>
                   {additionalGifts.map((gift) => (
-                    <TableRow key={gift.id}>
+                    <TableRow
+                      key={gift.id}
+                      className="cursor-pointer hover:bg-accent"
+                      onClick={() => openAdditionalDetail(gift)}
+                    >
                       <TableCell>
                         {gift.imageBase64 ? (
                           <img
                             src={gift.imageBase64}
                             alt={gift.name}
                             className="w-12 h-12 object-cover rounded cursor-pointer"
-                            onClick={() => openImageViewer(gift.imageBase64!)}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              openImageViewer(gift.imageBase64!);
+                            }}
                           />
                         ) : (
                           <div className="w-12 h-12 bg-muted rounded" />
@@ -1086,6 +1326,7 @@ const Dashboard = () => {
                             target="_blank"
                             rel="noopener noreferrer"
                             className="text-primary hover:underline"
+                            onClick={(e) => e.stopPropagation()}
                           >
                             Ver
                           </a>
@@ -1099,14 +1340,20 @@ const Dashboard = () => {
                           <Button
                             variant="ghost"
                             size="icon"
-                            onClick={() => openEditAdditional(gift)}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              openEditAdditional(gift);
+                            }}
                           >
                             <Pencil className="h-4 w-4" />
                           </Button>
                           <Button
                             variant="ghost"
                             size="icon"
-                            onClick={() => handleDeleteAdditional(gift.id)}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              requestDelete("additional", gift.id, gift.name);
+                            }}
                           >
                             <Trash2 className="h-4 w-4" />
                           </Button>
@@ -1114,6 +1361,13 @@ const Dashboard = () => {
                       </TableCell>
                     </TableRow>
                   ))}
+                  {additionalGifts.length === 0 && (
+                    <TableRow>
+                      <TableCell colSpan={8} className="text-center text-muted-foreground py-4">
+                        No tienes regalos adicionales
+                      </TableCell>
+                    </TableRow>
+                  )}
                 </TableBody>
               </Table>
             )}
@@ -1121,11 +1375,11 @@ const Dashboard = () => {
         </div>
       </main>
 
-      {/* My Wish Detail Modal */}
+      {/* My Wish Detail Modal (Mobile) */}
       <Dialog open={isMyWishDetailOpen} onOpenChange={setIsMyWishDetailOpen}>
-        <DialogContent>
+        <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle>{TEXT.DASHBOARD.MY_WISHES.DETAIL_DIALOG_TITLE}</DialogTitle>
+            <DialogTitle>{selectedMyWishDetail?.name}</DialogTitle>
           </DialogHeader>
           {selectedMyWishDetail && (
             <div className="space-y-4">
@@ -1137,52 +1391,37 @@ const Dashboard = () => {
                   onClick={() => openImageViewer(selectedMyWishDetail.imageBase64!)}
                 />
               )}
-              <div>
-                <p className="text-sm text-muted-foreground">
-                  {TEXT.DASHBOARD.MY_WISHES.TABLE_NAME}
-                </p>
-                <p className="font-semibold">{selectedMyWishDetail.name}</p>
-              </div>
               {selectedMyWishDetail.description && (
-                <div>
-                  <p className="text-sm text-muted-foreground">
-                    {TEXT.DASHBOARD.MY_WISHES.TABLE_DESCRIPTION}
-                  </p>
-                  <div className="prose prose-sm max-w-none">
-                    <ReactMarkdown>{selectedMyWishDetail.description}</ReactMarkdown>
-                  </div>
+                <div className="prose prose-sm">
+                  <ReactMarkdown>{selectedMyWishDetail.description}</ReactMarkdown>
                 </div>
               )}
-              {selectedMyWishDetail.place && (
-                <div>
-                  <p className="text-sm text-muted-foreground">
-                    {TEXT.DASHBOARD.MY_WISHES.TABLE_PLACE}
-                  </p>
-                  <p>{selectedMyWishDetail.place}</p>
-                </div>
-              )}
+              <p><strong>Precio:</strong> ${selectedMyWishDetail.price.toLocaleString()}</p>
+              {selectedMyWishDetail.place && <p><strong>Lugar:</strong> {selectedMyWishDetail.place}</p>}
               {selectedMyWishDetail.link && (
-                <div>
-                  <p className="text-sm text-muted-foreground">
-                    {TEXT.DASHBOARD.MY_WISHES.TABLE_LINK}
-                  </p>
-                  <a
-                    href={selectedMyWishDetail.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-primary hover:underline"
-                  >
-                    {selectedMyWishDetail.link}
-                  </a>
-                </div>
+                <a
+                  href={selectedMyWishDetail.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary hover:underline block"
+                >
+                  Ver enlace
+                </a>
               )}
-              <div>
-                <p className="text-sm text-muted-foreground">
-                  {TEXT.DASHBOARD.MY_WISHES.TABLE_PRICE}
-                </p>
-                <p className="text-xl font-semibold">
-                  ${selectedMyWishDetail.price.toLocaleString()}
-                </p>
+              <div className="flex gap-2 pt-4">
+                <Button variant="outline" onClick={() => {
+                  setIsMyWishDetailOpen(false);
+                  openEditMyWish(selectedMyWishDetail);
+                }}>
+                  <Pencil className="h-4 w-4 mr-2" />
+                  Editar
+                </Button>
+                <Button variant="destructive" onClick={() => {
+                  requestDelete("myWish", selectedMyWishDetail.id, selectedMyWishDetail.name);
+                }}>
+                  <Trash2 className="h-4 w-4 mr-2" />
+                  Eliminar
+                </Button>
               </div>
             </div>
           )}
@@ -1191,9 +1430,9 @@ const Dashboard = () => {
 
       {/* Requested Gift Detail Modal */}
       <Dialog open={isRequestedDetailOpen} onOpenChange={setIsRequestedDetailOpen}>
-        <DialogContent>
+        <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle>{TEXT.DASHBOARD.REQUESTED_GIFTS.DETAIL_DIALOG_TITLE}</DialogTitle>
+            <DialogTitle>{selectedRequestedDetail?.name}</DialogTitle>
           </DialogHeader>
           {selectedRequestedDetail && (
             <div className="space-y-4">
@@ -1205,62 +1444,32 @@ const Dashboard = () => {
                   onClick={() => openImageViewer(selectedRequestedDetail.imageBase64!)}
                 />
               )}
-              <div>
-                <p className="text-sm text-muted-foreground">
-                  {TEXT.DASHBOARD.REQUESTED_GIFTS.WHO_WANTS_LABEL}
-                </p>
-                <p className="font-semibold">{selectedRequestedDetail.whoWants}</p>
-              </div>
-              <div>
-                <p className="text-sm text-muted-foreground">
-                  {TEXT.DASHBOARD.REQUESTED_GIFTS.NAME_LABEL}
-                </p>
-                <p className="font-semibold">{selectedRequestedDetail.name}</p>
-              </div>
+              <p><strong>Quién lo quiere:</strong> {selectedRequestedDetail.whoWants}</p>
               {selectedRequestedDetail.description && (
-                <div>
-                  <p className="text-sm text-muted-foreground">
-                    {TEXT.DASHBOARD.MY_WISHES.TABLE_DESCRIPTION}
-                  </p>
-                  <div className="prose prose-sm max-w-none">
-                    <ReactMarkdown>{selectedRequestedDetail.description}</ReactMarkdown>
-                  </div>
+                <div className="prose prose-sm">
+                  <ReactMarkdown>{selectedRequestedDetail.description}</ReactMarkdown>
                 </div>
               )}
-              {selectedRequestedDetail.place && (
-                <div>
-                  <p className="text-sm text-muted-foreground">
-                    {TEXT.DASHBOARD.REQUESTED_GIFTS.PLACE_LABEL}
-                  </p>
-                  <p>{selectedRequestedDetail.place}</p>
-                </div>
-              )}
+              <p><strong>Precio:</strong> ${selectedRequestedDetail.price.toLocaleString()}</p>
+              {selectedRequestedDetail.place && <p><strong>Lugar:</strong> {selectedRequestedDetail.place}</p>}
               {selectedRequestedDetail.link && (
-                <div>
-                  <p className="text-sm text-muted-foreground">
-                    {TEXT.DASHBOARD.REQUESTED_GIFTS.LINK_LABEL}
-                  </p>
-                  <a
-                    href={selectedRequestedDetail.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-primary hover:underline"
-                  >
-                    {selectedRequestedDetail.link}
-                  </a>
-                </div>
+                <a
+                  href={selectedRequestedDetail.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary hover:underline block"
+                >
+                  Ver enlace
+                </a>
               )}
-              <div>
-                <p className="text-sm text-muted-foreground">
-                  {TEXT.DASHBOARD.REQUESTED_GIFTS.PRICE_LABEL}
-                </p>
-                <p className="text-xl font-semibold">
-                  ${selectedRequestedDetail.price.toLocaleString()}
-                </p>
+              <div className="pt-4">
+                <Button variant="destructive" onClick={() => {
+                  requestDelete("claimed", selectedRequestedDetail.id, selectedRequestedDetail.name);
+                }}>
+                  <Trash2 className="h-4 w-4 mr-2" />
+                  Liberar regalo
+                </Button>
               </div>
-              <Button onClick={() => setIsRequestedDetailOpen(false)} className="w-full">
-                {TEXT.DASHBOARD.REQUESTED_GIFTS.CLOSE_BUTTON}
-              </Button>
             </div>
           )}
         </DialogContent>
@@ -1268,9 +1477,9 @@ const Dashboard = () => {
 
       {/* Additional Gift Detail Modal */}
       <Dialog open={isAdditionalDetailOpen} onOpenChange={setIsAdditionalDetailOpen}>
-        <DialogContent>
+        <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle>{TEXT.DASHBOARD.ADDITIONAL_GIFTS.DETAIL_DIALOG_TITLE}</DialogTitle>
+            <DialogTitle>{selectedAdditionalDetail?.name}</DialogTitle>
           </DialogHeader>
           {selectedAdditionalDetail && (
             <div className="space-y-4">
@@ -1282,58 +1491,38 @@ const Dashboard = () => {
                   onClick={() => openImageViewer(selectedAdditionalDetail.imageBase64!)}
                 />
               )}
-              <div>
-                <p className="text-sm text-muted-foreground">
-                  {TEXT.DASHBOARD.ADDITIONAL_GIFTS.TABLE_RECIPIENT}
-                </p>
-                <p className="font-semibold">{selectedAdditionalDetail.recipient}</p>
-              </div>
-              <div>
-                <p className="text-sm text-muted-foreground">
-                  {TEXT.DASHBOARD.ADDITIONAL_GIFTS.TABLE_NAME}
-                </p>
-                <p className="font-semibold">{selectedAdditionalDetail.name}</p>
-              </div>
+              <p><strong>Para:</strong> {selectedAdditionalDetail.recipient}</p>
               {selectedAdditionalDetail.description && (
-                <div>
-                  <p className="text-sm text-muted-foreground">
-                    {TEXT.DASHBOARD.ADDITIONAL_GIFTS.TABLE_DESCRIPTION}
-                  </p>
-                  <div className="prose prose-sm max-w-none">
-                    <ReactMarkdown>{selectedAdditionalDetail.description}</ReactMarkdown>
-                  </div>
+                <div className="prose prose-sm">
+                  <ReactMarkdown>{selectedAdditionalDetail.description}</ReactMarkdown>
                 </div>
               )}
-              {selectedAdditionalDetail.place && (
-                <div>
-                  <p className="text-sm text-muted-foreground">
-                    {TEXT.DASHBOARD.ADDITIONAL_GIFTS.TABLE_PLACE}
-                  </p>
-                  <p>{selectedAdditionalDetail.place}</p>
-                </div>
-              )}
+              <p><strong>Precio:</strong> ${selectedAdditionalDetail.price.toLocaleString()}</p>
+              {selectedAdditionalDetail.place && <p><strong>Lugar:</strong> {selectedAdditionalDetail.place}</p>}
               {selectedAdditionalDetail.link && (
-                <div>
-                  <p className="text-sm text-muted-foreground">
-                    {TEXT.DASHBOARD.ADDITIONAL_GIFTS.TABLE_LINK}
-                  </p>
-                  <a
-                    href={selectedAdditionalDetail.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-primary hover:underline"
-                  >
-                    {selectedAdditionalDetail.link}
-                  </a>
-                </div>
+                <a
+                  href={selectedAdditionalDetail.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary hover:underline block"
+                >
+                  Ver enlace
+                </a>
               )}
-              <div>
-                <p className="text-sm text-muted-foreground">
-                  {TEXT.DASHBOARD.ADDITIONAL_GIFTS.TABLE_PRICE}
-                </p>
-                <p className="text-xl font-semibold">
-                  ${selectedAdditionalDetail.price.toLocaleString()}
-                </p>
+              <div className="flex gap-2 pt-4">
+                <Button variant="outline" onClick={() => {
+                  setIsAdditionalDetailOpen(false);
+                  openEditAdditional(selectedAdditionalDetail);
+                }}>
+                  <Pencil className="h-4 w-4 mr-2" />
+                  Editar
+                </Button>
+                <Button variant="destructive" onClick={() => {
+                  requestDelete("additional", selectedAdditionalDetail.id, selectedAdditionalDetail.name);
+                }}>
+                  <Trash2 className="h-4 w-4 mr-2" />
+                  Eliminar
+                </Button>
               </div>
             </div>
           )}
@@ -1342,24 +1531,43 @@ const Dashboard = () => {
 
       {/* Image Viewer Modal */}
       <Dialog open={imageViewerOpen} onOpenChange={setImageViewerOpen}>
-        <DialogContent className="max-w-[95vw] max-h-[95vh] p-0">
+        <DialogContent className="max-w-4xl p-0 bg-transparent border-none">
           <Button
             variant="ghost"
             size="icon"
-            className="absolute right-2 top-2 z-50 bg-background/80 hover:bg-background"
+            className="absolute top-2 right-2 z-10 bg-black/50 hover:bg-black/70 text-white"
             onClick={() => setImageViewerOpen(false)}
           >
             <X className="h-6 w-6" />
           </Button>
-          {viewingImage && (
-            <img
-              src={viewingImage}
-              alt="Vista ampliada"
-              className="w-full h-full object-contain"
-            />
-          )}
+          <img
+            src={viewingImage}
+            alt="Vista ampliada"
+            className="w-full h-auto max-h-[90vh] object-contain rounded-lg"
+          />
         </DialogContent>
       </Dialog>
+
+      {/* Delete Confirmation Modal */}
+      <AlertDialog open={deleteConfirmOpen} onOpenChange={setDeleteConfirmOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>¿Confirmar eliminación?</AlertDialogTitle>
+            <AlertDialogDescription>
+              {pendingDelete?.type === "claimed"
+                ? `¿Estás seguro de que quieres liberar "${pendingDelete?.name}"? El regalo volverá al pool disponible.`
+                : `¿Estás seguro de que quieres eliminar "${pendingDelete?.name}"? Esta acción no se puede deshacer.`
+              }
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogAction onClick={confirmDelete}>
+              {pendingDelete?.type === "claimed" ? "Liberar" : "Eliminar"}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 };

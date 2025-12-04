@@ -24,7 +24,7 @@ const Landing = () => {
         className="absolute inset-0 bg-cover bg-center"
         style={{
           backgroundImage: `url(${christmasHero})`,
-          filter: "brightness(0.7)"
+          filter: "brightness(0.7)",
         }}
         role="img"
         aria-label={TEXT.LANDING.HERO_DESCRIPTION}

@@ -11,17 +11,19 @@ import { Gift, UserPlus, LogIn, Lock } from "lucide-react";
 import christmasHero from "@/assets/christmas-hero.jpg";
 import { TEXT, show } from "@/lib/text";
 import { areNamesEqual } from "@/lib/utils/normalize";
-import { VALID_PASSWORDS, SECURITY_CONFIG, STAR_CONFIG } from "@/lib/config";
+import { VALID_PASSWORDS, SECURITY_CONFIG, STAR_CONFIG, API_CONFIG } from "@/lib/config";
 import { StarryBackground } from "@/components/StarryBackground";
 
-const API_BASE = "http://localhost:8000/api/v1";
+const API_BASE = API_CONFIG.BASE_URL;
 
 type ApiUser = {
   id: number;
   name: string;
 };
 
-const CURRENT_USER_KEY = "navidad.currentUser";
+// Keys for storing user info in localStorage
+const CURRENT_USER_KEY = "currentUser";
+const CURRENT_USER_ID_KEY = "currentUserId";
 
 const Auth = () => {
   const navigate = useNavigate();
@@ -136,9 +138,7 @@ const Auth = () => {
       const timePassed = Date.now() - parseInt(lockTime);
 
       if (timePassed < SECURITY_CONFIG.LOCKOUT_DURATION_MS) {
-        const minutesRemaining = Math.ceil(
-          (SECURITY_CONFIG.LOCKOUT_DURATION_MS - timePassed) / 1000 / 60
-        );
+        const minutesRemaining = Math.ceil((SECURITY_CONFIG.LOCKOUT_DURATION_MS - timePassed) / 1000 / 60);
         toast({
           title: show(TEXT.AUTH.SECURITY.LOCKED_TITLE),
           description: show(TEXT.AUTH.SECURITY.LOCKED_MESSAGE, minutesRemaining),
@@ -152,9 +152,7 @@ const Auth = () => {
       }
     }
 
-    const isValid = VALID_PASSWORDS.some(
-      validPass => validPass.toLowerCase() === password.trim().toLowerCase()
-    );
+    const isValid = VALID_PASSWORDS.some((validPass) => validPass.toLowerCase() === password.trim().toLowerCase());
 
     if (!isValid) {
       const currentAttempts = parseInt(localStorage.getItem("attempts") || "0");
@@ -173,10 +171,7 @@ const Auth = () => {
       } else {
         toast({
           title: show(TEXT.AUTH.SECURITY.PASSWORD_INCORRECT_TITLE),
-          description: show(
-            TEXT.AUTH.SECURITY.PASSWORD_INCORRECT_MESSAGE,
-            SECURITY_CONFIG.MAX_ATTEMPTS - newAttempts
-          ),
+          description: show(TEXT.AUTH.SECURITY.PASSWORD_INCORRECT_MESSAGE, SECURITY_CONFIG.MAX_ATTEMPTS - newAttempts),
           variant: "destructive",
         });
       }
@@ -214,9 +209,7 @@ const Auth = () => {
     }
 
     // Validar si el nombre ya existe según los usuarios reales de la API
-    const userExists = users.some(user =>
-      areNamesEqual(user.name, newUserName)
-    );
+    const userExists = users.some((user) => areNamesEqual(user.name, newUserName));
 
     if (userExists) {
       toast({
@@ -242,10 +235,7 @@ const Auth = () => {
 
       if (!res.ok || !body?.success || typeof body.id !== "number") {
         const message =
-          body?.details ||
-          body?.error ||
-          body?.detail ||
-          "No se pudo crear el usuario. Intenta nuevamente.";
+          body?.details || body?.error || body?.detail || "No se pudo crear el usuario. Intenta nuevamente.";
         throw new Error(message);
       }
 
@@ -254,9 +244,10 @@ const Auth = () => {
         name: body.name ?? newUserName.trim(),
       };
 
-      setUsers(prev => [...prev, createdUser]);
+      setUsers((prev) => [...prev, createdUser]);
 
-      localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(createdUser));
+      localStorage.setItem(CURRENT_USER_KEY, createdUser.name);
+      localStorage.setItem(CURRENT_USER_ID_KEY, createdUser.id.toString());
 
       toast({
         title: show(TEXT.AUTH.TOAST.WELCOME_NEW_TITLE),
@@ -268,10 +259,7 @@ const Auth = () => {
       console.error(error);
       toast({
         title: show(TEXT.AUTH.TOAST.ERROR_TITLE),
-        description:
-          error instanceof Error
-            ? error.message
-            : "No se pudo crear el usuario. Intenta nuevamente.",
+        description: error instanceof Error ? error.message : "No se pudo crear el usuario. Intenta nuevamente.",
         variant: "destructive",
       });
     } finally {
@@ -314,7 +302,7 @@ const Auth = () => {
       return;
     }
 
-    const user = users.find(u => String(u.id) === selectedUser);
+    const user = users.find((u) => String(u.id) === selectedUser);
 
     if (!user) {
       toast({
@@ -329,7 +317,8 @@ const Auth = () => {
 
     try {
       // Persistimos usuario actual solo en frontend (sin tokens, inseguro a propósito)
-      localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(user));
+      localStorage.setItem(CURRENT_USER_KEY, user.name);
+      localStorage.setItem(CURRENT_USER_ID_KEY, user.id.toString());
 
       toast({
         title: show(TEXT.AUTH.TOAST.WELCOME_BACK_TITLE),
@@ -360,7 +349,7 @@ const Auth = () => {
         className="absolute inset-0 bg-cover bg-center"
         style={{
           backgroundImage: `url(${christmasHero})`,
-          filter: "brightness(0.5)"
+          filter: "brightness(0.5)",
         }}
         role="img"
         aria-label={TEXT.LANDING.HERO_DESCRIPTION}
@@ -384,9 +373,7 @@ const Auth = () => {
             <CardTitle className="text-2xl sm:text-3xl font-bold text-gradient-christmas">
               {show(TEXT.AUTH.TITLE)}
             </CardTitle>
-            <CardDescription className="text-sm sm:text-base">
-              {show(TEXT.AUTH.SUBTITLE)}
-            </CardDescription>
+            <CardDescription className="text-sm sm:text-base">{show(TEXT.AUTH.SUBTITLE)}</CardDescription>
           </CardHeader>
           <CardContent className="px-4 sm:px-6">
             <Tabs defaultValue="new" className="w-full">
@@ -413,10 +400,10 @@ const Auth = () => {
                   >
                     <Lock className="w-4 h-4 text-destructive" aria-hidden="true" />
                     <p className="text-xs text-destructive">
-                      {show(
-                        TEXT.AUTH.SECURITY.LOCKED_COUNTDOWN_LABEL,
-                        { minutes: Math.floor(remainingTime / 60), seconds: remainingTime % 60 }
-                      )}
+                      {show(TEXT.AUTH.SECURITY.LOCKED_COUNTDOWN_LABEL, {
+                        minutes: Math.floor(remainingTime / 60),
+                        seconds: remainingTime % 60,
+                      })}
                     </p>
                   </div>
                 )}
@@ -478,10 +465,10 @@ const Auth = () => {
                   >
                     <Lock className="w-4 h-4 text-destructive" aria-hidden="true" />
                     <p className="text-xs text-destructive">
-                      {show(
-                        TEXT.AUTH.SECURITY.LOCKED_COUNTDOWN_LABEL,
-                        { minutes: Math.floor(remainingTime / 60), seconds: remainingTime % 60 }
-                      )}
+                      {show(TEXT.AUTH.SECURITY.LOCKED_COUNTDOWN_LABEL, {
+                        minutes: Math.floor(remainingTime / 60),
+                        seconds: remainingTime % 60,
+                      })}
                     </p>
                   </div>
                 )}
@@ -495,11 +482,7 @@ const Auth = () => {
                     onValueChange={setSelectedUser}
                     disabled={isLocked || isLoadingUsers || users.length === 0}
                   >
-                    <SelectTrigger
-                      id="user-select"
-                      aria-required="true"
-                      aria-describedby="user-select-help"
-                    >
+                    <SelectTrigger id="user-select" aria-required="true" aria-describedby="user-select-help">
                       <SelectValue
                         placeholder={
                           isLoadingUsers

@@ -15,7 +15,7 @@ export const VALID_PASSWORDS = [
  * Configuración de la API
  */
 export const API_CONFIG = {
-  BASE_URL: "https://120.0.0.1:8000/api/v1",
+  BASE_URL: "https://127.0.0.1:8000/api/v1",
   ENDPOINTS: {
     USERS: "/users",
     BUDGET: "/budget",
@@ -24,7 +24,7 @@ export const API_CONFIG = {
     ADDITIONAL_GIFTS: "/additional-gifts",
     CLAIM_GIFT: "/claim-gift",
     UNCLAIM_GIFT: "/unclaim-gift",
-  }
+  },
 };
 
 /**
