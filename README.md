@@ -140,6 +140,12 @@ yarn test:docker   # Integration and smoke tests in a temporary Docker stack
 yarn build         # Production build
 ```
 
+---
+
+Some translations may be missing. Please open issues or a pr for updates.
+
+---
+
 ## Documentation
 
 - [Changelog](docs/CHANGELOG.md)
