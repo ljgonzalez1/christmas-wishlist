@@ -1,5 +1,7 @@
 # 🎄 Christmas Gift List
 
+![banner](assets/banner.png)
+
 A self-hosted Christmas gift-list web application for families and private groups. Create wishlists, discover what others would like, coordinate gifts without spoiling surprises, and keep track of holiday spending.
 
 ## Features
@@ -103,16 +105,18 @@ The bundled database and storage settings are prefilled for a standard Docker de
 
 For public deployments, configure HTTPS and trusted proxies before inviting users. Keep `.env`, generated keys and backups private.
 
+![screenshot](/assets/screenshot_01.png)
+
 ## Architecture
 
 The default Docker Compose deployment consists of four services:
 
-| Service | Description |
-| --- | --- |
-| `app` | Nuxt 4 application, including the frontend, API and file delivery. |
-| `db` | PostgreSQL 17 database. |
-| `storage` | Garage 2.6, providing S3-compatible object storage. |
-| `sentinel` | Background health monitoring and administrator alerts. |
+| Service    | Description                                                        |
+|------------|--------------------------------------------------------------------|
+| `app`      | Nuxt 4 application, including the frontend, API and file delivery. |
+| `db`       | PostgreSQL 17 database.                                            |
+| `storage`  | Garage 2.6, providing S3-compatible object storage.                |
+| `sentinel` | Background health monitoring and administrator alerts.             |
 
 The application is built with Nuxt, Vue, TypeScript, Tailwind CSS and Node.js. External PostgreSQL and S3-compatible storage or local file storage can also be configured.
 
