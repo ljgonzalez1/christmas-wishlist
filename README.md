@@ -29,8 +29,8 @@ PostgreSQL and S3-compatible object storage are included in the default Docker C
 ### 1. Clone and configure
 
 ```sh
-git clone https://github.com/ljgonzalez1/christmas-gift-list-webapp.git
-cd christmas-gift-list-webapp
+git clone https://github.com/ljgonzalez1/christmas-wishlist
+cd christmas-wishlist
 cp .env.example .env
 ```
 
