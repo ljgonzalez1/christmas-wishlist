@@ -1,0 +1,22 @@
+/** English texts: avatar. */
+export const avatar = {
+  confirmRemove: 'Remove photo',
+  confirmRemoveMessage: 'The default picture will be shown instead.',
+  confirmRemoveTitle: 'Remove your profile photo?',
+  confirmChange: 'Change photo',
+  confirmChangeMessage: 'The current photo will be replaced by the new one.',
+  confirmChangeTitle: 'Change your profile photo?',
+  upload: 'Upload photo',
+  selfie: 'Selfie',
+  webcam: 'Webcam',
+  crop: 'Crop your photo',
+  zoom: 'Zoom',
+  useCrop: 'Use this crop',
+  cropAria: 'Avatar crop. Drag to move, use the wheel or arrow keys to adjust',
+  openFailed: 'The image could not be opened.',
+  cropFailed: 'The image could not be cropped.',
+  photoOf: 'Photo of {name}',
+  placeholderOf: 'No photo: {name}',
+  updated: 'Photo updated',
+  removed: 'Photo removed',
+}

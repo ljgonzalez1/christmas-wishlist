@@ -1,0 +1,145 @@
+# Lista Navideña v16 — four services, nothing else:
+#
+#   db ──────── PostgreSQL 17 (the setup offers it; any PostgreSQL 15+ can be used instead)
+#   storage ─── Garage, S3-compatible, single node: photos and e-mail web copies (any S3 or a local folder instead)
+#   app ─────── Nuxt 4 in one Node process: pages, API (/api), photos (/cdn), site files (/site). Published port.
+#   sentinel ── the same image with ROLE=sentinel: checks the database, the API and the pages every minute and mails
+#               the admin (its own budget per check). Publishes nothing. Starts mailing 30 min after setup finished.
+#
+# Everything else is chosen in the browser: the first visit opens the setup (administrator, addresses, database,
+# storage, mail…). Its code is printed by `docker compose logs app` and kept in the keys volume (file SETUP_CODE).
+# Keys left empty in .env are generated once into the "keys" volume (readable later; the setup can replace them).
+# ENVIRONMENT=production (default) compiles the app; any other value runs `nuxt dev` (rebuild after changing it).
+# No CPU/memory/pids/storage limits, no tmpfs, no ulimits, no privileges, no capabilities, no devices, no host
+# AppArmor/seccomp/cgroup changes: the same file works on a VM, an LXC with Docker, or bare-metal Docker.
+#
+#   cp .env.example .env          # optional: the defaults work as they are
+#   docker compose up -d --build
+#   docker compose logs app | grep "setup code"
+#
+# Images built elsewhere (a private registry, or `docker save` / `docker load`): set APP_IMAGE, DB_IMAGE and
+# STORAGE_IMAGE in .env, then `docker compose pull` (or load them) and `docker compose up -d --no-build`.
+# Extra published ports (the API on 81 and the photos on 82 of the same address): docker-compose.lan-ports.yml,
+# enabled with COMPOSE_FILE=docker-compose.yml:docker-compose.lan-ports.yml in .env.
+name: lista-navidena
+
+x-common: &common
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options: { max-size: "10m", max-file: "3" }
+
+services:
+  db:
+    <<: *common
+    build:
+      context: .
+      dockerfile: docker/postgres/Dockerfile
+    image: ${DB_IMAGE:-lista-navidena-db:17-alpine}
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-lista}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
+      POSTGRES_DB: ${POSTGRES_DB:-lista}
+      # Optional tuning (empty = docker/postgres/tuning.conf, which starts on any host)
+      PG_SHARED_BUFFERS: ${PG_SHARED_BUFFERS:-}
+      PG_EFFECTIVE_CACHE_SIZE: ${PG_EFFECTIVE_CACHE_SIZE:-}
+      PG_WORK_MEM: ${PG_WORK_MEM:-}
+      PG_MAINTENANCE_WORK_MEM: ${PG_MAINTENANCE_WORK_MEM:-}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - keys:/var/lib/lista-keys
+    # Optional: publish PostgreSQL for an app on another machine (keep it on a private network!)
+    # ports: ["${DB_BIND:-127.0.0.1}:${DB_PORT:-5432}:5432"]
+    stop_grace_period: 60s
+
+  storage:
+    <<: *common
+    build:
+      context: .
+      dockerfile: docker/storage/Dockerfile
+    image: ${STORAGE_IMAGE:-lista-navidena-storage:garage-2.6}
+    environment:
+      # The bucket made on the first start (the system files'); the app creates the other three at the setup's end
+      STORAGE_BUCKET_ASSETS: ${STORAGE_BUCKET_ASSETS:-assets}
+      STORAGE_REGION: ${STORAGE_REGION:-garage}
+      # Empty = generated once into the keys volume (the app reads the same values)
+      STORAGE_ACCESS_KEY: ${STORAGE_ACCESS_KEY:-}
+      STORAGE_SECRET_KEY: ${STORAGE_SECRET_KEY:-}
+    volumes:
+      - storage:/var/lib/garage
+      - keys:/var/lib/lista-keys
+    # Optional: publish the S3 API for other machines (keep it private or behind TLS)
+    # ports: ["${STORAGE_BIND:-127.0.0.1}:${STORAGE_PORT:-3900}:3900"]
+    stop_grace_period: 20s
+
+  app:
+    <<: *common
+    build:
+      context: .
+      args:
+        ENVIRONMENT: ${ENVIRONMENT:-production}
+    image: ${APP_IMAGE:-lista-navidena-app:latest}
+    # APP_ENV_FILE: another file instead of ./.env (the test stack uses its own, never the installation's)
+    env_file:
+      - path: ${APP_ENV_FILE:-.env}
+        required: false
+    environment:
+      ROLE: app
+      FILES_DIR: /data/files
+      LOG_DIR: /logs
+      KEYS_DIR: /var/lib/lista-keys
+      BUNDLED_DB_NAME: ${POSTGRES_DB:-lista}
+      BUNDLED_DB_USER: ${POSTGRES_USER:-lista}
+      # Storage (before and after the setup) and the buckets: .env's STORAGE_* (defaults: the bundled Garage)
+      STORAGE_ENDPOINT: ${STORAGE_ENDPOINT:-http://storage:3900}
+      STORAGE_REGION: ${STORAGE_REGION:-garage}
+      # The database and storage volumes are mounted read-only below only to watch their disk usage (≥ 90 %)
+      STORAGE_WATCH_PATHS: ${STORAGE_WATCH_PATHS:-/watch/database,/watch/storage}
+    ports:
+      - "${HTTP_BIND:-0.0.0.0}:${HTTP_PORT:-80}:3000"
+    volumes:
+      - files:/data/files
+      - logs:/logs
+      - keys:/var/lib/lista-keys
+      - pgdata:/watch/database:ro
+      - storage:/watch/storage:ro
+    depends_on:
+      db: { condition: service_healthy }
+      storage: { condition: service_healthy }
+    stop_grace_period: 20s
+
+  sentinel:
+    <<: *common
+    image: ${APP_IMAGE:-lista-navidena-app:latest}
+    # The app's own image: "never" when it is built here, "missing" when it comes from a registry
+    pull_policy: ${SENTINEL_PULL_POLICY:-never}
+    # APP_ENV_FILE: another file instead of ./.env (the test stack uses its own, never the installation's)
+    env_file:
+      - path: ${APP_ENV_FILE:-.env}
+        required: false
+    environment:
+      ROLE: sentinel
+      SENTINEL_TARGET_URL: http://app:3000
+      KEYS_DIR: /var/lib/lista-keys
+      DB_POOL_MAX: 2
+      FILES_DIR: /data/files
+    volumes:
+      - sentinel:/data/files
+      - keys:/var/lib/lista-keys:ro
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:3000/_api/v1/health/live || grep -q development /app/.build-mode"]
+      interval: 60s
+      timeout: 5s
+      start_period: 60s
+      retries: 3
+    depends_on:
+      app: { condition: service_started }
+    stop_grace_period: 10s
+
+volumes:
+  pgdata: {}
+  storage: {}
+  files: {}
+  logs: {}
+  keys: {}
+  sentinel: {}

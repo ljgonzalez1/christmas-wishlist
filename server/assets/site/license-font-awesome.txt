@@ -1,0 +1,6 @@
+Font Awesome Free 7 — icons used by Lista Navideña (eye, eye-slash, wifi, bell, wallet and others drawn inline).
+Copyright (c) Fonticons, Inc. — https://fontawesome.com
+
+Icons: CC BY 4.0 License (https://creativecommons.org/licenses/by/4.0/)
+Code (the icon definition packages): MIT License (https://opensource.org/licenses/MIT)
+Attribution is given on the site's About page and here, as the license asks.

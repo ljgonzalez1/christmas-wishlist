@@ -1,0 +1,23 @@
+/** English texts: budget. */
+export const budget = {
+  title: 'Budget',
+  define: 'Set',
+  edit: 'Edit',
+  budget: 'Budget',
+  spent: 'Total spent',
+  remaining: 'Remaining',
+  breakdown: 'Reservations (your share): {reserved} · Extra gifts: {extras}',
+  progress: 'You have used {pct}% of your budget',
+  dialogTitle: 'Initial budget',
+  question: 'What do you start with?',
+  hint: 'The incomes and expenses you record in Finances adjust it. Empty: no initial budget. Only you can see it.',
+  saved: 'Initial budget: {amount}',
+  removed: 'Initial budget removed',
+  markerOk: 'Within budget: {amount} left ({pct}% used)',
+  markerNear: 'Budget almost used up: {amount} left ({pct}% used)',
+  markerOver: 'Over budget by {amount}',
+  noticeNear: 'You have used {pct}% of your budget. {amount} left.',
+  noticeOver: 'You are over your budget by {amount}. Review your reservations or adjust the budget.',
+  composition: 'Initial {initial} + income {income} − other expenses {other}',
+  hintRequired: 'The incomes and expenses you record in Finances adjust it. Only you can see it.',
+}

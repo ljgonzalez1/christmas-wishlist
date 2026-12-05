@@ -1,0 +1,16 @@
+# Override ONLY for tests: relaxed rate limits and the database exposed on 127.0.0.1:55432 (the tests install the
+# site through the setup API: mail logged, any origin, see tests/support/site-setup.ts).
+# The tests read POSTGRES_PASSWORD from their own env file (scripts/test-docker.sh): the installation's ./.env is never
+# read (APP_ENV_FILE points the containers at the test file).
+#   docker compose -f docker-compose.yml -f docker-compose.test.yml up -d --build
+services:
+  app:
+    environment:
+      RATE_LIMIT_FACTOR: "50"
+      # The tests call the API at /api/v1 on the site (also before the setup)
+      API_ENTRIES: ${API_ENTRIES:-/api/v1}
+      # test-docker.sh passes its values with --env-file (not ./.env): the app needs the same database password
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD for the test stack}
+  db:
+    ports:
+      - "127.0.0.1:${TEST_DB_PORT:-55432}:5432"

@@ -1,0 +1,10 @@
+# Optional: the same app also published on two more ports of this machine, for the LAN addresses of the network
+# settings ("http://10.0.18.0/24:81" for the API at the root, "http://10.0.18.0/24:82" for the photos at the root).
+# One container answers every port: the network settings decide what each address and port serves.
+#
+#   COMPOSE_FILE=docker-compose.yml:docker-compose.lan-ports.yml   (in .env)
+services:
+  app:
+    ports:
+      - "${API_BIND:-0.0.0.0}:${API_PORT:-81}:3000"
+      - "${CDN_BIND:-0.0.0.0}:${CDN_PORT:-82}:3000"

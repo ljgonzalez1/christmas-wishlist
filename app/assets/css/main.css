@@ -1,0 +1,800 @@
+/* ==========================================================================
+   Lista Navideña — Tailwind CSS v4 + "glazed glass" visual system
+   Blurred Christmas bokeh background (from the site CDN) + frosted, glazed glass surfaces.
+   Everything is served by the site itself: no external fonts or CDNs (works on an offline intranet).
+   Animations written by hand below (splash, flip clock, Lottie hosts) avoid modern-only CSS and carry
+   -webkit- prefixes so they also run on old mobile engines.
+   ========================================================================== */
+@import "tailwindcss";
+
+/* Dark theme by class (set by @nuxtjs/color-mode on <html>, also in SSR through a cookie) */
+@custom-variant dark (&:where(.dark, .dark *));
+/* Phone in landscape (little height): compact side navigation instead of the bottom bar */
+@custom-variant landscape-phone (@media (orientation: landscape) and (max-height: 540px));
+/* Phone in portrait: bottom navigation bar */
+@custom-variant portrait-phone (@media (max-width: 767px) and (min-height: 541px));
+
+@font-face {
+  font-family: "Mountains of Christmas";
+  src: url("../site/mountains-of-christmas-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --color-berry-400: #f05a72;
+  --color-berry-500: #e2405a;
+  --color-berry-600: #d2283f;
+  --color-berry-700: #b3122e;
+  --color-berry-800: #8f0e25;
+  --color-gold-300: #ffe08a;
+  --color-gold-400: #f0c050;
+  --color-gold-500: #e8b02a;
+  --color-gold-600: #c9971a;
+  --color-pine-400: #4fd197;
+  --color-pine-500: #23946a;
+  --color-pine-600: #1f8a5b;
+  --color-pine-700: #0f5e3d;
+  --color-pine-900: #0f3d2e;
+  --color-cream: #fffaf1;
+  --color-night: #0b1424;
+
+  --font-display: "Mountains of Christmas", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji";
+
+  --radius-glass: 1.4rem;
+  --shadow-glass: 0 10px 36px -12px rgb(15 30 25 / 0.28), inset 0 1px 0 rgb(255 255 255 / 0.6);
+  --shadow-pop: 0 24px 64px -18px rgb(15 30 25 / 0.45);
+
+  --animate-float-in: float-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-twinkle: twinkle 4s ease-in-out infinite;
+  --animate-snow: snow 18s linear infinite;
+  --animate-pop: pop 0.8s ease-out forwards;
+
+  @keyframes float-in {
+    from { opacity: 0; transform: translateY(8px) scale(0.99); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.25; transform: scale(0.8) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1.1) rotate(20deg); }
+  }
+  @keyframes snow {
+    from { transform: translate3d(0, -10vh, 0); }
+    to { transform: translate3d(var(--drift, 0px), 110vh, 0); }
+  }
+  @keyframes pop {
+    from { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    to { opacity: 0; transform: translate(calc(-50% + var(--px)), calc(-50% + var(--py))) scale(0.3); }
+  }
+}
+
+/* Semantic colours that follow the theme → utilities bg-surface, text-fg, text-muted, border-line… */
+:root {
+  --bg: #f6efe4;
+  --surface: rgb(255 255 255 / 0.6);
+  --surface-strong: rgb(255 253 248 / 0.86);
+  --surface-soft: rgb(255 255 255 / 0.38);
+  --line: rgb(255 255 255 / 0.75);
+  --line-soft: rgb(15 61 46 / 0.12);
+  --fg: #16241d;
+  --muted: #4f5d55;
+  --primary: #c3163a;
+  --primary-soft: rgb(195 22 58 / 0.1);
+  --field: rgb(255 255 255 / 0.78);
+  --ok: #157a47;
+  --bad: #b3122e;
+  --warn: #8a5d00;
+  --overlay: linear-gradient(160deg, rgb(255 248 238 / 0.62) 0%, rgb(255 240 228 / 0.5) 45%, rgb(240 248 242 / 0.6) 100%);
+  color-scheme: light;
+}
+.dark {
+  --bg: #060b14;
+  --surface: rgb(18 28 46 / 0.55);
+  --surface-strong: rgb(20 30 50 / 0.86);
+  --surface-soft: rgb(255 255 255 / 0.06);
+  --line: rgb(255 255 255 / 0.14);
+  --line-soft: rgb(255 255 255 / 0.1);
+  --fg: #eef2f8;
+  --muted: #aab4c4;
+  --primary: #f05a72;
+  --primary-soft: rgb(240 90 114 / 0.14);
+  --field: rgb(8 14 26 / 0.6);
+  --ok: #4fd197;
+  --bad: #ff7189;
+  --warn: #f0c050;
+  --overlay: linear-gradient(160deg, rgb(4 10 20 / 0.74) 0%, rgb(8 20 30 / 0.64) 50%, rgb(10 30 22 / 0.72) 100%);
+  --shadow-glass: 0 10px 36px -12px rgb(0 0 0 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.06);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-strong: var(--surface-strong);
+  --color-surface-soft: var(--surface-soft);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-soft: var(--primary-soft);
+  --color-field: var(--field);
+  --color-ok: var(--ok);
+  --color-bad: var(--bad);
+  --color-warn: var(--warn);
+}
+
+/* Phones: slightly tighter glass corners */
+/* Phones: tighter corners leave more room for content */
+@media (max-width: 639px) { :root { --radius-glass: 0.95rem; } }
+@media (max-width: 380px) { :root { --radius-glass: 0.8rem; } }
+
+@layer base {
+  /* Fluid type: a bit smaller on small phones (≈ 14.5 px at 320 px → 16 px from ~740 px), larger on 2K/4K
+     screens, always multiplied by the user's text size (Settings → Display). */
+  html {
+    font-size: calc(clamp(14.5px, 13.4px + 0.35vw, 16px) * var(--text-scale, 1));
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+    scroll-padding-bottom: calc(var(--bottom-bar-height, 0px) + env(safe-area-inset-bottom));
+    /* Safety net on BOTH elements: WebKit widens the layout viewport when only <body> clips */
+    overflow-x: hidden;
+    overflow-x: clip;
+    background-color: var(--bg);
+  }
+  /* <body> has NO background of its own (16.5): <html> already paints the page colour, and a body background would
+     be painted OVER the Christmas photo and its overlay (body::before / ::after sit below the body's own box). */
+  body {
+    @apply font-sans text-fg antialiased;
+    background-color: transparent;
+    min-height: 100vh;
+    min-height: 100dvh;
+    /* No text overflows: long words (e-mails, links, names) break where needed. break-word, not anywhere: "anywhere"
+       makes the narrowest width of any text ONE character, so whatever a browser sizes to its content (Safari's
+       legends, crowded flex rows, auto grid columns) collapsed to one letter per line. */
+    overflow-wrap: break-word;
+    word-break: normal;
+    hyphens: auto;
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
+  /* iOS zooms the page into any field whose text is under 16 px and never zooms back ("the site no longer fits"):
+     form controls are never smaller than 16 px, whatever the root size. */
+  input, select, textarea { font-size: max(16px, 1rem); }
+  /* Flex children may shrink below their content instead of widening the page (media keeps its size) */
+  :where(.flex, .inline-flex) > :where(:not(img, svg, video, canvas, picture, iframe)) { min-width: 0; }
+  @media (min-width: 1920px) { html { font-size: calc(17px * var(--text-scale, 1)); } }
+  @media (min-width: 2560px) { html { font-size: calc(19px * var(--text-scale, 1)); } }
+  @media (min-width: 3400px) { html { font-size: calc(24px * var(--text-scale, 1)); } }
+  /* Christmas background (16.5): the photo itself, softened (made slightly blurred by scripts/generate-icons.mjs, so
+     every browser gets it soft but recognisable: baubles, branches, lights), faint (opacity) and under the
+     translucent overlay (body::after), which keeps text readable. Browsers with CSS filters blur it a little more:
+     the layer is fixed and never changes, so it is painted once (no repaint while scrolling); it overflows the screen
+     by the blur's reach so its edges never show as a lighter frame. Landscape version for phones held sideways. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background-image: url("../site/hero-960.webp");
+    background-image: image-set(url("../site/hero-960.webp") 1x, url("../site/hero-1920.webp") 2x);
+    background-size: cover;
+    background-position: center;
+    opacity: 0.78;
+    pointer-events: none;
+  }
+  @supports (filter: blur(1px)) {
+    body::before {
+      inset: -2rem;
+      filter: blur(6px) saturate(1.05);
+      transform: translateZ(0);
+    }
+  }
+  @media (min-width: 1100px) {
+    body::before { background-image: url("../site/hero-1920.webp"); }
+  }
+  @media (orientation: landscape) and (max-height: 540px) {
+    body::before { background-image: url("../site/hero-landscape.webp"); }
+  }
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: var(--overlay);
+    pointer-events: none;
+  }
+  h1, h2, h3, h4 { text-wrap: balance; }
+  p, li, dd { text-wrap: pretty; }
+  img, svg, video, canvas { max-width: 100%; }
+  /* Grid/flex children may shrink below their content (long names, truncated text) instead of widening the page */
+  :where(.grid) > * { min-width: 0; }
+  /* Fieldsets: never wider than their column (their default minimum is their content), never a grid or flex box
+     (Safari squeezed the legend of a grid fieldset to one letter per line: the layout lives in a <div> after the
+     legend), and the legend laid out as an ordinary full-width first line inside the padding (floated: the same box
+     in every engine). */
+  fieldset { display: block; min-inline-size: 0; min-width: 0; }
+  legend { float: left; inline-size: 100%; max-inline-size: 100%; padding-inline: 0; white-space: normal; }
+  legend + * { clear: both; }
+  :focus-visible { outline: 3px solid var(--color-gold-400); outline-offset: 2px; border-radius: 0.5rem; }
+  ::selection { background: rgb(232 176 42 / 0.35); }
+  input, textarea, select, button { font: inherit; color: inherit; }
+  [hidden] { display: none !important; }
+}
+
+@utility glass {
+  background: var(--surface);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  isolation: isolate;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-glass);
+  box-shadow: var(--shadow-glass);
+}
+@utility glass-strong {
+  background: var(--surface-strong);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(150%);
+  isolation: isolate;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-glass);
+  box-shadow: var(--shadow-pop);
+}
+@utility glass-soft {
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+/* Container with safe margins (notch / dynamic island); grows a little on very wide screens */
+@utility container-app {
+  width: 100%;
+  max-width: min(76rem, 100%);
+  @media (min-width: 2200px) { max-width: 92rem; }
+  margin-inline: auto;
+  /* Phones: tight side margins (space is at a premium; smaller still under 380 px); tablets and up: 1 rem */
+  padding-left: max(0.5rem, env(safe-area-inset-left));
+  padding-right: max(0.5rem, env(safe-area-inset-right));
+  @media (max-width: 380px) {
+    padding-left: max(0.375rem, env(safe-area-inset-left));
+    padding-right: max(0.375rem, env(safe-area-inset-right));
+  }
+  @media (min-width: 640px) {
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+  }
+}
+@utility pt-safe { padding-top: max(0.75rem, env(safe-area-inset-top)); }
+@utility pb-safe { padding-bottom: max(0.75rem, env(safe-area-inset-bottom)); }
+@utility title-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+}
+/* Fluid headings (slightly smaller on phones) */
+@utility text-fluid-hero { font-size: clamp(1.8rem, 1.1rem + 4vw, 4.6rem); }
+@utility text-fluid-h1 { font-size: clamp(1.3rem, 1rem + 2vw, 2.7rem); }
+@utility text-fluid-h2 { font-size: clamp(1.08rem, 0.95rem + 1.1vw, 1.9rem); }
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-10 max-w-full cursor-pointer items-center justify-center gap-1.5 rounded-full px-3.5 py-2 text-center font-semibold leading-tight whitespace-normal text-balance transition select-none sm:min-h-11 sm:gap-2 sm:px-5;
+    @apply disabled:cursor-not-allowed disabled:opacity-55 active:scale-[0.98];
+  }
+  .btn-primary {
+    @apply bg-linear-to-b from-berry-500 to-berry-700 text-white shadow-lg shadow-berry-700/25 hover:brightness-110;
+  }
+  .btn-success {
+    @apply bg-linear-to-b from-pine-500 to-pine-700 text-white shadow-lg shadow-pine-700/25 hover:brightness-110;
+  }
+  /* Light buttons stand slightly above what they sit on (16.4): a thin edge and a soft shadow, a little more on hover */
+  .btn-ghost {
+    @apply border border-line bg-surface-strong text-fg hover:bg-surface;
+    box-shadow: 0 1px 1px rgb(15 30 25 / 0.1), 0 3px 10px -4px rgb(15 30 25 / 0.32);
+  }
+  .btn-ghost:not(:disabled):hover { box-shadow: 0 1px 2px rgb(15 30 25 / 0.12), 0 6px 16px -6px rgb(15 30 25 / 0.4); }
+  .dark .btn-ghost { box-shadow: 0 1px 1px rgb(0 0 0 / 0.35), 0 4px 12px -4px rgb(0 0 0 / 0.6); }
+  .dark .btn-ghost:not(:disabled):hover { box-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 7px 18px -6px rgb(0 0 0 / 0.7); }
+  /* Secondary call to action that still stands out next to the red one (e.g. "Request an account"):
+     deep pine-ink with white text in light mode, light grey with dark text in dark mode. */
+  .btn-contrast {
+    @apply border border-transparent bg-[#22312b] text-white shadow-lg shadow-black/20 hover:bg-[#2f423a];
+    @apply dark:bg-slate-200 dark:text-[#0b1424] dark:shadow-black/40 dark:hover:bg-white;
+  }
+  .btn-danger {
+    @apply border border-bad/40 bg-bad/10 text-bad hover:bg-bad/20;
+    box-shadow: 0 1px 1px rgb(15 30 25 / 0.08), 0 3px 10px -5px rgb(179 18 46 / 0.35);
+  }
+  .btn-sm { @apply min-h-9 px-3 py-1.5 text-sm sm:px-3.5; }
+  .btn-icon { @apply size-10 min-h-10 shrink-0 rounded-full p-0 text-lg sm:size-11 sm:min-h-11; }
+
+  .label { @apply mb-1 block text-sm font-semibold text-fg; }
+  .hint { @apply mt-1 text-sm text-muted; }
+  .field-error { @apply mt-1 text-sm font-semibold text-bad; }
+  /* A row of actions that wraps on narrow screens or large text instead of pushing the page wider */
+  .actions { @apply flex flex-wrap items-center gap-2; }
+  .input {
+    @apply block min-h-10 w-full min-w-0 max-w-full rounded-xl border border-line-soft bg-field px-3 py-2 text-fg placeholder:text-muted/70 sm:min-h-11 sm:px-3.5;
+    @apply shadow-inner outline-none transition focus:border-gold-500 focus:ring-3 focus:ring-gold-400/50;
+    @apply aria-invalid:border-bad aria-invalid:ring-2 aria-invalid:ring-bad/30;
+  }
+  textarea.input { @apply min-h-20 resize-y leading-relaxed sm:min-h-24; }
+  select.input { @apply cursor-pointer pr-9; }
+  /* A field that cannot change now (e.g. locked by the admin's rules, 16.5) looks it: faded, no shadow, not-allowed */
+  .input:disabled { @apply cursor-not-allowed border-dashed opacity-60 shadow-none; }
+
+  .chip { @apply inline-flex max-w-full items-center gap-1 rounded-full border border-line bg-surface-strong px-2.5 py-0.5 text-xs font-semibold; }
+  .muted { @apply text-muted; }
+  .link { @apply font-semibold text-primary underline-offset-2 hover:underline; }
+  .card { @apply glass p-3 sm:p-5 lg:p-6; }
+  .section-title { @apply title-display text-fluid-h2 text-fg; }
+  .divider { @apply my-4 h-px w-full bg-line-soft sm:my-6; }
+  .spinner { @apply inline-block size-4 animate-spin rounded-full border-2 border-current border-r-transparent align-[-2px]; }
+  /* Log lines (Administration → System): wrapped, never wider than the window, scrolled inside when long */
+  .ln-log-block { @apply m-0 max-h-80 min-w-0 max-w-full overflow-auto overscroll-contain whitespace-pre-wrap rounded-xl border border-line-soft bg-field px-2.5 py-2 font-mono text-[0.7rem] leading-relaxed [overflow-wrap:anywhere] sm:text-xs; }
+  .ln-log-hit { @apply font-bold text-fg; }
+}
+
+/* ---------- Glazed glass: a soft top sheen on every glass surface ----------
+   Inside a cascade layer on purpose: utilities (absolute, fixed…) must win. An unlayered `position: relative`
+   here used to beat `absolute` on the menus, so opening a menu pushed the header taller. */
+@layer components {
+  .glass, .glass-strong, .card {
+    position: relative;
+    background-image: linear-gradient(180deg, rgb(255 255 255 / 0.22) 0%, rgb(255 255 255 / 0) 38%);
+  }
+  .dark .glass, .dark .glass-strong, .dark .card {
+    background-image: linear-gradient(180deg, rgb(255 255 255 / 0.07) 0%, rgb(255 255 255 / 0) 40%);
+  }
+}
+/* No blur on top of blur: a glass surface inside another one only shows its parent (the parent is its "backdrop
+   root" in Chrome and Safari), so blurring again costs a second pass for nothing and looked flat. */
+:is(.glass, .glass-strong, .card, .ln-pop, dialog) :is(.glass, .glass-strong, .card) {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+/* People who ask the system for less transparency get solid surfaces */
+@media (prefers-reduced-transparency: reduce) {
+  :root { --surface: rgb(255 252 246 / 0.97); --surface-strong: #fffdf8; --surface-soft: rgb(255 255 255 / 0.7); }
+  .dark { --surface: #101a2c; --surface-strong: #142034; --surface-soft: rgb(255 255 255 / 0.08); }
+  .glass, .glass-strong, .card, .ln-pop, .ln-veil { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+/* Browsers without backdrop-filter (old Firefox/Android): more opaque surfaces so text stays readable */
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  :root { --surface: rgb(255 252 246 / 0.94); --surface-strong: rgb(255 253 248 / 0.98); }
+  .dark { --surface: rgb(16 24 40 / 0.95); --surface-strong: rgb(18 28 46 / 0.98); }
+}
+
+/* ---------- Display & accessibility preferences (classes on <html>, see shared/utils/a11y.ts) ---------- */
+html.no-glass { --surface: rgb(255 252 246 / 0.97); --surface-strong: #fffdf8; --surface-soft: rgb(255 255 255 / 0.7); }
+html.no-glass.dark { --surface: #101a2c; --surface-strong: #142034; --surface-soft: rgb(255 255 255 / 0.08); }
+html.no-glass .glass, html.no-glass .glass-strong, html.no-glass .card {
+  -webkit-backdrop-filter: none; backdrop-filter: none; background-image: none;
+}
+html.contrast-high { --fg: #000; --muted: #1d2a24; --line: rgb(0 0 0 / 0.55); --line-soft: rgb(0 0 0 / 0.4); --surface: rgb(255 255 255 / 0.96); --surface-strong: #fff; --primary: #8f0e25; }
+html.contrast-high.dark { --fg: #fff; --muted: #e3e8f0; --line: rgb(255 255 255 / 0.6); --line-soft: rgb(255 255 255 / 0.45); --surface: rgb(6 10 18 / 0.96); --surface-strong: #060a12; --primary: #ff9aab; }
+html.contrast-high body::after { background: var(--bg); opacity: 0.86; }
+html.contrast-high .link, html.contrast-high a { text-decoration: underline; }
+html.reading-font body { font-family: Verdana, "Atkinson Hyperlegible", Tahoma, "DejaVu Sans", system-ui, sans-serif; }
+html.reading-spacing body { letter-spacing: 0.03em; word-spacing: 0.1em; line-height: 1.75; }
+html.reading-spacing p, html.reading-spacing li { margin-bottom: 0.35em; }
+
+/* Animations: "off" disables everything, "reduced" (or "auto" + OS reduce) keeps only short fades */
+html.motion-off *, html.motion-off *::before, html.motion-off *::after {
+  -webkit-animation: none !important; animation: none !important; -webkit-transition: none !important; transition: none !important; scroll-behavior: auto !important;
+}
+html.motion-reduced *, html.motion-reduced *::before, html.motion-reduced *::after {
+  animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.12s !important; scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.motion-auto *, html.motion-auto *::before, html.motion-auto *::after {
+    animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.12s !important; scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Page transitions (SPA navigation) ---------- */
+.page-enter-active, .page-leave-active { -webkit-transition: opacity 0.22s ease, -webkit-transform 0.22s ease; transition: opacity 0.22s ease, transform 0.22s ease; }
+.page-enter-from { opacity: 0; -webkit-transform: translateY(6px); transform: translateY(6px); }
+.page-leave-to { opacity: 0; -webkit-transform: translateY(-4px); transform: translateY(-4px); }
+
+/* ---------- Sign-up steps: a short horizontal slide (forward from the right, back from the left) ---------- */
+.step-forward-enter-active, .step-forward-leave-active, .step-backward-enter-active, .step-backward-leave-active {
+  transition: opacity 0.26s ease, transform 0.26s cubic-bezier(0.22, 0.8, 0.2, 1);
+}
+.step-forward-enter-from, .step-backward-leave-to { opacity: 0; transform: translateX(2.5rem); }
+.step-forward-leave-to, .step-backward-enter-from { opacity: 0; transform: translateX(-2.5rem); }
+html.motion-reduced :is(.step-forward-enter-from, .step-forward-leave-to, .step-backward-enter-from, .step-backward-leave-to) { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html.motion-auto :is(.step-forward-enter-from, .step-forward-leave-to, .step-backward-enter-from, .step-backward-leave-to) { transform: none; }
+}
+/* Touch screens: no field may be smaller than 16 px, not even with a utility such as text-sm (that is what makes
+   phones zoom in on focus); unlayered and important so no utility wins. */
+@media (pointer: coarse) {
+  input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]), select, textarea { font-size: max(16px, 1em) !important; }
+}
+/* Connection bar (components/layout/ConnectivityBanner.vue): thin, fixed under the status bar / notch; the page moves
+   down by its height, so it never covers anything */
+.ln-connection-bar {
+  position: fixed; z-index: 90; left: 0; right: 0; top: 0;
+  display: flex; justify-content: center; align-items: flex-end; width: 100%; min-width: 0;
+  padding: env(safe-area-inset-top) max(0.5rem, env(safe-area-inset-right)) 0 max(0.5rem, env(safe-area-inset-left));
+  min-height: calc(1.15rem + env(safe-area-inset-top));
+  font-size: 0.7rem; font-weight: 700; line-height: 1.15rem; color: #fff;
+  box-shadow: 0 1px 6px rgb(0 0 0 / 0.25); transition: background-color 0.4s ease;
+}
+.ln-connection-bar.is-offline { background: #b3122e; }
+.ln-connection-bar.is-maintenance { background: #0b4f8a; }
+.ln-connection-bar.is-back { background: #13774a; }
+body:has(.ln-connection-bar) { padding-top: 1.15rem; transition: padding-top 0.25s ease; }
+.ln-bar-enter-active, .ln-bar-leave-active { transition: transform 0.25s ease, opacity 0.25s ease; }
+.ln-bar-enter-from, .ln-bar-leave-to { transform: translateY(-100%); opacity: 0; }
+/* The message, once per outage: a small card at the bottom (above the phone's bottom bar). Only the card takes taps:
+   the rest of the page stays usable around it */
+.ln-connection-dock {
+  position: fixed; z-index: 90; left: 0; right: 0;
+  bottom: calc(var(--bottom-bar-height, 0px) + env(safe-area-inset-bottom) + 0.6rem);
+  display: flex; justify-content: center; padding-inline: 0.75rem; pointer-events: none;
+}
+.ln-connection-card {
+  display: flex; align-items: flex-start; gap: 0.6rem; width: min(28rem, 100%); padding: 0.6rem 0.6rem 0.6rem 0.85rem;
+  border-radius: 0.9rem; text-align: left; font-size: 0.8rem; line-height: 1.35; color: #fff; pointer-events: auto;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.3); overflow-wrap: break-word;
+}
+.ln-connection-card.is-offline { background: #b3122e; }
+.ln-connection-card.is-maintenance { color: #e6f4ff; background: #0b4f8a; border: 2px solid #7cc4ff; }
+.ln-connection-close {
+  display: grid; place-items: center; flex-shrink: 0; width: 2.25rem; height: 2.25rem; margin-left: auto; border-radius: 999px;
+  font-size: 0.95rem; color: inherit; background: rgb(255 255 255 / 0.16);
+}
+.ln-connection-close:hover { background: rgb(255 255 255 / 0.28); }
+.ln-card-enter-active, .ln-card-leave-active { transition: transform 0.25s ease, opacity 0.25s ease; }
+.ln-card-enter-from, .ln-card-leave-to { transform: translateY(1rem); opacity: 0; }
+/* Short notices from the top (slow link, passing problem, back online) */
+.ln-connectivity-toasts {
+  position: fixed; z-index: 95; left: 0; right: 0; top: calc(env(safe-area-inset-top) + 0.5rem);
+  display: grid; justify-items: center; gap: 0.4rem; padding-inline: 0.75rem; pointer-events: none;
+}
+.ln-connectivity-toast {
+  display: flex; align-items: flex-start; gap: 0.5rem; width: min(26rem, 100%); padding: 0.55rem 0.85rem; border-radius: 0.9rem;
+  font-size: 0.85rem; font-weight: 700; line-height: 1.3; pointer-events: auto; box-shadow: 0 6px 18px rgb(0 0 0 / 0.25);
+  overflow-wrap: break-word;
+}
+.ln-connectivity-toast.is-slow { color: #3a2a00; background: #ffd75e; }
+.ln-connectivity-toast.is-unstable { color: #fff; background: #8a5d00; }
+.ln-connectivity-toast.is-back { color: #fff; background: #13774a; }
+.ln-drop-enter-active, .ln-drop-leave-active { transition: transform 0.3s ease, opacity 0.3s ease; }
+.ln-drop-enter-from, .ln-drop-leave-to { transform: translateY(-1.5rem); opacity: 0; }
+/* A floating card (install hint, notifications) never covers the end of the page: the page grows by its height */
+body:has(.ln-floating-card) { padding-bottom: calc(8rem + env(safe-area-inset-bottom)); }
+/* Budget marker (components/layout/BudgetMarker.vue) on the "Reservations" tab: a dot, "!" when over budget */
+.ln-budget-marker {
+  display: inline-grid; place-items: center; flex-shrink: 0;
+  width: 0.6rem; height: 0.6rem; border-radius: 999px;
+  font-size: 0.62rem; font-weight: 900; line-height: 1;
+  box-shadow: 0 0 0 2px var(--surface-strong);
+}
+.ln-budget-marker-alert { width: 0.95rem; height: 0.95rem; }
+.ln-budget-marker-floating { position: absolute; top: -0.2rem; right: -0.45rem; }
+/* "* Required" only where a form has an asterisk (browsers without :has show it always, which is harmless) */
+:where(form, [role="form"], dialog):not(:has(.ln-required-mark)) .ln-required-legend { display: none; }
+/* The code boxes: one real field over six drawn boxes */
+.code-boxes { position: relative; }
+.code-boxes input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; color: transparent; caret-color: transparent; font-size: 16px; letter-spacing: 0; }
+
+/* ---------- Christmas celebration: falling streamers, stars and snowflakes over the countdown ---------- */
+.celebration-piece {
+  position: absolute; top: -2rem; display: block; color: var(--piece-color); font-size: var(--piece-size); line-height: 1;
+  animation-name: celebration-fall; animation-timing-function: linear; animation-iteration-count: infinite;
+}
+.celebration-piece.is-streamer {
+  width: calc(var(--piece-size) * 0.45); height: calc(var(--piece-size) * 1.8); border-radius: 2px;
+  background: linear-gradient(180deg, var(--piece-color), transparent 140%);
+}
+.celebration-piece.is-snow { color: #ffffff; text-shadow: 0 0 6px rgb(255 255 255 / 0.7); }
+.celebration-rain.is-still .celebration-piece { animation: none; opacity: 0.75; }
+@keyframes celebration-fall {
+  0% { transform: translate3d(0, -2rem, 0) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translate3d(var(--piece-drift), 26rem, 0) rotate(540deg); opacity: 0; }
+}
+
+/* Font Awesome icons (components/ui/FaIcon.vue): as tall as the text, a little wider for the wide glyphs */
+.ln-fa { display: inline-block; width: 1.25em; height: 1em; vertical-align: -0.125em; overflow: visible; flex-shrink: 0; }
+
+/* ---------- Lottie hosts ---------- */
+.lottie { line-height: 0; vertical-align: middle; }
+.lottie > svg { display: block; width: 100%; height: 100%; }
+
+/* ---------- Small reusable keyframes (prefixed for old WebKit) ---------- */
+@-webkit-keyframes ln-shake { 0%, 100% { -webkit-transform: none; } 20% { -webkit-transform: translateX(-6px); } 40% { -webkit-transform: translateX(6px); } 60% { -webkit-transform: translateX(-3px); } 80% { -webkit-transform: translateX(3px); } }
+@keyframes ln-shake { 0%, 100% { transform: none; } 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(3px); } }
+.ln-shake { -webkit-animation: ln-shake 0.4s ease both; animation: ln-shake 0.4s ease both; }
+@-webkit-keyframes ln-pop-in { from { opacity: 0; -webkit-transform: scale(0.92); } to { opacity: 1; -webkit-transform: none; } }
+@keyframes ln-pop-in { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: none; } }
+.ln-pop-in { -webkit-animation: ln-pop-in 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; animation: ln-pop-in 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+@-webkit-keyframes ln-rise { from { opacity: 0; -webkit-transform: translateY(10px); } to { opacity: 1; -webkit-transform: none; } }
+@keyframes ln-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.ln-stagger > * { -webkit-animation: ln-rise 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation: ln-rise 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.ln-stagger > *:nth-child(2) { -webkit-animation-delay: 0.04s; animation-delay: 0.04s; }
+.ln-stagger > *:nth-child(3) { -webkit-animation-delay: 0.08s; animation-delay: 0.08s; }
+.ln-stagger > *:nth-child(4) { -webkit-animation-delay: 0.12s; animation-delay: 0.12s; }
+.ln-stagger > *:nth-child(5) { -webkit-animation-delay: 0.16s; animation-delay: 0.16s; }
+.ln-stagger > *:nth-child(6) { -webkit-animation-delay: 0.2s; animation-delay: 0.2s; }
+.ln-stagger > *:nth-child(n+7) { -webkit-animation-delay: 0.24s; animation-delay: 0.24s; }
+
+
+/* ---------- Switch and range slider (shared form controls) ---------- */
+.ln-switch {
+  position: relative; width: 3.1rem; height: 1.8rem; border-radius: 999px; cursor: pointer;
+  background: rgb(120 130 140 / 0.45); border: 1px solid var(--line);
+  -webkit-transition: background-color 0.2s ease; transition: background-color 0.2s ease;
+}
+.ln-switch.is-on { background: #1f8a5b; }
+.ln-switch:disabled { opacity: 0.5; cursor: not-allowed; }
+.ln-switch-knob {
+  position: absolute; top: 0.15rem; left: 0.15rem; width: 1.4rem; height: 1.4rem; border-radius: 999px; background: #fff;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.3);
+  -webkit-transition: -webkit-transform 0.22s cubic-bezier(0.3, 1.4, 0.5, 1); transition: transform 0.22s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.ln-switch.is-on .ln-switch-knob { -webkit-transform: translateX(1.3rem); transform: translateX(1.3rem); }
+.ln-range { -webkit-appearance: none; appearance: none; height: 2.75rem; background: transparent; cursor: pointer; min-width: 0; }
+.ln-range:focus { outline: none; }
+.ln-range::-webkit-slider-runnable-track { height: 0.5rem; border-radius: 999px; background: linear-gradient(90deg, var(--color-berry-500) var(--fill, 50%), rgb(120 130 140 / 0.35) var(--fill, 50%)); }
+.ln-range::-moz-range-track { height: 0.5rem; border-radius: 999px; background: rgb(120 130 140 / 0.35); }
+.ln-range::-moz-range-progress { height: 0.5rem; border-radius: 999px; background: var(--color-berry-500); }
+.ln-range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 1.6rem; height: 1.6rem; margin-top: -0.55rem; border-radius: 999px; background: #fff; border: 3px solid var(--color-berry-600); box-shadow: 0 2px 8px rgb(0 0 0 / 0.3); }
+.ln-range::-moz-range-thumb { width: 1.3rem; height: 1.3rem; border-radius: 999px; background: #fff; border: 3px solid var(--color-berry-600); box-shadow: 0 2px 8px rgb(0 0 0 / 0.3); }
+.ln-range:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--color-gold-400); outline-offset: 2px; }
+.ln-range:focus-visible::-moz-range-thumb { outline: 3px solid var(--color-gold-400); outline-offset: 2px; }
+.ln-range:disabled { opacity: 0.5; cursor: not-allowed; }
+
+
+/* ---------- Charts (validated categorical slots 1–2 and a sequential ramp, separate light/dark steps) ---------- */
+.viz { --viz-1: #2a78d6; --viz-2: #eb6834; --viz-seq-1: #c5dcf6; --viz-seq-2: #7fb0ec; --viz-seq-3: #2a78d6; --viz-seq-4: #17508f; }
+.dark .viz { --viz-1: #3987e5; --viz-2: #d95926; --viz-seq-1: #1f3b5e; --viz-seq-2: #2c5f9c; --viz-seq-3: #3987e5; --viz-seq-4: #8fbdf2; }
+.viz-grid { stroke: var(--line-soft); stroke-width: 1; }
+.viz-base { stroke: var(--muted); stroke-opacity: 0.5; stroke-width: 1; }
+.viz-axis { fill: var(--muted); font-size: 12px; }
+.viz-hover { fill: var(--line-soft); }
+.viz-tip {
+  position: absolute; z-index: 5; -webkit-transform: translate(-50%, calc(-100% - 8px)); transform: translate(-50%, calc(-100% - 8px));
+  display: grid; gap: 0.15rem; padding: 0.45rem 0.65rem; border-radius: 0.6rem; font-size: 0.8rem; white-space: nowrap; pointer-events: none;
+  background: var(--surface-strong); border: 1px solid var(--line); box-shadow: var(--shadow-pop); color: var(--fg);
+}
+
+/* Menus: scale + fade from their corner */
+.menu-enter-active { -webkit-transition: opacity 0.16s ease, -webkit-transform 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.15); transition: opacity 0.16s ease, transform 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.15); }
+.menu-leave-active { -webkit-transition: opacity 0.12s ease, -webkit-transform 0.12s ease; transition: opacity 0.12s ease, transform 0.12s ease; }
+.menu-enter-from, .menu-leave-to { opacity: 0; -webkit-transform: scale(0.94) translateY(-4px); transform: scale(0.94) translateY(-4px); }
+
+/* ---------- Side drawer (menu on phones/tablets) and smooth size changes ---------- */
+.drawer-enter-active, .drawer-leave-active { transition: opacity 0.24s ease; }
+.drawer-enter-active .drawer-panel, .drawer-leave-active .drawer-panel { transition: transform 0.28s cubic-bezier(0.22, 0.8, 0.2, 1); }
+.drawer-enter-from, .drawer-leave-to { opacity: 0; }
+.drawer-enter-from .drawer-panel[data-side="left"], .drawer-leave-to .drawer-panel[data-side="left"] { transform: translateX(-104%); }
+.drawer-enter-from .drawer-panel[data-side="right"], .drawer-leave-to .drawer-panel[data-side="right"] { transform: translateX(104%); }
+html.ln-scroll-lock, html.ln-scroll-lock body { overflow: hidden; }
+/* Collapsible blocks animate their height instead of jumping (Chromium 131+; elsewhere they simply open) */
+@media (prefers-reduced-motion: no-preference) {
+  :root { interpolate-size: allow-keywords; }
+  details::details-content { block-size: 0; overflow-y: clip; transition: block-size 0.25s ease, content-visibility 0.25s allow-discrete; }
+  details[open]::details-content { block-size: auto; }
+}
+/* Expand/collapse helper: <div class="ln-collapse" :data-open="open"><div>…</div></div> */
+.ln-collapse { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.25s ease; }
+.ln-collapse[data-open="true"] { grid-template-rows: 1fr; }
+.ln-collapse > * { min-height: 0; overflow: hidden; }
+html.motion-off .drawer-enter-active, html.motion-off .drawer-leave-active, html.motion-off .drawer-panel, html.motion-off .ln-collapse { transition: none !important; }
+
+/* Menus and sub-menus that open over the content: blurred and nearly opaque, so the page behind never hurts readability */
+.ln-pop {
+  background-color: rgb(255 252 246 / 0.9);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(150%);
+}
+.dark .ln-pop { background-color: rgb(14 22 37 / 0.9); }
+html.no-glass .ln-pop { background-color: rgb(255 252 246 / 0.98); }
+html.no-glass.dark .ln-pop { background-color: rgb(14 22 37 / 0.98); }
+html.contrast-high .ln-pop { background-color: var(--surface-strong); }
+
+/* ---------- Modal layer ----------
+   --app-viewport-height comes from visualViewport (plugins/03.viewport.client.ts): it excludes the on-screen
+   keyboard and browser toolbars where 100dvh does not (iOS 16–26, standalone apps, Chromium/Firefox on Android). */
+:root { --modal-gap: 0.5rem; }
+@media (min-width: 640px) { :root { --modal-gap: 1rem; } }
+.ln-modal-height {
+  max-height: calc(100vh - 2 * var(--modal-gap));
+  max-height: calc(min(100dvh, var(--app-viewport-height, 100dvh)) - 2 * var(--modal-gap) - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+}
+/* Between the page and a modal: a slightly dark, slightly transparent layer with a stronger blur */
+dialog.ln-modal::backdrop {
+  background: rgb(6 12 22 / 0.5);
+  -webkit-backdrop-filter: blur(14px) saturate(115%);
+  backdrop-filter: blur(14px) saturate(115%);
+}
+html.no-glass dialog.ln-modal::backdrop { background: rgb(6 12 22 / 0.7); -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* 16.11.0: the blurred layer fades in; closing fades the modal (a still copy of it) and the layer out together, in
+   220 ms (MODAL_CLOSE_MS in utils/modal-dismiss.ts); with animations off or reduced it closes at once */
+@keyframes ln-backdrop-in { from { opacity: 0; } }
+@keyframes ln-backdrop-out { to { opacity: 0; } }
+@keyframes ln-modal-out { to { opacity: 0; transform: translateY(6px) scale(0.985); } }
+dialog.ln-modal[open]::backdrop { animation: ln-backdrop-in 0.2s ease-out; }
+dialog.ln-modal.is-closing::backdrop { animation: ln-backdrop-out 220ms cubic-bezier(0.4, 0, 1, 1) forwards; }
+dialog.ln-modal.is-closing > .ln-modal-panel { animation: ln-modal-out 220ms cubic-bezier(0.4, 0, 1, 1) forwards; pointer-events: none; }
+html.motion-off dialog.ln-modal::backdrop, html.motion-reduced dialog.ln-modal::backdrop { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { html.motion-auto dialog.ln-modal::backdrop { animation: none !important; } }
+/* Pop-over menus and the drawer veil blur what is behind them too */
+.ln-veil {
+  background: rgb(6 12 22 / 0.35);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+html.no-glass .ln-veil { background: rgb(6 12 22 / 0.55); -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/* Photo cropper: the stage never takes more than about half of the visible height, so the zoom and the buttons stay
+   on screen in portrait phones (a tall photo used to push them under the browser toolbar). */
+.ln-crop-stage {
+  --stage-max-height: min(52dvh, calc(var(--app-viewport-height, 100dvh) * 0.5));
+  width: min(100%, 480px, calc(var(--stage-max-height) * var(--stage-ratio, 1)));
+}
+
+/* Christmas lights under the header: a tile of six bulbs repeated sideways at a fixed size (same spacing and
+   speed on every screen); the twinkle lives in the SVG, the still tile replaces it when motion is off or reduced. */
+.ln-lights {
+  display: block; width: 100%; height: 0.875rem;
+  background: url("../site/lights.svg") repeat-x left top / auto 100%;
+}
+@media (min-width: 640px) { .ln-lights { height: 1rem; } }
+html.motion-off .ln-lights, html.motion-reduced .ln-lights { background-image: url("../site/lights-still.svg"); }
+@media (prefers-reduced-motion: reduce) { html.motion-auto .ln-lights { background-image: url("../site/lights-still.svg"); } }
+
+/* ---------- Wish badges (components/gift/badges, 16.4): the stars and "second-hand is fine" ----------
+   A small rounded plate, translucent (≈ 80 %) and blurring what is behind it (a photo, a row), with a solid symbol.
+   As wide as its content: one, two or three stars half over one another. Gold for the stars, green for re-use;
+   darker plates in the dark theme. Solid plates where blur is missing or less transparency is asked for. */
+.ln-badge {
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; gap: 0;
+  height: 1.6em; padding-inline: 0.4em; border-radius: 0.55em; font-size: 0.82rem; line-height: 1;
+  color: var(--badge-ink, var(--fg)); background: var(--badge-bg); border: 1px solid var(--badge-border);
+  -webkit-backdrop-filter: blur(10px) saturate(160%); backdrop-filter: blur(10px) saturate(160%);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.16), 0 3px 10px -3px rgb(0 0 0 / 0.3);
+}
+.ln-badge svg { display: block; flex-shrink: 0; overflow: visible; }
+.ln-badge-sm { font-size: 0.7rem; }
+.ln-badge-stars { --badge-bg: rgb(255 241 190 / 0.8); --badge-border: rgb(201 151 26 / 0.55); --star-fill: #ffc629; --star-edge: #8f5c00; }
+.dark .ln-badge-stars { --badge-bg: rgb(56 40 6 / 0.8); --badge-border: rgb(240 192 80 / 0.45); --star-fill: #ffcf3d; --star-edge: #241700; }
+.ln-star { width: 1.14em; height: 1.14em; }
+.ln-star + .ln-star { margin-left: -0.44em; }
+.ln-star path { fill: var(--star-fill); stroke: var(--star-edge); stroke-width: 34px; stroke-linejoin: round; paint-order: stroke fill; }
+.ln-badge-reuse { --badge-bg: rgb(21 122 71 / 0.8); --badge-border: rgb(255 255 255 / 0.45); --badge-ink: #fff; padding-inline: 0.42em; }
+.dark .ln-badge-reuse { --badge-bg: rgb(17 104 60 / 0.82); --badge-border: rgb(79 209 151 / 0.5); }
+.ln-reuse { width: 1.05em; height: 1.05em; }
+/* Labels on photos ("9 options", "3 photos"): the same frosted plate, neutral */
+.ln-badge-count { --badge-bg: rgb(255 253 248 / 0.86); --badge-border: rgb(240 90 114 / 0.5); padding-inline: 0.65em; font-size: 0.75rem; font-weight: 800; }
+.dark .ln-badge-count { --badge-bg: rgb(13 21 37 / 0.82); --badge-border: rgb(240 90 114 / 0.55); }
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .ln-badge-stars { --badge-bg: rgb(255 241 190 / 0.96); } .dark .ln-badge-stars { --badge-bg: rgb(56 40 6 / 0.96); }
+  .ln-badge-reuse { --badge-bg: rgb(21 122 71 / 0.96); } .ln-badge-count { --badge-bg: rgb(255 253 248 / 0.97); } .dark .ln-badge-count { --badge-bg: rgb(13 21 37 / 0.96); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .ln-badge { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .ln-badge-stars { --badge-bg: #fff1be; } .dark .ln-badge-stars { --badge-bg: #382806; }
+  .ln-badge-reuse { --badge-bg: #157a47; } .ln-badge-count { --badge-bg: #fffdf8; } .dark .ln-badge-count { --badge-bg: #0d1525; }
+}
+html.no-glass .ln-badge, html.contrast-high .ln-badge { -webkit-backdrop-filter: none; backdrop-filter: none; }
+html.no-glass .ln-badge-stars, html.contrast-high .ln-badge-stars { --badge-bg: #fff1be; --badge-border: #8f5c00; }
+html.no-glass.dark .ln-badge-stars, html.contrast-high.dark .ln-badge-stars { --badge-bg: #382806; --badge-border: #f0c050; }
+html.no-glass .ln-badge-reuse, html.contrast-high .ln-badge-reuse { --badge-bg: #157a47; }
+html.no-glass .ln-badge-count, html.contrast-high .ln-badge-count { --badge-bg: #fffdf8; }
+html.no-glass.dark .ln-badge-count, html.contrast-high.dark .ln-badge-count { --badge-bg: #0d1525; }
+/* "Updating…" while a page shown from its kept copy asks the server again (components/ui/RefreshIndicator.vue) */
+.ln-refresh-indicator {
+  position: fixed; z-index: 80; right: max(0.75rem, env(safe-area-inset-right));
+  bottom: calc(var(--bottom-bar-height, 0px) + env(safe-area-inset-bottom) + 0.75rem);
+  display: flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.8rem 0.3rem 0.35rem; border-radius: 999px; pointer-events: none;
+}
+/* A row of links that scrolls sideways (the members' top bar): the focus ring goes inside each link, where the row's
+   clipping cannot cut it and it never sticks out of the bar */
+.ln-nav-row :focus-visible { outline-offset: -3px; }
+/* Hover on the bar's own icons (16.4), mouse only and without reduced motion: the photo lifts a little, the menu
+   button nudges (the Lottie icons play their own animation, components/ui/LottieIcon.vue) */
+@media (hover: hover) and (pointer: fine) {
+  .ln-avatar-link > :is(img, .ln-photo) { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+  .ln-avatar-link:hover > :is(img, .ln-photo) { transform: translateY(-1px) scale(1.06); box-shadow: 0 4px 12px -4px rgb(0 0 0 / 0.45); }
+  .ln-hover-nudge:hover > .lottie { animation: ln-nudge 0.45s ease; }
+}
+@keyframes ln-nudge { 0%, 100% { transform: none; } 30% { transform: rotate(-8deg) scale(1.06); } 65% { transform: rotate(5deg); } }
+
+
+/* ---------- 16.9.0: the bell with something new (glow, swing and a pinging badge) ---------- */
+.ln-bell-alert {
+  background: radial-gradient(circle at 50% 45%, rgb(250 204 21 / 0.38), rgb(250 204 21 / 0.08) 62%, transparent 72%);
+  box-shadow: 0 0 0 2px rgb(234 179 8 / 0.75), 0 0 18px 2px rgb(250 204 21 / 0.55);
+}
+.ln-bell-badge-ping::after {
+  content: ''; position: absolute; inset: 0; border-radius: 9999px; background: inherit; opacity: 0.7; z-index: -1;
+}
+/* The motion preference (off, reduced, the system's) stops these like every other animation (see above) */
+.ln-bell-alert { animation: ln-bell-glow 2.4s ease-in-out infinite; }
+.ln-bell-alert > .lottie { animation: ln-bell-swing 4s ease-in-out infinite; transform-origin: 50% 12%; }
+.ln-bell-badge-ping::after { animation: ln-badge-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite; }
+@keyframes ln-bell-glow { 0%, 100% { box-shadow: 0 0 0 2px rgb(234 179 8 / 0.75), 0 0 12px 1px rgb(250 204 21 / 0.45); } 50% { box-shadow: 0 0 0 3px rgb(234 179 8 / 0.95), 0 0 24px 6px rgb(250 204 21 / 0.7); } }
+@keyframes ln-bell-swing { 0%, 70%, 100% { transform: none; } 74% { transform: rotate(16deg); } 79% { transform: rotate(-13deg); } 84% { transform: rotate(9deg); } 89% { transform: rotate(-5deg); } 94% { transform: rotate(2deg); } }
+@keyframes ln-badge-ping { 0% { transform: scale(1); opacity: 0.7; } 75%, 100% { transform: scale(2.1); opacity: 0; } }
+
+/* ---------- 16.10.0: the summary page's top (a gold light runs along its edge; the animation floats on a glowing tile) ---------- */
+.ln-summary-hero::after {
+  content: ''; position: absolute; inset-inline: 1.25rem; top: 0; height: 3px; border-radius: 9999px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgb(240 192 80 / 0.95), rgb(226 64 90 / 0.8), transparent);
+  background-size: 50% 100%; background-repeat: no-repeat; background-position: -100% 0;
+  -webkit-animation: ln-summary-shine 4.5s ease-in-out 0.6s infinite; animation: ln-summary-shine 4.5s ease-in-out 0.6s infinite;
+}
+.ln-summary-badge {
+  background: radial-gradient(circle at 50% 42%, rgb(250 204 21 / 0.3), rgb(31 138 91 / 0.14) 58%, transparent 76%);
+  box-shadow: inset 0 0 0 1px rgb(240 192 80 / 0.4), 0 8px 24px -14px rgb(15 94 61 / 0.6);
+}
+.ln-summary-badge > .lottie { -webkit-animation: ln-summary-float 4.5s ease-in-out 1.8s infinite; animation: ln-summary-float 4.5s ease-in-out 1.8s infinite; }
+@-webkit-keyframes ln-summary-shine { 0% { background-position: -100% 0; } 60%, 100% { background-position: 200% 0; } }
+@keyframes ln-summary-shine { 0% { background-position: -100% 0; } 60%, 100% { background-position: 200% 0; } }
+@-webkit-keyframes ln-summary-float { 0%, 100% { -webkit-transform: none; } 50% { -webkit-transform: translateY(-5px); } }
+@keyframes ln-summary-float { 0%, 100% { transform: none; } 50% { transform: translateY(-5px); } }
+
+/* ---------- 16.10.0: the summary's tables. Wide screens: plain rows; phones: every row is a small card (photo, what
+   matters with its details underneath, actions on the right) and the wide-only columns and the header step aside ---------- */
+.ln-summary-table { width: 100%; border-collapse: collapse; text-align: left; }
+.ln-summary-table th { padding: 0.5rem; font-size: 0.875rem; font-weight: 700; color: var(--muted); border-bottom: 2px solid var(--line); white-space: nowrap; }
+.ln-summary-table td { padding: 0.6rem 0.5rem; vertical-align: middle; border-bottom: 1px solid var(--line-soft); }
+.ln-summary-table tbody:last-child tr:last-child td { border-bottom: 0; }
+.ln-summary-table .ln-cell-end { text-align: right; }
+/* 16.11.0: a group's wishes (options, or a combined gift) together under its heading, with a soft band on their left */
+.ln-summary-table tr.ln-row-group-head th { padding: 0.85rem 0.5rem 0.4rem; font-size: 1rem; font-weight: 400; color: var(--fg); white-space: normal; border-bottom: 1px solid var(--line-soft); background: var(--primary-soft); border-radius: 0.75rem 0.75rem 0 0; }
+.ln-summary-table tr.ln-row-in-group > td:first-child { box-shadow: inset 3px 0 0 var(--line); padding-left: 0.85rem; }
+.ln-summary-table tbody.ln-summary-group:not(:last-child) tr:last-child td { border-bottom: 2px solid var(--line); }
+@media (max-width: 47.99rem) {
+  .ln-summary-table { display: block; }
+  .ln-summary-table thead, .ln-summary-table .ln-cell-wide { display: none; }
+  .ln-summary-table tbody { display: grid; gap: 0.5rem; }
+  .ln-summary-table tbody + tbody { margin-top: 0.5rem; }
+  .ln-summary-table tbody.ln-summary-group { padding: 0.5rem; border: 1px solid var(--line); border-radius: 1.15rem; background: var(--primary-soft); }
+  .ln-summary-table tr.ln-row-group-head { display: block; padding: 0.1rem 0.25rem; border: 0; background: none; }
+  .ln-summary-table tr.ln-row-group-head th { display: block; padding: 0; border: 0; background: none; }
+  .ln-summary-table tr.ln-row-in-group > td:first-child { box-shadow: none; padding-left: 0; }
+  .ln-summary-table tbody.ln-summary-group:not(:last-child) tr:last-child td { border-bottom: 0; }
+  .ln-summary-table tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 0.15rem 0.65rem; padding: 0.6rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface-soft); }
+  .ln-summary-table tr.ln-row-photo { grid-template-columns: 3.5rem minmax(0, 1fr) auto; }
+  .ln-summary-table td { display: block; padding: 0; border: 0; }
+  .ln-summary-table .ln-cell-photo { grid-column: 1; grid-row: 1 / span 3; }
+  .ln-summary-table .ln-cell-actions { grid-column: -2; grid-row: 1 / span 3; }
+}
+
+/* 16.13.0 photos (components/ui/PhotoLayers): a backdrop in the theme's color under every picture, so one without
+   background (transparent) shows a calm surface instead of whatever is behind; and a spinner while a picture loads */
+:root { --photo-backdrop: rgb(246 239 228 / 0.85); --photo-spinner: var(--primary); }
+.dark { --photo-backdrop: rgb(6 11 20 / 0.85); }
+.ln-photo-backdrop {
+  position: absolute; inset: 0; background: var(--photo-backdrop);
+  -webkit-backdrop-filter: blur(28px) saturate(1.15); backdrop-filter: blur(28px) saturate(1.15);
+}
+.ln-photo-spinner {
+  position: absolute; inset: 0; margin: auto; width: clamp(12px, 26%, 44px); aspect-ratio: 1; border-radius: 9999px; pointer-events: none;
+  background: conic-gradient(from 0deg, transparent 0deg, color-mix(in oklab, var(--photo-spinner) 35%, transparent) 120deg, var(--photo-spinner) 330deg, transparent 360deg);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+  filter: drop-shadow(0 0 3px rgb(0 0 0 / 0.25)); animation: ln-photo-spin 0.85s linear infinite;
+}
+.ln-photo-spinner.is-corner { inset: auto 0.6rem 0.6rem auto; width: 1.1rem; margin: 0; opacity: 0.85; }
+@keyframes ln-photo-spin { to { transform: rotate(1turn); } }
+/* 16.13.0 photo editor: a checkerboard shows where a picture has no background */
+.ln-edit-stage {
+  background-color: var(--photo-backdrop);
+  background-image: conic-gradient(rgb(128 128 128 / 0.18) 25%, transparent 0 50%, rgb(128 128 128 / 0.18) 0 75%, transparent 0);
+  background-size: 22px 22px;
+}
+

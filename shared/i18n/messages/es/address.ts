@@ -1,0 +1,53 @@
+/** Spanish texts: address. */
+export const address = {
+  title: 'Dirección de envío',
+  shared: 'Compartir mi dirección con el grupo (para enviarme regalos)',
+  country: 'País',
+  countries: {
+    CL: 'Chile',
+    ES: 'España',
+    MX: 'México',
+    US: 'Estados Unidos',
+    GB: 'Reino Unido',
+  },
+  CL: {
+    line1: 'Calle y número',
+    line2: 'Depto / casa / block',
+    district: 'Comuna',
+    city: 'Ciudad',
+    region: 'Región',
+    postalCode: 'Código postal',
+  },
+  ES: {
+    line1: 'Dirección',
+    line2: 'Piso / puerta',
+    district: 'Barrio',
+    city: 'Localidad',
+    region: 'Provincia',
+    postalCode: 'Código postal',
+  },
+  MX: {
+    line1: 'Calle y número',
+    line2: 'Número interior',
+    district: 'Colonia',
+    city: 'Municipio / alcaldía',
+    region: 'Estado',
+    postalCode: 'Código postal',
+  },
+  US: {
+    line1: 'Dirección',
+    line2: 'Depto / suite',
+    district: 'Barrio',
+    city: 'Ciudad',
+    region: 'Estado',
+    postalCode: 'Código ZIP',
+  },
+  GB: {
+    line1: 'Dirección (línea 1)',
+    line2: 'Dirección (línea 2)',
+    district: 'Localidad',
+    city: 'Pueblo / ciudad',
+    region: 'Condado',
+    postalCode: 'Código postal',
+  },
+}

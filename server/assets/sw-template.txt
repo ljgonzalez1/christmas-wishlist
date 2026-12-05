@@ -1,0 +1,652 @@
+/* Lista Navideña — service worker. Template filled in by the server (server/modules/site-files/service-worker.ts):
+ * the deployment ID, the precache list and this host's addresses (API in priority order, the assets bucket, the
+ * photo buckets) below are written in when it is served (each placeholder appears exactly once; the server refuses
+ * a template where it does not). Not part of the client build.
+ *
+ * Every cache is namespaced with the DEPLOYMENT ID: a new deployment produces a different sw.js and, once active,
+ * deletes every cache of any other one (the page also clears what it stored: app/plugins/04.deployment.client.ts).
+ *
+ * - App shell (/_nuxt/* scripts, styles and the build manifest): precached on install, cache-first (hashed names).
+ * - System files (assets bucket: Lottie animations, icons, pictures): cache-first; re-checked against the API's
+ *   /site-assets when the device is (back) online and re-downloaded only when they changed.
+ * - Landing: the signed-out home page, precached (the first thing an installed app shows offline).
+ * - Pages: network-first (3.5 s), then the copy of the last visit (each copy is a full server-rendered page WITH its
+ *   data, so it works offline as a read-only snapshot), then the offline page listing every saved copy. Never
+ *   for /auth, /admin, /setup, /r or /logs.
+ * - Read API (GET <any API address>/…, also on another host): network-first (8 s), then the last answer. Writes
+ *   are never cached or replayed.
+ * - Read-only modes (the page says so: "offline" or "maintenance"): pages and reads come ONLY from these copies (no
+ *   request reaches the server or its database); reads marked x-ln-device-only too. A 503 "maintenance" answer is
+ *   replaced by the saved copy when there is one.
+ * - Photos (profiles and gifts buckets, on every file address), in every size (64, 128, 256, 512, 1024 and the photo):
+ *   cache-first ignoring the signed token in the URL (a photo never changes: a new one gets a new address). Every
+ *   photo the person may see is downloaded in the background, opened or not (the page sends the list, see
+ *   warmPhotos), smallest sizes first, so the app is fast and works offline. A stand-in answer (a size not made
+ *   yet, "no-store") is never kept. Never the admin's copies of the log (…/_logs/…).
+ * - Housekeeping: browsers give a site a limited space, so every copy carries the moment it was saved and, on
+ *   start-up and at most every HOUSEKEEPING_EVERY_MS while in use, each cache is cut to its own limit (count and
+ *   age, oldest out first). When the browser says the site uses more than STORAGE_BUDGET_BYTES or most of its
+ *   quota, everything private is cut further. A write the browser refuses (quota) never breaks the answer.
+ * - Private copies (pages, API answers, photos) are deleted on sign-out.
+ * - Web push: shows the notice and opens its page when tapped.
+ */
+const DEPLOYMENT = '__LN_DEPLOYMENT__'
+const PRECACHE_LIST = __LN_PRECACHE__
+const ADDRESSES = __LN_ADDRESSES__
+function absolute(address) { return new URL(address, self.location.origin).href }
+/** Without a trailing slash: "<base>/<path>" */
+const API_BASES = ADDRESSES.api.map(absolute)
+const ASSET_PREFIXES = ADDRESSES.assets.map(absolute)
+const PHOTO_PREFIXES = ADDRESSES.photos.map(absolute)
+const PREFIX = 'ln-' + DEPLOYMENT.slice(0, 8) + '-'
+const APP = PREFIX + 'app'
+const SITE = PREFIX + 'site'
+/** Photos never change (a new photo gets a new id): their copies outlive a new version of the site (16.3.1) */
+const CDN = 'ln-media'
+const PAGES = PREFIX + 'pages'
+const API = PREFIX + 'api'
+const META = PREFIX + 'meta'
+const META_SITE = '/__ln/site.json'
+const LANDING_KEY = '/__ln/landing'
+// Answers vary by Origin (CORS); a font preload or a photo request carries one, the stored copy may not
+const MATCH = { ignoreVary: true }
+// 16.10.2: six sizes of each gift photo (64 and 128 px added: a few KB each)
+const PHOTO_LIMIT = 18000
+const PAGE_LIMIT = 400
+const API_LIMIT = 600
+const DAY_MS = 86400000
+const MAX_AGE_MS = { photos: 365 * DAY_MS, pages: 30 * DAY_MS, api: 30 * DAY_MS }
+const HOUSEKEEPING_EVERY_MS = 10 * 60 * 1000
+/** Above this (or above STORAGE_QUOTA_SHARE of the browser's quota) the private caches are cut to a third */
+const STORAGE_BUDGET_BYTES = 1024 * 1024 * 1024
+const STORAGE_QUOTA_SHARE = 0.7
+const SAVED_AT_HEADER = 'x-ln-saved-at'
+/** A saved page's title (URI-encoded), for the list of saved pages shown offline */
+const TITLE_HEADER = 'x-ln-title'
+const LOG_COPY_PATH = /\/_logs\//
+/** Background copies: the pages a member can open (lists, profiles, settings) and the photos they show */
+const WARM_PAGE_LIMIT = 220
+const WARM_PHOTO_LIMIT = 600
+const PAGE_TIMEOUT_MS = 3500
+const API_TIMEOUT_MS = 8000
+const NO_PAGE_COPY = /^\/(?:auth|admin|setup|r|logs|mail)(?:\/|$)/
+const MODE_KEY = '/__ln/mode'
+const DEVICE_ONLY_HEADER = 'x-ln-device-only'
+let mode = null
+/** Paths after the API base that are never kept */
+// 16.11.1: the session is never answered from a copy (an old "no session" copy signed pages out offline)
+const NO_API_COPY = /^\/(?:health|admin|setup|password\/dictionary|me\/export|me\/offline-photos|site-assets|auth\/handoff|auth\/session)(?:\/|$|\?)/
+const SITE_WARMUP = /^(?:lottie-[a-z0-9-]+\.json|icon-(?:48|192|512)\.png|apple-touch-icon\.png|(?:avatar|gift)-default\.(?:svg|webp))$/
+
+/** The API base a URL belongs to, or null */
+function findApiBase(url) {
+  for (const base of API_BASES) if (url === base || url.startsWith(base + '/') || url.startsWith(base + '?')) return base
+  return null
+}
+
+function callApi(path, init) {
+  return fetch(API_BASES[0] + path, Object.assign({ credentials: 'include' }, init))
+}
+const precached = new Set(PRECACHE_LIST.map(function (entry) { return entry.url }))
+
+/**
+ * "online", "offline" or "maintenance", as the page last said (kept across restarts of the worker). A read-only mode
+ * only lasts MODE_LIFETIME_MS unless the page says it again (it does while it stays read-only): a mode left behind by
+ * a page that closed never keeps a later visit away from a server that is answering again.
+ */
+const MODE_LIFETIME_MS = 2 * 60 * 1000
+let modeSavedAt = 0
+
+async function readMode() {
+  if (!mode) {
+    const saved = await readJson(META, MODE_KEY)
+    mode = saved && typeof saved.mode === 'string' ? saved.mode : 'online'
+    modeSavedAt = saved && typeof saved.at === 'number' ? saved.at : 0
+  }
+  if (mode !== 'online' && Date.now() - modeSavedAt > MODE_LIFETIME_MS) mode = 'online'
+  return mode
+}
+
+/** Saves the page's mode and answers with the previous one (pages opened from copies then reload their data). */
+async function saveMode(next, port) {
+  const previous = await readMode()
+  mode = next === 'offline' || next === 'maintenance' ? next : 'online'
+  modeSavedAt = Date.now()
+  await writeJson(META, MODE_KEY, { mode: mode, at: modeSavedAt })
+  if (port) port.postMessage({ previous: previous })
+}
+
+const IDENTITY_KEY = '/__ln/identity'
+
+/**
+ * Private copies belong to one account: when the page says another account (or nobody) is signed in now, every
+ * private copy of the previous one is deleted before anything else is answered from them.
+ */
+async function saveIdentity(next) {
+  const saved = await readJson(META, IDENTITY_KEY)
+  const previous = saved && typeof saved.id === 'string' ? saved.id : null
+  const current = typeof next === 'string' && next ? next : null
+  if (previous !== current) {
+    await Promise.all([caches.delete(CDN), caches.delete(PAGES), caches.delete(API)])
+    await writeJson(META, IDENTITY_KEY, { id: current })
+  }
+}
+
+function isMaintenanceAnswer(response) {
+  return response.headers.get('x-ln-maintenance') === '1' || (response.redirected && new URL(response.url).pathname === '/maintenance')
+}
+
+function timeout(milliseconds) {
+  return new Promise(function (_, reject) { setTimeout(function () { reject(new Error('timeout')) }, milliseconds) })
+}
+
+async function readJson(cacheName, key) {
+  try {
+    const response = await (await caches.open(cacheName)).match(key)
+    return response ? await response.json() : null
+  }
+  catch (error) { return null }
+}
+
+async function writeJson(cacheName, key, value) {
+  await safePut(await caches.open(cacheName), key, new Response(JSON.stringify(value), { headers: { 'content-type': 'application/json' } }))
+}
+
+/** A copy that remembers when it was saved (the housekeeping's age limits read it). */
+async function stampResponse(response) {
+  const headers = new Headers(response.headers)
+  headers.set(SAVED_AT_HEADER, new Date().toISOString())
+  return new Response(await response.blob(), { status: response.status, statusText: response.statusText, headers: headers })
+}
+
+/** cache.put that never throws: a full quota triggers the housekeeping instead of breaking the answer. */
+async function safePut(cache, key, response) {
+  try {
+    await cache.put(key, response)
+    return true
+  }
+  catch (error) {
+    housekeep('tight')
+    return false
+  }
+}
+
+function readSavedAt(response) {
+  const value = Date.parse(response.headers.get(SAVED_AT_HEADER) || response.headers.get('date') || '')
+  return Number.isFinite(value) ? value : 0
+}
+
+/** Keeps the newest `limit` entries younger than `maxAgeMs` (keys come oldest first). */
+async function trimCache(cacheName, limit, maxAgeMs) {
+  if (!(await caches.has(cacheName))) return
+  const cache = await caches.open(cacheName)
+  const keys = await cache.keys()
+  const excess = Math.max(0, keys.length - limit)
+  const oldest = maxAgeMs ? Date.now() - maxAgeMs : 0
+  for (let index = 0; index < keys.length; index++) {
+    const request = keys[index]
+    if (new URL(request.url).pathname.startsWith('/__ln/')) continue
+    if (index < excess) {
+      await cache.delete(request)
+      continue
+    }
+    if (!oldest) break
+    const hit = await cache.match(request)
+    if (hit && readSavedAt(hit) && readSavedAt(hit) < oldest) await cache.delete(request)
+  }
+}
+
+const HOUSEKEEPING_KEY = '/__ln/housekeeping'
+/** When the last round ran (kept in META: the browser stops and restarts the worker all the time) */
+let lastHousekeeping = null
+let housekeeping = null
+
+async function isHousekeepingDue() {
+  if (lastHousekeeping === null) {
+    const saved = await readJson(META, HOUSEKEEPING_KEY)
+    lastHousekeeping = saved && typeof saved.at === 'number' ? saved.at : 0
+  }
+  return Date.now() - lastHousekeeping >= HOUSEKEEPING_EVERY_MS
+}
+
+/**
+ * Every cache to its limits. "soon": only when the last round is older than HOUSEKEEPING_EVERY_MS; "now": at once;
+ * "tight" (a refused write): at once, and the private caches cut to a third.
+ */
+function housekeep(mode) {
+  if (housekeeping) return housekeeping
+  housekeeping = (async function () {
+    if (mode === 'soon' && !(await isHousekeepingDue())) return
+    lastHousekeeping = Date.now()
+    await writeJson(META, HOUSEKEEPING_KEY, { at: lastHousekeeping })
+    let isTight = mode === 'tight'
+    try {
+      const estimate = self.navigator.storage && self.navigator.storage.estimate ? await self.navigator.storage.estimate() : null
+      if (estimate && estimate.usage && (estimate.usage > STORAGE_BUDGET_BYTES || (estimate.quota && estimate.usage > estimate.quota * STORAGE_QUOTA_SHARE))) isTight = true
+    }
+    catch (error) { /* no estimate: the normal limits */ }
+    const share = isTight ? 3 : 1
+    for (const name of await caches.keys()) {
+      if (!name.startsWith(PREFIX) && name !== CDN) await caches.delete(name)
+    }
+    await trimCache(CDN, Math.floor(PHOTO_LIMIT / share), MAX_AGE_MS.photos)
+    await trimCache(PAGES, Math.floor(PAGE_LIMIT / share), MAX_AGE_MS.pages)
+    await trimCache(API, Math.floor(API_LIMIT / share), MAX_AGE_MS.api)
+  })().catch(function () {}).finally(function () { housekeeping = null })
+  return housekeeping
+}
+
+async function precacheAll() {
+  const app = await caches.open(APP)
+  for (const entry of PRECACHE_LIST) {
+    if (await app.match(entry.url)) continue
+    try {
+      const response = await fetch(entry.url, { cache: 'no-cache', credentials: 'same-origin' })
+      if (response.ok) await safePut(app, entry.url, response)
+    }
+    catch (error) { /* offline: fetched on demand later */ }
+  }
+  try {
+    const landing = await fetch('/', { credentials: 'omit', cache: 'no-cache' })
+    if (landing.ok && !landing.redirected && (landing.headers.get('content-type') || '').includes('text/html')) await safePut(await caches.open(PAGES), LANDING_KEY, landing)
+  }
+  catch (error) { /* offline */ }
+}
+
+self.addEventListener('install', function (event) {
+  event.waitUntil(precacheAll().then(function () { return self.skipWaiting() }))
+})
+
+self.addEventListener('activate', function (event) {
+  event.waitUntil((async function () {
+    for (const name of await caches.keys()) {
+      if (!name.startsWith(PREFIX) && name !== CDN) await caches.delete(name)
+    }
+    await self.clients.claim()
+    for (const client of await self.clients.matchAll({ includeUncontrolled: true })) client.postMessage({ type: 'deployment', id: DEPLOYMENT })
+    syncSiteAssets()
+    await housekeep('now')
+  })())
+})
+
+let syncing = null
+
+/** Site files: download what is missing, re-download what changed (MD5 list from the API), drop what is gone. */
+async function syncSiteAssets() {
+  if (syncing) return syncing
+  syncing = (async function () {
+    if (!API_BASES.length) return
+    const response = await callApi('/site-assets', { cache: 'no-store' })
+    if (!response.ok) return
+    // { files: { "name.ext": "fingerprint" }, urls: { "name.ext": "<address of the file for this host>" } }
+    const payload = (await response.json()) || {}
+    const remote = payload.files && typeof payload.files === 'object' ? payload.files : {}
+    const urls = payload.urls && typeof payload.urls === 'object' ? payload.urls : {}
+    const wanted = new Set(Object.keys(remote).filter(function (name) { return typeof urls[name] === 'string' }).map(function (name) { return absolute(urls[name]) }))
+    const local = (await readJson(META, META_SITE)) || {}
+    const cache = await caches.open(SITE)
+    const next = {}
+    for (const request of await cache.keys()) {
+      if (!wanted.has(request.url)) await cache.delete(request)
+    }
+    for (const name of Object.keys(remote)) {
+      if (typeof urls[name] !== 'string') continue
+      const url = absolute(urls[name])
+      const have = await cache.match(url)
+      const isStale = have && local[name] !== remote[name]
+      if (isStale || (!have && SITE_WARMUP.test(name))) {
+        try {
+          const fresh = await fetch(url, { cache: 'reload', credentials: 'omit', mode: 'cors' })
+          if (fresh.ok && await safePut(cache, url, fresh)) {
+            next[name] = remote[name]
+            continue
+          }
+        }
+        catch (error) { /* keep the old copy */ }
+      }
+      if (have) next[name] = isStale ? local[name] : remote[name]
+    }
+    await writeJson(META, META_SITE, next)
+  })().catch(function () {}).finally(function () { syncing = null })
+  return syncing
+}
+
+/**
+ * A file of another host (the buckets may live on a CDN host): asked with CORS, so the answer can be checked and
+ * kept (an opaque one cannot); when that host refuses CORS, the page's own request goes as it was.
+ */
+function fetchForCache(request, credentials) {
+  if (new URL(request.url).origin === self.location.origin) return fetch(request)
+  return fetch(new Request(request.url, { mode: 'cors', credentials: credentials })).catch(function () { return fetch(request) })
+}
+
+/** An answer that may be kept: a whole 200 that does not say "no-store" (a stand-in size not made yet does). */
+function isKeepable(response) {
+  return response.ok && response.status === 200 && !(response.headers.get('cache-control') || '').includes('no-store')
+}
+
+/** Photos: the saved copy (any token), else the network, kept for good (a photo's address never changes content). */
+async function cacheFirstPhoto(event) {
+  const request = event.request
+  const cache = await caches.open(CDN)
+  const key = request.url.split('?')[0]
+  const hit = await cache.match(key, MATCH)
+  if (hit) return hit
+  // 16.12.0: a photo's address is public (no cookie, no token): asked without credentials, so any cache may keep it
+  const response = await fetchForCache(request, 'omit')
+  if (isKeepable(response)) {
+    event.waitUntil(stampResponse(response.clone()).then(function (stamped) { return safePut(cache, key, stamped) }).then(function () { housekeep('soon') }))
+  }
+  return response
+}
+
+let warmingPhotos = null
+/** 16.11.2: a short breath between background downloads, so the photos being looked at never queue behind them */
+const WARM_PAUSE_MS = 120
+
+/** Over the space this site should use: the background downloads stop (what is kept already stays). */
+async function isOverBudget() {
+  try {
+    const estimate = self.navigator.storage && self.navigator.storage.estimate ? await self.navigator.storage.estimate() : null
+    return !!(estimate && estimate.usage && (estimate.usage > STORAGE_BUDGET_BYTES || (estimate.quota && estimate.usage > estimate.quota * STORAGE_QUOTA_SHARE)))
+  }
+  catch (error) { return false }
+}
+
+/**
+ * Every photo the person may see, in every size, kept on the device in the background (smallest sizes first),
+ * two at a time (16.11.1: three before; the photos being looked at come first); what is already kept is skipped.
+ * Stops when offline or over the space budget.
+ */
+async function warmPhotos(urls) {
+  if (warmingPhotos) return warmingPhotos
+  warmingPhotos = (async function () {
+    const cache = await caches.open(CDN)
+    const pending = urls.filter(function (url) { return PHOTO_PREFIXES.some(function (prefix) { return url.startsWith(prefix) }) })
+    let index = 0
+    let stop = false
+    async function worker() {
+      while (!stop && index < pending.length) {
+        const url = pending[index++]
+        if (index % 50 === 0 && await isOverBudget()) { stop = true; break }
+        const key = url.split('?')[0]
+        if (await cache.match(key, MATCH)) continue
+        try {
+          const response = await fetchForCache(new Request(url, { credentials: 'omit' }), 'omit')
+          // 16.11.2: a busy server (429) or a failing one stops the round: the photos on screen come first
+          if (response.status === 429 || response.status >= 500) { stop = true; break }
+          if (isKeepable(response) && !(await safePut(cache, key, await stampResponse(response)))) stop = true
+        }
+        catch (error) { stop = !self.navigator.onLine }
+        await new Promise(function (resolve) { setTimeout(resolve, WARM_PAUSE_MS) })
+      }
+    }
+    await Promise.all([worker(), worker()])
+  })().catch(function () {}).finally(function () { warmingPhotos = null })
+  return warmingPhotos
+}
+
+async function cacheFirst(request, cacheName) {
+  const cache = await caches.open(cacheName)
+  const hit = await cache.match(request, MATCH)
+  if (hit) return hit
+  const response = await fetchForCache(request, 'omit')
+  if (response.ok && response.status === 200) await safePut(cache, request, response.clone())
+  return response
+}
+
+/** Nuxt's build manifest says whether a new version exists: always asked, the last answer kept for offline use. */
+async function networkFirstFile(request, cacheName) {
+  const cache = await caches.open(cacheName)
+  try {
+    const response = await Promise.race([fetch(request), timeout(API_TIMEOUT_MS)])
+    if (response.ok) await safePut(cache, request, response.clone())
+    return response
+  }
+  catch (error) {
+    const hit = await cache.match(request, MATCH)
+    if (hit) return hit
+    throw error
+  }
+}
+
+function isFreshPage(response) {
+  return response.ok && response.status === 200 && (response.headers.get('x-deployment-id') || DEPLOYMENT) === DEPLOYMENT
+    && (response.headers.get('content-type') || '').includes('text/html')
+}
+
+/** The page's <title>, as text ("Lista de Ana · Lista Navideña"). */
+function readPageTitle(html) {
+  const match = /<title[^>]*>([^<]{1,200})<\/title>/i.exec(html)
+  if (!match) return ''
+  return match[1].replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").trim()
+}
+
+async function storePage(path, response) {
+  const html = await response.clone().text()
+  const headers = { 'content-type': 'text/html; charset=utf-8', [SAVED_AT_HEADER]: new Date().toISOString(), [TITLE_HEADER]: encodeURIComponent(readPageTitle(html)) }
+  const stored = new Response(html, { status: 200, headers: headers })
+  const cache = await caches.open(PAGES)
+  // Deleted first so the fresh copy goes to the end (the newest, kept longest by the housekeeping)
+  await cache.delete(path)
+  await safePut(cache, path, stored)
+}
+
+function escapeHtml(text) {
+  return String(text).replace(/[&<>"']/g, function (character) { return '&#' + character.charCodeAt(0) + ';' })
+}
+
+/** The saved pages by their titles, the home page first and then the newest copies. */
+async function listSavedPages(limit) {
+  const cache = await caches.open(PAGES)
+  const requests = (await cache.keys()).filter(function (request) { return !new URL(request.url).pathname.startsWith('/__ln/') }).reverse()
+  const pages = []
+  for (const request of requests.slice(0, limit)) {
+    const path = new URL(request.url).pathname
+    const hit = await cache.match(request, MATCH)
+    let title = ''
+    try { title = decodeURIComponent((hit && hit.headers.get(TITLE_HEADER)) || '') } catch (error) { title = '' }
+    pages.push({ path: path, title: title || path })
+  }
+  return pages.sort(function (left, right) { return (left.path === '/' ? 0 : 1) - (right.path === '/' ? 0 : 1) })
+}
+
+/** Offline and no copy of this page: what IS saved, to keep reading while waiting. */
+async function buildOfflinePage() {
+  const pages = await listSavedPages(40)
+  const links = pages.map(function (page) { return '<li><a href="' + escapeHtml(page.path) + '">' + escapeHtml(page.title) + '</a></li>' }).join('')
+  const body = '<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
+    + '<title>Sin conexión · Offline</title><style>body{margin:0;min-height:100vh;font-family:system-ui,sans-serif;background:#0b1424;color:#eef2f8;display:grid;place-items:center;padding:max(1rem,env(safe-area-inset-top)) 1rem}'
+    + 'main{max-width:28rem;text-align:center}a{color:#ffe08a}ul{text-align:left;line-height:1.9}button{font:inherit;padding:.6rem 1.2rem;border-radius:999px;border:0;background:#e2405a;color:#fff}</style>'
+    + '<main><p style="font-size:3rem;margin:0">🎄</p><h1 style="font-size:1.3rem">Sin conexión · Offline</h1><p>Esta página todavía no está guardada en este dispositivo; las demás sí se pueden abrir. This page is not saved on this device yet; the others can be opened.</p>'
+    + (links ? '<p>Páginas guardadas · Saved pages:</p><ul>' + links + '</ul>' : '')
+    + '<p><button onclick="location.reload()">↻ Reintentar · Retry</button></p></main></html>'
+  return new Response(body, { status: 503, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } })
+}
+
+async function findSavedPage(path) {
+  const cache = await caches.open(PAGES)
+  return (await cache.match(path, MATCH)) || (path === '/' ? await cache.match(LANDING_KEY, MATCH) : null)
+}
+
+async function networkFirstPage(request, path) {
+  const current = await readMode()
+  if (current !== 'online') {
+    // Read-only: this device's copy; without one, offline lists what is saved and maintenance asks the server
+    const saved = await findSavedPage(path)
+    if (saved) return saved
+    if (current === 'offline') return buildOfflinePage()
+  }
+  try {
+    const response = await Promise.race([fetch(request), timeout(PAGE_TIMEOUT_MS)])
+    if (isFreshPage(response)) await storePage(path, response).catch(function () {})
+    else if (isMaintenanceAnswer(response) && path !== '/maintenance') return (await findSavedPage(path)) || response
+    return response
+  }
+  catch (error) {
+    return (await findSavedPage(path)) || buildOfflinePage()
+  }
+}
+
+async function answerFromCopy(hit) {
+  const headers = new Headers(hit.headers)
+  headers.set('x-ln-offline-copy', '1')
+  return new Response(await hit.blob(), { status: 200, headers: headers })
+}
+
+/** A read only this device could answer and it has no copy: an answer the page understands (never a network error). */
+function answerNoCopy() {
+  return new Response(JSON.stringify({ statusCode: 504, message: 'Sin copia en este dispositivo · Not saved on this device', data: { code: 'errors.offlineNoCopy' } }), {
+    status: 504, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', 'x-ln-offline-copy': 'none' },
+  })
+}
+
+async function networkFirstApi(request) {
+  const cache = await caches.open(API)
+  if (request.headers.get(DEVICE_ONLY_HEADER) === '1') {
+    const saved = await cache.match(request, MATCH)
+    return saved ? answerFromCopy(saved) : answerNoCopy()
+  }
+  if ((await readMode()) !== 'online') {
+    // Read-only: this device's copy first; without one the server is asked anyway (it may be answering again)
+    const saved = await cache.match(request, MATCH)
+    if (saved) return answerFromCopy(saved)
+  }
+  try {
+    const response = await Promise.race([fetch(request), timeout(API_TIMEOUT_MS)])
+    if (response.ok && response.status === 200 && (response.headers.get('content-type') || '').includes('application/json')) {
+      await cache.delete(request, MATCH)
+      await safePut(cache, request, await stampResponse(response.clone()))
+    }
+    if (response.status === 503 && isMaintenanceAnswer(response)) {
+      const saved = await cache.match(request, MATCH)
+      if (saved) return answerFromCopy(saved)
+    }
+    return response
+  }
+  catch (error) {
+    const hit = await cache.match(request, MATCH)
+    if (!hit) throw error
+    return answerFromCopy(hit)
+  }
+}
+
+self.addEventListener('fetch', function (event) {
+  const request = event.request
+  if (request.method !== 'GET') return
+  // The admin's copies of the log: always from the server, never kept on the device
+  if (LOG_COPY_PATH.test(request.url)) return
+  if (PHOTO_PREFIXES.some(function (prefix) { return request.url.startsWith(prefix) })) {
+    event.respondWith(cacheFirstPhoto(event).catch(function () { return fetch(request) }))
+    return
+  }
+  if (ASSET_PREFIXES.some(function (prefix) { return request.url.startsWith(prefix) })) {
+    event.respondWith(cacheFirst(request, SITE).catch(function () { return fetch(request) }))
+    return
+  }
+  const apiBase = findApiBase(request.url)
+  if (apiBase) {
+    const rest = request.url.slice(apiBase.length) || '/'
+    if (!NO_API_COPY.test(rest) && request.headers.get('accept') !== 'text/event-stream') event.respondWith(networkFirstApi(request))
+    return
+  }
+  const url = new URL(request.url)
+  if (url.origin !== self.location.origin) return
+  const path = url.pathname
+  if (path === '/sw.js' || path.startsWith('/logs') || path.startsWith('/r/')) return
+  if (path.startsWith('/_nuxt/builds/')) {
+    event.respondWith(networkFirstFile(request, APP))
+    return
+  }
+  if (precached.has(path) || path.startsWith('/_nuxt/')) {
+    event.respondWith(cacheFirst(request, APP).catch(function () { return fetch(request) }))
+    return
+  }
+  if (request.mode === 'navigate') event.waitUntil(housekeep('soon'))
+  if (request.mode === 'navigate' && !NO_PAGE_COPY.test(path)) event.respondWith(networkFirstPage(request, path))
+})
+
+/** Background copies of the pages a person will most likely open next, and of the photos they show. */
+async function warmPages(paths) {
+  const photos = new Set()
+  for (const path of paths.slice(0, WARM_PAGE_LIMIT)) {
+    if (NO_PAGE_COPY.test(path)) continue
+    try {
+      const response = await Promise.race([fetch(path, { credentials: 'same-origin', headers: { accept: 'text/html' } }), timeout(15000)])
+      if (!isFreshPage(response)) continue
+      await storePage(path, response)
+      const html = await response.text()
+      for (const match of html.matchAll(/"([^"\s<>]+?\.webp(?:\?[^"\s<>]*)?)"/g)) {
+        const candidate = new URL(match[1].replace(/\\u002F/g, '/').replace(/&amp;/g, '&'), self.location.origin).href
+        if (PHOTO_PREFIXES.some(function (prefix) { return candidate.startsWith(prefix) })) photos.add(candidate)
+      }
+    }
+    catch (error) { /* slow or offline: next time */ }
+  }
+  const cache = await caches.open(CDN)
+  for (const photo of Array.from(photos).slice(0, WARM_PHOTO_LIMIT)) {
+    if (await cache.match(photo.split('?')[0])) continue
+    try {
+      const response = await fetch(photo, { credentials: 'omit' })
+      if (isKeepable(response) && !(await safePut(cache, photo.split('?')[0], await stampResponse(response)))) break
+    }
+    catch (error) { /* next time */ }
+  }
+  await housekeep('now')
+}
+
+self.addEventListener('message', function (event) {
+  const data = event.data || {}
+  if (data.type === 'check-assets') event.waitUntil(syncSiteAssets())
+  else if (data.type === 'mode') event.waitUntil(saveMode(data.mode, event.ports && event.ports[0]))
+  else if (data.type === 'get-mode' && event.ports && event.ports[0]) event.waitUntil(readMode().then(function (current) { event.ports[0].postMessage({ mode: current }) }))
+  // 16.13.0: whether this device has a saved copy of a page (the maintenance page then opens it instead of waiting)
+  else if (data.type === 'has-page' && event.ports && event.ports[0]) event.waitUntil(findSavedPage(new URL(String(data.path || '/'), self.location.origin).pathname).then(function (hit) { event.ports[0].postMessage({ saved: !!hit }) }, function () { event.ports[0].postMessage({ saved: false }) }))
+  else if (data.type === 'warm' && Array.isArray(data.paths)) event.waitUntil(warmPages(data.paths.filter(function (path) { return typeof path === 'string' && path.startsWith('/') })))
+  else if (data.type === 'logout') event.waitUntil(Promise.all([caches.delete(CDN), caches.delete(PAGES), caches.delete(API)]))
+  else if (data.type === 'identity') event.waitUntil(saveIdentity(data.id))
+  else if (data.type === 'warm-photos' && Array.isArray(data.urls)) event.waitUntil(warmPhotos(data.urls.filter(function (url) { return typeof url === 'string' }).slice(0, 20000)))
+  // 16.11.1: a purge keeps the photos (their addresses never change); signing out still deletes them
+  else if (data.type === 'purge') event.waitUntil(caches.keys().then(function (names) { return Promise.all(names.filter(function (name) { return name !== CDN }).map(function (name) { return caches.delete(name) })) }))
+  else if (data.type === 'skip-waiting') event.waitUntil(self.skipWaiting())
+})
+
+self.addEventListener('push', function (event) {
+  let message = {}
+  try { message = event.data ? event.data.json() : {} }
+  catch (error) { message = { body: event.data ? event.data.text() : '' } }
+  event.waitUntil(self.registration.showNotification(message.title || 'Lista Navideña', {
+    body: message.body || '', tag: message.tag || 'ln', renotify: true, icon: ADDRESSES.icon, badge: ADDRESSES.badge,
+    data: { url: message.url || '/' }, lang: 'es',
+  }))
+})
+
+self.addEventListener('notificationclick', function (event) {
+  event.notification.close()
+  const target = new URL((event.notification.data && event.notification.data.url) || '/', self.location.origin).href
+  event.waitUntil((async function () {
+    for (const client of await self.clients.matchAll({ type: 'window', includeUncontrolled: true })) {
+      if (new URL(client.url).origin !== self.location.origin) continue
+      await client.focus()
+      if ('navigate' in client) await client.navigate(target).catch(function () {})
+      return
+    }
+    await self.clients.openWindow(target)
+  })())
+})
+
+/** The push service renewed this browser's address: subscribe again with the site's key and tell the server. */
+self.addEventListener('pushsubscriptionchange', function (event) {
+  event.waitUntil((async function () {
+    const settings = await (await callApi('/settings', { headers: { 'x-requested-with': 'lista-navidena' } })).json()
+    const key = settings && settings.push && settings.push.publicKey
+    if (!key) return
+    const padded = (key + '==='.slice((key.length + 3) % 4)).replace(/-/g, '+').replace(/_/g, '/')
+    const applicationServerKey = Uint8Array.from(atob(padded), function (character) { return character.charCodeAt(0) })
+    const subscription = await self.registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: applicationServerKey })
+    await callApi('/me/push-subscriptions', {
+      method: 'POST', body: JSON.stringify(subscription.toJSON()),
+      headers: { 'content-type': 'application/json', 'x-requested-with': 'lista-navidena' },
+    })
+  })().catch(function () {}))
+})

@@ -1,0 +1,26 @@
+# Lista Navideña — the watcher (optional): checks the database, the API and the pages every minute and mails the
+# admin with its own budget per check. Same build as the app, ROLE=sentinel, its own state folder and a private port.
+#   /etc/systemd/system/lista-navidena-sentinel.service
+#   install -d -o lista -g lista -m 750 /var/lib/lista-navidena/sentinel
+#   systemctl daemon-reload && systemctl enable --now lista-navidena-sentinel
+[Unit]
+Description=Lista Navideña (sentinel)
+After=network-online.target lista-navidena.service
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=lista
+Group=lista
+WorkingDirectory=/opt/lista-navidena
+EnvironmentFile=/etc/lista-navidena/lista.env
+Environment=ROLE=sentinel FILES_DIR=/var/lib/lista-navidena/sentinel HOST=127.0.0.1 NITRO_HOST=127.0.0.1 PORT=3001 NITRO_PORT=3001 SENTINEL_TARGET_URL=http://127.0.0.1:3000 DB_POOL_MAX=2
+ExecStart=/usr/bin/node /opt/lista-navidena/.output/server/index.mjs
+Restart=always
+RestartSec=5
+NoNewPrivileges=yes
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,72 @@
+import { meta } from './meta'
+import { alerts } from './alerts'
+import { common } from './common'
+import { nav } from './nav'
+import { theme } from './theme'
+import { lang } from './lang'
+import { landing } from './landing'
+import { home } from './home'
+import { countdown } from './countdown'
+import { budget } from './budget'
+import { priority } from './priority'
+import { reservationStatus } from './reservation-status'
+import { extraStatus } from './extra-status'
+import { userStatus } from './user-status'
+import { gift } from './gift'
+import { giftForm } from './gift-form'
+import { giftDetail } from './gift-detail'
+import { split } from './split'
+import { explore } from './explore'
+import { profile } from './profile'
+import { reservations } from './reservations'
+import { extras } from './extras'
+import { image } from './image'
+import { camera } from './camera'
+import { avatar } from './avatar'
+import { share } from './share'
+import { push } from './push'
+import { connectivity } from './connectivity'
+import { toast } from './toast'
+import { impersonation } from './impersonation'
+import { maintenance } from './maintenance'
+import { password } from './password'
+import { validation } from './validation'
+import { address } from './address'
+import { settings } from './settings'
+import { auth } from './auth'
+import { admin } from './admin'
+import { errors } from './errors'
+import { mail } from './mail'
+import { notifications } from './notifications'
+import { api } from './api'
+import { flip } from './flip'
+import { setup } from './setup'
+import { status } from './status'
+import { a11y } from './a11y'
+import { install } from './install'
+import { reveal } from './reveal'
+import { finance } from './finance'
+import { charts } from './charts'
+import { notif } from './notif'
+import { reminders } from './reminders'
+import { crop } from './crop'
+import { about } from './about'
+import { groups } from './groups'
+import { backups } from './backups'
+import { sets } from './sets'
+import { giftRequest } from './gift-request'
+import { membership } from './membership'
+import { summary } from './summary'
+
+/**
+ * The complete Spanish dictionary: base of es_CL and of every Spanish regional variant. Its shape defines the
+ * message keys (see message-types.ts). Interpolation: {name}. Plurals: "singular|plural" chosen by {count}.
+ */
+export const es = {
+  alerts,
+  meta, common, nav, theme, lang, landing, home, countdown, budget, priority, reservationStatus, extraStatus,
+  userStatus, gift, giftForm, giftDetail, split, explore, profile, reservations, extras, image, camera,
+  avatar, share, toast, impersonation, maintenance, password, validation, address, settings, auth, admin, errors,
+  mail, notifications, api, flip, setup, status, a11y, install, reveal, finance, charts, notif, crop, about, reminders,
+  push, connectivity, groups, backups, sets, membership, summary, giftRequest,
+}

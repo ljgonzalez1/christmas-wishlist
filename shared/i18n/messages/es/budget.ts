@@ -1,0 +1,23 @@
+/** Spanish texts: budget. */
+export const budget = {
+  title: 'Presupuesto',
+  define: 'Definir',
+  edit: 'Editar',
+  budget: 'Presupuesto',
+  spent: 'Gastos totales',
+  remaining: 'Remanente',
+  breakdown: 'Reservas (tu parte): {reserved} · Regalos adicionales: {extras}',
+  progress: 'Usaste el {pct}% del presupuesto',
+  dialogTitle: 'Presupuesto inicial',
+  question: '¿Con cuánto partes?',
+  hint: 'Los ingresos y gastos que anotes en Finanzas lo ajustan. Vacío: sin presupuesto inicial. Solo tú lo ves.',
+  saved: 'Presupuesto inicial: {amount}',
+  removed: 'Presupuesto inicial quitado',
+  markerOk: 'Dentro del presupuesto: te quedan {amount} ({pct}% usado)',
+  markerNear: 'Te queda poco presupuesto: {amount} ({pct}% usado)',
+  markerOver: 'Te pasaste del presupuesto por {amount}',
+  noticeNear: 'Ya usaste el {pct}% de tu presupuesto. Te quedan {amount}.',
+  noticeOver: 'Superaste tu presupuesto por {amount}. Revisa tus reservas o ajusta el presupuesto.',
+  composition: 'Inicial {initial} + ingresos {income} − otros gastos {other}',
+  hintRequired: 'Los ingresos y gastos que anotes en Finanzas lo ajustan. Solo tú lo ves.',
+}

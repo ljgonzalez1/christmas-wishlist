@@ -1,0 +1,2079 @@
+{
+ "companies": [
+  {
+   "slug": "falabella",
+   "name": "Falabella",
+   "domains": [
+    "falabella.com",
+    "falabella.cl"
+   ],
+   "url": "https://www.falabella.com/falabella-cl"
+  },
+  {
+   "slug": "paris",
+   "name": "Paris",
+   "domains": [
+    "paris.cl"
+   ],
+   "url": "https://www.paris.cl/"
+  },
+  {
+   "slug": "ripley",
+   "name": "Ripley",
+   "domains": [
+    "ripley.cl",
+    "ripley.com"
+   ],
+   "url": "https://simple.ripley.cl/"
+  },
+  {
+   "slug": "la-polar",
+   "name": "La Polar",
+   "domains": [
+    "lapolar.cl"
+   ],
+   "url": "https://www.lapolar.cl/",
+   "hasLogo": false
+  },
+  {
+   "slug": "hites",
+   "name": "Hites",
+   "domains": [
+    "hites.com"
+   ],
+   "url": "https://www.hites.com/"
+  },
+  {
+   "slug": "abcdin",
+   "name": "abcdin",
+   "domains": [
+    "abc.cl",
+    "abcdin.cl"
+   ],
+   "url": "https://www.abc.cl/",
+   "nameStyle": {
+    "isHidden": true
+   }
+  },
+  {
+   "slug": "tricot",
+   "name": "Tricot",
+   "domains": [
+    "tricot.cl"
+   ],
+   "url": "https://www.tricot.cl/"
+  },
+  {
+   "slug": "mercado-libre",
+   "name": "Mercado Libre",
+   "domains": [
+    "mercadolibre.cl",
+    "mercadolibre.com",
+    "mercadolivre.com.br"
+   ],
+   "url": "https://www.mercadolibre.cl/"
+  },
+  {
+   "slug": "amazon",
+   "name": "Amazon",
+   "domains": [
+    "amazon.com",
+    "amazon.cl",
+    "amazon.com.mx",
+    "amazon.es"
+   ],
+   "url": "https://www.amazon.com/"
+  },
+  {
+   "slug": "dafiti",
+   "name": "Dafiti",
+   "domains": [
+    "dafiti.cl"
+   ],
+   "url": "https://www.dafiti.cl/"
+  },
+  {
+   "slug": "fashions-park",
+   "name": "Fashion's Park",
+   "domains": [
+    "fashionspark.com"
+   ],
+   "url": "https://www.fashionspark.com/"
+  },
+  {
+   "slug": "family-shop",
+   "name": "Family Shop",
+   "domains": [
+    "familyshop.cl"
+   ],
+   "url": "https://www.familyshop.cl/"
+  },
+  {
+   "slug": "lider",
+   "name": "Lider",
+   "domains": [
+    "lider.cl"
+   ],
+   "url": "https://www.lider.cl/"
+  },
+  {
+   "slug": "jumbo",
+   "name": "Jumbo",
+   "domains": [
+    "jumbo.cl"
+   ],
+   "url": "https://www.jumbo.cl/"
+  },
+  {
+   "slug": "santa-isabel",
+   "name": "Santa Isabel",
+   "domains": [
+    "santaisabel.cl"
+   ],
+   "url": "https://www.santaisabel.cl/",
+   "nameStyle": {
+    "isHidden": true
+   }
+  },
+  {
+   "slug": "unimarc",
+   "name": "Unimarc",
+   "domains": [
+    "unimarc.cl"
+   ],
+   "url": "https://www.unimarc.cl/"
+  },
+  {
+   "slug": "tottus",
+   "name": "Tottus",
+   "domains": [
+    "tottus.cl"
+   ],
+   "url": "https://www.tottus.cl/"
+  },
+  {
+   "slug": "acuenta",
+   "name": "Acuenta",
+   "domains": [
+    "acuenta.cl"
+   ],
+   "url": "https://www.acuenta.cl/"
+  },
+  {
+   "slug": "alvi",
+   "name": "Alvi",
+   "domains": [
+    "alvi.cl"
+   ],
+   "url": "https://www.alvi.cl/"
+  },
+  {
+   "slug": "mayorista-10",
+   "name": "Mayorista 10",
+   "domains": [
+    "mayorista10.cl"
+   ],
+   "url": "https://www.mayorista10.cl/"
+  },
+  {
+   "slug": "sodimac",
+   "name": "Sodimac",
+   "domains": [
+    "sodimac.cl",
+    "sodimac.com"
+   ],
+   "url": "https://www.sodimac.cl/sodimac-cl/",
+   "nameStyle": {
+    "isUppercase": true
+   }
+  },
+  {
+   "slug": "easy",
+   "name": "Easy",
+   "domains": [
+    "easy.cl"
+   ],
+   "url": "https://www.easy.cl/",
+   "baseColor": "#e30613",
+   "palette": []
+  },
+  {
+   "slug": "construmart",
+   "name": "Construmart",
+   "domains": [
+    "construmart.cl"
+   ],
+   "url": "https://www.construmart.cl/"
+  },
+  {
+   "slug": "imperial",
+   "name": "Imperial",
+   "domains": [
+    "imperial.cl"
+   ],
+   "url": "https://www.imperial.cl/"
+  },
+  {
+   "slug": "casaideas",
+   "name": "Casaideas",
+   "domains": [
+    "casaideas.cl",
+    "casaideas.com"
+   ],
+   "url": "https://www.casaideas.cl/"
+  },
+  {
+   "slug": "rosen",
+   "name": "Rosen",
+   "domains": [
+    "rosen.cl"
+   ],
+   "url": "https://www.rosen.cl/"
+  },
+  {
+   "slug": "cic",
+   "name": "CIC",
+   "domains": [
+    "cic.cl"
+   ],
+   "url": "https://www.cic.cl/"
+  },
+  {
+   "slug": "ikea",
+   "name": "IKEA",
+   "domains": [
+    "ikea.com",
+    "ikea.cl"
+   ],
+   "url": "https://www.ikea.com/cl/es/",
+   "baseColor": "#0058a3",
+   "palette": [
+    "#ffdb00"
+   ]
+  },
+  {
+   "slug": "casaroyal",
+   "name": "Casaroyal",
+   "domains": [
+    "casaroyal.cl"
+   ],
+   "url": "https://www.casaroyal.cl/"
+  },
+  {
+   "slug": "westwing",
+   "name": "Westwing",
+   "domains": [
+    "westwing.cl"
+   ],
+   "url": "https://www.westwing.cl/"
+  },
+  {
+   "slug": "zara-home",
+   "name": "Zara Home",
+   "domains": [
+    "zarahome.com"
+   ],
+   "url": "https://www.zarahome.com/cl/",
+   "baseColor": "#222222",
+   "palette": []
+  },
+  {
+   "slug": "club-de-perros-y-gatos",
+   "name": "Club de Perros y Gatos",
+   "domains": [
+    "clubdeperrosygatos.cl"
+   ],
+   "url": "https://www.clubdeperrosygatos.cl/"
+  },
+  {
+   "slug": "superzoo",
+   "name": "SuperZoo",
+   "domains": [
+    "superzoo.cl"
+   ],
+   "url": "https://www.superzoo.cl/"
+  },
+  {
+   "slug": "pc-factory",
+   "name": "PC Factory",
+   "domains": [
+    "pcfactory.cl"
+   ],
+   "url": "https://www.pcfactory.cl/"
+  },
+  {
+   "slug": "microplay",
+   "name": "Microplay",
+   "domains": [
+    "microplay.cl"
+   ],
+   "url": "https://www.microplay.cl/"
+  },
+  {
+   "slug": "zmart",
+   "name": "Zmart",
+   "domains": [
+    "zmart.cl"
+   ],
+   "url": "https://www.zmart.cl/"
+  },
+  {
+   "slug": "weplay",
+   "name": "Weplay",
+   "domains": [
+    "weplay.cl"
+   ],
+   "url": "https://www.weplay.cl/"
+  },
+  {
+   "slug": "sp-digital",
+   "name": "SP Digital",
+   "domains": [
+    "spdigital.cl"
+   ],
+   "url": "https://www.spdigital.cl/"
+  },
+  {
+   "slug": "winpy",
+   "name": "Winpy",
+   "domains": [
+    "winpy.cl"
+   ],
+   "url": "https://www.winpy.cl/"
+  },
+  {
+   "slug": "maconline",
+   "name": "MacOnline",
+   "domains": [
+    "maconline.com"
+   ],
+   "url": "https://www.maconline.com/"
+  },
+  {
+   "slug": "reifstore",
+   "name": "Reifstore",
+   "domains": [
+    "reifstore.cl"
+   ],
+   "url": "https://www.reifstore.cl/"
+  },
+  {
+   "slug": "samsung",
+   "name": "Samsung",
+   "domains": [
+    "samsung.com"
+   ],
+   "url": "https://www.samsung.com/cl/"
+  },
+  {
+   "slug": "apple",
+   "name": "Apple",
+   "domains": [
+    "apple.com",
+    "icloud.com"
+   ],
+   "url": "https://www.apple.com/cl/",
+   "baseColor": "#1d1d1f",
+   "palette": [],
+   "hasLogo": false
+  },
+  {
+   "slug": "lenovo",
+   "name": "Lenovo",
+   "domains": [
+    "lenovo.com"
+   ],
+   "url": "https://www.lenovo.com/cl/es/",
+   "baseColor": "#e2231a",
+   "palette": []
+  },
+  {
+   "slug": "hp",
+   "name": "HP",
+   "domains": [
+    "hp.com"
+   ],
+   "url": "https://www.hp.com/cl-es/home.html",
+   "hasLogo": false,
+   "baseColor": "#0096d6",
+   "palette": []
+  },
+  {
+   "slug": "xiaomi",
+   "name": "Xiaomi",
+   "domains": [
+    "mi.com",
+    "xiaomi.cl"
+   ],
+   "url": "https://www.mi.com/cl/",
+   "baseColor": "#ff6900",
+   "palette": [],
+   "hasLogo": false
+  },
+  {
+   "slug": "lg",
+   "name": "LG",
+   "domains": [
+    "lg.com"
+   ],
+   "url": "https://www.lg.com/cl/",
+   "nameStyle": {
+    "isHidden": true
+   }
+  },
+  {
+   "slug": "entel",
+   "name": "Entel",
+   "domains": [
+    "entel.cl"
+   ],
+   "url": "https://www.entel.cl/"
+  },
+  {
+   "slug": "movistar",
+   "name": "Movistar",
+   "domains": [
+    "movistar.cl"
+   ],
+   "url": "https://ww2.movistar.cl/"
+  },
+  {
+   "slug": "wom",
+   "name": "WOM",
+   "domains": [
+    "wom.cl"
+   ],
+   "url": "https://www.wom.cl/",
+   "nameStyle": {
+    "isHidden": true
+   }
+  },
+  {
+   "slug": "claro",
+   "name": "Claro",
+   "domains": [
+    "clarochile.cl"
+   ],
+   "url": "https://www.clarochile.cl/",
+   "baseColor": "#da291c",
+   "palette": []
+  },
+  {
+   "slug": "vtr",
+   "name": "VTR",
+   "domains": [
+    "vtr.com"
+   ],
+   "url": "https://vtr.com/"
+  },
+  {
+   "slug": "google-play",
+   "name": "Google Play",
+   "domains": [
+    "play.google.com"
+   ],
+   "url": "https://play.google.com/store",
+   "hasLogo": false
+  },
+  {
+   "slug": "microsoft",
+   "name": "Microsoft",
+   "domains": [
+    "microsoft.com"
+   ],
+   "url": "https://www.microsoft.com/es-cl/",
+   "baseColor": "#2f2f2f",
+   "palette": []
+  },
+  {
+   "slug": "xbox",
+   "name": "Xbox",
+   "domains": [
+    "xbox.com"
+   ],
+   "url": "https://www.xbox.com/es-CL"
+  },
+  {
+   "slug": "playstation",
+   "name": "PlayStation",
+   "domains": [
+    "playstation.com"
+   ],
+   "url": "https://www.playstation.com/es-cl/"
+  },
+  {
+   "slug": "nintendo",
+   "name": "Nintendo",
+   "domains": [
+    "nintendo.com"
+   ],
+   "url": "https://www.nintendo.com/es-cl/"
+  },
+  {
+   "slug": "steam",
+   "name": "Steam",
+   "domains": [
+    "steampowered.com",
+    "steamcommunity.com"
+   ],
+   "url": "https://store.steampowered.com/"
+  },
+  {
+   "slug": "epic-games",
+   "name": "Epic Games",
+   "domains": [
+    "epicgames.com",
+    "fortnite.com"
+   ],
+   "url": "https://store.epicgames.com/es-ES/",
+   "baseColor": "#202024",
+   "palette": []
+  },
+  {
+   "slug": "roblox",
+   "name": "Roblox",
+   "domains": [
+    "roblox.com"
+   ],
+   "url": "https://www.roblox.com/"
+  },
+  {
+   "slug": "riot-games",
+   "name": "Riot Games",
+   "domains": [
+    "riotgames.com",
+    "leagueoflegends.com",
+    "playvalorant.com"
+   ],
+   "url": "https://www.riotgames.com/es"
+  },
+  {
+   "slug": "blizzard",
+   "name": "Blizzard",
+   "domains": [
+    "blizzard.com",
+    "battle.net"
+   ],
+   "url": "https://www.blizzard.com/es-es/"
+  },
+  {
+   "slug": "ea",
+   "name": "EA",
+   "domains": [
+    "ea.com"
+   ],
+   "url": "https://www.ea.com/es-es"
+  },
+  {
+   "slug": "ubisoft",
+   "name": "Ubisoft",
+   "domains": [
+    "ubisoft.com"
+   ],
+   "url": "https://www.ubisoft.com/es-es/"
+  },
+  {
+   "slug": "minecraft",
+   "name": "Minecraft",
+   "domains": [
+    "minecraft.net"
+   ],
+   "url": "https://www.minecraft.net/es-es",
+   "baseColor": "#3c8527",
+   "palette": []
+  },
+  {
+   "slug": "free-fire",
+   "name": "Free Fire",
+   "domains": [
+    "ff.garena.com"
+   ],
+   "url": "https://ff.garena.com/"
+  },
+  {
+   "slug": "razer-gold",
+   "name": "Razer Gold",
+   "domains": [
+    "gold.razer.com"
+   ],
+   "url": "https://gold.razer.com/"
+  },
+  {
+   "slug": "twitch",
+   "name": "Twitch",
+   "domains": [
+    "twitch.tv"
+   ],
+   "url": "https://www.twitch.tv/"
+  },
+  {
+   "slug": "netflix",
+   "name": "Netflix",
+   "domains": [
+    "netflix.com"
+   ],
+   "url": "https://www.netflix.com/cl/"
+  },
+  {
+   "slug": "spotify",
+   "name": "Spotify",
+   "domains": [
+    "spotify.com"
+   ],
+   "url": "https://www.spotify.com/cl/"
+  },
+  {
+   "slug": "disney-plus",
+   "name": "Disney+",
+   "domains": [
+    "disneyplus.com"
+   ],
+   "url": "https://www.disneyplus.com/es-cl"
+  },
+  {
+   "slug": "max",
+   "name": "Max",
+   "domains": [
+    "max.com",
+    "hbomax.com"
+   ],
+   "url": "https://www.max.com/cl/es"
+  },
+  {
+   "slug": "prime-video",
+   "name": "Prime Video",
+   "domains": [
+    "primevideo.com"
+   ],
+   "url": "https://www.primevideo.com/"
+  },
+  {
+   "slug": "paramount-plus",
+   "name": "Paramount+",
+   "domains": [
+    "paramountplus.com"
+   ],
+   "url": "https://www.paramountplus.com/cl/"
+  },
+  {
+   "slug": "crunchyroll",
+   "name": "Crunchyroll",
+   "domains": [
+    "crunchyroll.com"
+   ],
+   "url": "https://www.crunchyroll.com/es",
+   "baseColor": "#f47521",
+   "palette": []
+  },
+  {
+   "slug": "deezer",
+   "name": "Deezer",
+   "domains": [
+    "deezer.com"
+   ],
+   "url": "https://www.deezer.com/es/"
+  },
+  {
+   "slug": "youtube",
+   "name": "YouTube",
+   "domains": [
+    "youtube.com"
+   ],
+   "url": "https://www.youtube.com/premium"
+  },
+  {
+   "slug": "audible",
+   "name": "Audible",
+   "domains": [
+    "audible.com"
+   ],
+   "url": "https://www.audible.com/"
+  },
+  {
+   "slug": "duolingo",
+   "name": "Duolingo",
+   "domains": [
+    "duolingo.com"
+   ],
+   "url": "https://www.duolingo.com/"
+  },
+  {
+   "slug": "udemy",
+   "name": "Udemy",
+   "domains": [
+    "udemy.com"
+   ],
+   "url": "https://www.udemy.com/",
+   "baseColor": "#a435f0",
+   "palette": []
+  },
+  {
+   "slug": "coursera",
+   "name": "Coursera",
+   "domains": [
+    "coursera.org"
+   ],
+   "url": "https://www.coursera.org/"
+  },
+  {
+   "slug": "domestika",
+   "name": "Domestika",
+   "domains": [
+    "domestika.org"
+   ],
+   "url": "https://www.domestika.org/es",
+   "baseColor": "#e8392f",
+   "palette": []
+  },
+  {
+   "slug": "masterclass",
+   "name": "MasterClass",
+   "domains": [
+    "masterclass.com"
+   ],
+   "url": "https://www.masterclass.com/",
+   "baseColor": "#111111",
+   "palette": [
+    "#e32652"
+   ]
+  },
+  {
+   "slug": "uber",
+   "name": "Uber",
+   "domains": [
+    "uber.com"
+   ],
+   "url": "https://www.uber.com/cl/es/",
+   "hasLogo": false,
+   "baseColor": "#000000",
+   "palette": []
+  },
+  {
+   "slug": "uber-eats",
+   "name": "Uber Eats",
+   "domains": [
+    "ubereats.com"
+   ],
+   "url": "https://www.ubereats.com/cl"
+  },
+  {
+   "slug": "cabify",
+   "name": "Cabify",
+   "domains": [
+    "cabify.com"
+   ],
+   "url": "https://cabify.com/es"
+  },
+  {
+   "slug": "didi",
+   "name": "DiDi",
+   "domains": [
+    "didiglobal.com",
+    "didi.cl"
+   ],
+   "url": "https://web.didiglobal.com/cl/",
+   "hasLogo": false
+  },
+  {
+   "slug": "rappi",
+   "name": "Rappi",
+   "domains": [
+    "rappi.cl",
+    "rappi.com"
+   ],
+   "url": "https://www.rappi.cl/",
+   "baseColor": "#ff441f",
+   "palette": []
+  },
+  {
+   "slug": "pedidosya",
+   "name": "PedidosYa",
+   "domains": [
+    "pedidosya.cl",
+    "pedidosya.com"
+   ],
+   "url": "https://www.pedidosya.cl/",
+   "baseColor": "#ea004b",
+   "palette": []
+  },
+  {
+   "slug": "copec",
+   "name": "Copec",
+   "domains": [
+    "copec.cl"
+   ],
+   "url": "https://ww2.copec.cl/"
+  },
+  {
+   "slug": "shell",
+   "name": "Shell",
+   "domains": [
+    "shell.cl"
+   ],
+   "url": "https://www.shell.cl/"
+  },
+  {
+   "slug": "latam",
+   "name": "LATAM",
+   "domains": [
+    "latamairlines.com",
+    "latam.com"
+   ],
+   "url": "https://www.latamairlines.com/cl/es",
+   "baseColor": "#1b0088",
+   "palette": [
+    "#ed1650"
+   ]
+  },
+  {
+   "slug": "sky-airline",
+   "name": "SKY Airline",
+   "domains": [
+    "skyairline.com"
+   ],
+   "url": "https://www.skyairline.com/chile"
+  },
+  {
+   "slug": "jetsmart",
+   "name": "JetSMART",
+   "domains": [
+    "jetsmart.com"
+   ],
+   "url": "https://jetsmart.com/cl/es/"
+  },
+  {
+   "slug": "turbus",
+   "name": "Turbus",
+   "domains": [
+    "turbus.cl"
+   ],
+   "url": "https://www.turbus.cl/"
+  },
+  {
+   "slug": "pullman",
+   "name": "Pullman Bus",
+   "domains": [
+    "pullman.cl"
+   ],
+   "url": "https://www.pullman.cl/"
+  },
+  {
+   "slug": "despegar",
+   "name": "Despegar",
+   "domains": [
+    "despegar.cl",
+    "despegar.com"
+   ],
+   "url": "https://www.despegar.cl/",
+   "baseColor": "#4b1fd1",
+   "palette": []
+  },
+  {
+   "slug": "cocha",
+   "name": "Cocha",
+   "domains": [
+    "cocha.com"
+   ],
+   "url": "https://www.cocha.com/"
+  },
+  {
+   "slug": "viajes-falabella",
+   "name": "Viajes Falabella",
+   "domains": [
+    "viajesfalabella.cl"
+   ],
+   "url": "https://www.viajesfalabella.cl/"
+  },
+  {
+   "slug": "atrapalo",
+   "name": "Atrápalo",
+   "domains": [
+    "atrapalo.cl"
+   ],
+   "url": "https://www.atrapalo.cl/"
+  },
+  {
+   "slug": "airbnb",
+   "name": "Airbnb",
+   "domains": [
+    "airbnb.cl",
+    "airbnb.com"
+   ],
+   "url": "https://www.airbnb.cl/"
+  },
+  {
+   "slug": "booking",
+   "name": "Booking.com",
+   "domains": [
+    "booking.com"
+   ],
+   "url": "https://www.booking.com/",
+   "baseColor": "#003580",
+   "palette": [
+    "#febb02"
+   ]
+  },
+  {
+   "slug": "enjoy",
+   "name": "Enjoy",
+   "domains": [
+    "enjoy.cl"
+   ],
+   "url": "https://www.enjoy.cl/"
+  },
+  {
+   "slug": "starbucks",
+   "name": "Starbucks",
+   "domains": [
+    "starbucks.cl"
+   ],
+   "url": "https://www.starbucks.cl/",
+   "baseColor": "#00704a",
+   "palette": []
+  },
+  {
+   "slug": "juan-valdez",
+   "name": "Juan Valdez",
+   "domains": [
+    "juanvaldez.cl",
+    "juanvaldezcafe.com"
+   ],
+   "url": "https://juanvaldez.cl/",
+   "nameStyle": {
+    "isHidden": true
+   }
+  },
+  {
+   "slug": "dunkin",
+   "name": "Dunkin'",
+   "domains": [
+    "dunkin.cl"
+   ],
+   "url": "https://www.dunkin.cl/",
+   "baseColor": "#ff671f",
+   "palette": [
+    "#da1884"
+   ]
+  },
+  {
+   "slug": "cafe-haiti",
+   "name": "Café Haití",
+   "domains": [
+    "cafehaiti.cl"
+   ],
+   "url": "https://www.cafehaiti.cl/"
+  },
+  {
+   "slug": "castano",
+   "name": "Castaño",
+   "domains": [
+    "castano.cl"
+   ],
+   "url": "https://www.castano.cl/",
+   "nameStyle": {
+    "isHidden": true
+   }
+  },
+  {
+   "slug": "mcdonalds",
+   "name": "McDonald's",
+   "domains": [
+    "mcdonalds.cl"
+   ],
+   "url": "https://www.mcdonalds.cl/",
+   "baseColor": "#da291c",
+   "palette": [
+    "#ffc72c"
+   ]
+  },
+  {
+   "slug": "burger-king",
+   "name": "Burger King",
+   "domains": [
+    "burgerking.cl"
+   ],
+   "url": "https://www.burgerking.cl/",
+   "baseColor": "#d62300",
+   "palette": [
+    "#ff8732"
+   ]
+  },
+  {
+   "slug": "kfc",
+   "name": "KFC",
+   "domains": [
+    "kfc.cl"
+   ],
+   "url": "https://www.kfc.cl/",
+   "baseColor": "#e4002b",
+   "palette": []
+  },
+  {
+   "slug": "dominos",
+   "name": "Domino's",
+   "domains": [
+    "dominos.cl"
+   ],
+   "url": "https://www.dominos.cl/",
+   "baseColor": "#006491",
+   "palette": [
+    "#e31837"
+   ]
+  },
+  {
+   "slug": "papa-johns",
+   "name": "Papa John's",
+   "domains": [
+    "papajohns.cl"
+   ],
+   "url": "https://www.papajohns.cl/",
+   "nameStyle": {
+    "isHidden": true
+   }
+  },
+  {
+   "slug": "doggis",
+   "name": "Doggis",
+   "domains": [
+    "doggis.cl"
+   ],
+   "url": "https://www.doggis.cl/"
+  },
+  {
+   "slug": "juan-maestro",
+   "name": "Juan Maestro",
+   "domains": [
+    "juanmaestro.cl"
+   ],
+   "url": "https://www.juanmaestro.cl/",
+   "nameStyle": {
+    "isHidden": true
+   }
+  },
+  {
+   "slug": "tarragona",
+   "name": "Tarragona",
+   "domains": [
+    "tarragona.cl"
+   ],
+   "url": "https://www.tarragona.cl/"
+  },
+  {
+   "slug": "domino",
+   "name": "Dominó",
+   "domains": [
+    "domino.cl"
+   ],
+   "url": "https://www.domino.cl/",
+   "nameStyle": {
+    "isHidden": true
+   }
+  },
+  {
+   "slug": "niu-sushi",
+   "name": "Niu Sushi",
+   "domains": [
+    "niusushi.cl"
+   ],
+   "url": "https://www.niusushi.cl/"
+  },
+  {
+   "slug": "subway",
+   "name": "Subway",
+   "domains": [
+    "subway.com",
+    "subway.cl"
+   ],
+   "url": "https://www.subway.com/es-CL",
+   "baseColor": "#008c15",
+   "palette": [
+    "#ffc600"
+   ]
+  },
+  {
+   "slug": "mamut",
+   "name": "Mamut",
+   "domains": [
+    "mamut.cl"
+   ],
+   "url": "https://www.mamut.cl/"
+  },
+  {
+   "slug": "tavelli",
+   "name": "Tavelli",
+   "domains": [
+    "tavelli.cl"
+   ],
+   "url": "https://www.tavelli.cl/",
+   "nameStyle": {
+    "isHidden": true
+   }
+  },
+  {
+   "slug": "bravissimo",
+   "name": "Bravissimo",
+   "domains": [
+    "bravissimo.cl"
+   ],
+   "url": "https://www.bravissimo.cl/"
+  },
+  {
+   "slug": "emporio-la-rosa",
+   "name": "Emporio La Rosa",
+   "domains": [
+    "emporiolarosa.cl"
+   ],
+   "url": "https://www.emporiolarosa.cl/"
+  },
+  {
+   "slug": "varsovienne",
+   "name": "Varsovienne",
+   "domains": [
+    "varsovienne.cl"
+   ],
+   "url": "https://www.varsovienne.cl/",
+   "nameStyle": {
+    "isHidden": true
+   }
+  },
+  {
+   "slug": "la-fete",
+   "name": "La Fête",
+   "domains": [
+    "lafete.cl"
+   ],
+   "url": "https://www.lafete.cl/"
+  },
+  {
+   "slug": "el-mundo-del-vino",
+   "name": "El Mundo del Vino",
+   "domains": [
+    "elmundodelvino.cl"
+   ],
+   "url": "https://www.elmundodelvino.cl/",
+   "nameStyle": {
+    "font": "serif"
+   }
+  },
+  {
+   "slug": "la-vinoteca",
+   "name": "La Vinoteca",
+   "domains": [
+    "lavinoteca.cl"
+   ],
+   "url": "https://www.lavinoteca.cl/",
+   "nameStyle": {
+    "font": "serif"
+   }
+  },
+  {
+   "slug": "concha-y-toro",
+   "name": "Concha y Toro",
+   "domains": [
+    "conchaytoro.com"
+   ],
+   "url": "https://www.conchaytoro.com/",
+   "hasLogo": false,
+   "baseColor": "#1a1a1a",
+   "palette": [],
+   "nameStyle": {
+    "font": "serif"
+   }
+  },
+  {
+   "slug": "cinemark",
+   "name": "Cinemark",
+   "domains": [
+    "cinemark.cl"
+   ],
+   "url": "https://www.cinemark.cl/"
+  },
+  {
+   "slug": "cineplanet",
+   "name": "Cineplanet",
+   "domains": [
+    "cineplanet.cl"
+   ],
+   "url": "https://www.cineplanet.cl/"
+  },
+  {
+   "slug": "cinepolis",
+   "name": "Cinépolis",
+   "domains": [
+    "cinepolischile.cl",
+    "cinepolis.com"
+   ],
+   "url": "https://cinepolischile.cl/",
+   "baseColor": "#0b2e5a",
+   "palette": [
+    "#f2b705"
+   ]
+  },
+  {
+   "slug": "fantasilandia",
+   "name": "Fantasilandia",
+   "domains": [
+    "fantasilandia.cl"
+   ],
+   "url": "https://www.fantasilandia.cl/",
+   "nameStyle": {
+    "isHidden": true
+   }
+  },
+  {
+   "slug": "kidzania",
+   "name": "KidZania",
+   "domains": [
+    "kidzania.cl"
+   ],
+   "url": "https://www.kidzania.cl/"
+  },
+  {
+   "slug": "buin-zoo",
+   "name": "Buin Zoo",
+   "domains": [
+    "buinzoo.cl"
+   ],
+   "url": "https://www.buinzoo.cl/"
+  },
+  {
+   "slug": "mampato",
+   "name": "Mampato",
+   "domains": [
+    "mampato.cl"
+   ],
+   "url": "https://www.mampato.cl/"
+  },
+  {
+   "slug": "happyland",
+   "name": "Happyland",
+   "domains": [
+    "happyland.cl"
+   ],
+   "url": "https://www.happyland.cl/"
+  },
+  {
+   "slug": "puntoticket",
+   "name": "Puntoticket",
+   "domains": [
+    "puntoticket.com"
+   ],
+   "url": "https://www.puntoticket.com/"
+  },
+  {
+   "slug": "ticketmaster",
+   "name": "Ticketmaster",
+   "domains": [
+    "ticketmaster.cl"
+   ],
+   "url": "https://www.ticketmaster.cl/",
+   "baseColor": "#026cdf",
+   "palette": []
+  },
+  {
+   "slug": "sky-costanera",
+   "name": "Sky Costanera",
+   "domains": [
+    "skycostanera.cl"
+   ],
+   "url": "https://www.skycostanera.cl/",
+   "nameStyle": {
+    "isHidden": true
+   }
+  },
+  {
+   "slug": "bigbox",
+   "name": "Bigbox",
+   "domains": [
+    "bigbox.cl"
+   ],
+   "url": "https://www.bigbox.cl/"
+  },
+  {
+   "slug": "mall-plaza",
+   "name": "Mall Plaza",
+   "domains": [
+    "mallplaza.com",
+    "mallplaza.cl"
+   ],
+   "url": "https://www.mallplaza.com/cl",
+   "nameStyle": {
+    "isHidden": true
+   }
+  },
+  {
+   "slug": "parque-arauco",
+   "name": "Parque Arauco",
+   "domains": [
+    "parquearauco.cl"
+   ],
+   "url": "https://www.parquearauco.cl/"
+  },
+  {
+   "slug": "cenco-malls",
+   "name": "Cenco Malls",
+   "domains": [
+    "cencomalls.cl",
+    "costaneracenter.cl"
+   ],
+   "url": "https://www.cencomalls.cl/"
+  },
+  {
+   "slug": "mall-sport",
+   "name": "Mall Sport",
+   "domains": [
+    "mallsport.cl"
+   ],
+   "url": "https://www.mallsport.cl/"
+  },
+  {
+   "slug": "feria-chilena-del-libro",
+   "name": "Feria Chilena del Libro",
+   "domains": [
+    "feriachilenadellibro.cl"
+   ],
+   "url": "https://www.feriachilenadellibro.cl/"
+  },
+  {
+   "slug": "antartica",
+   "name": "Antártica",
+   "domains": [
+    "antartica.cl"
+   ],
+   "url": "https://www.antartica.cl/"
+  },
+  {
+   "slug": "buscalibre",
+   "name": "Buscalibre",
+   "domains": [
+    "buscalibre.cl",
+    "buscalibre.com"
+   ],
+   "url": "https://www.buscalibre.cl/"
+  },
+  {
+   "slug": "que-leo",
+   "name": "Qué Leo",
+   "domains": [
+    "queleo.cl"
+   ],
+   "url": "https://www.queleo.cl/"
+  },
+  {
+   "slug": "contrapunto",
+   "name": "Contrapunto",
+   "domains": [
+    "contrapunto.cl"
+   ],
+   "url": "https://www.contrapunto.cl/",
+   "hasLogo": false
+  },
+  {
+   "slug": "ulises",
+   "name": "Ulises",
+   "domains": [
+    "ulises.cl"
+   ],
+   "url": "https://www.ulises.cl/"
+  },
+  {
+   "slug": "lapiz-lopez",
+   "name": "Lápiz López",
+   "domains": [
+    "lapizlopez.cl"
+   ],
+   "url": "https://www.lapizlopez.cl/"
+  },
+  {
+   "slug": "rhein",
+   "name": "Rhein",
+   "domains": [
+    "rhein.cl"
+   ],
+   "url": "https://www.rhein.cl/",
+   "hasLogo": false
+  },
+  {
+   "slug": "color-animal",
+   "name": "Color Animal",
+   "domains": [
+    "coloranimal.cl"
+   ],
+   "url": "https://www.coloranimal.cl/",
+   "nameStyle": {
+    "isHidden": true
+   }
+  },
+  {
+   "slug": "arte59",
+   "name": "Arte59",
+   "domains": [
+    "arte59.cl"
+   ],
+   "url": "https://www.arte59.cl/",
+   "baseColor": "#0f3429",
+   "palette": [
+    "#eb2996",
+    "#e17855"
+   ],
+   "nameStyle": {
+    "isHidden": true
+   }
+  },
+  {
+   "slug": "artel",
+   "name": "Artel",
+   "domains": [
+    "artel.cl"
+   ],
+   "url": "https://www.artel.cl/"
+  },
+  {
+   "slug": "torre",
+   "name": "Torre",
+   "domains": [
+    "torre.cl"
+   ],
+   "url": "https://www.torre.cl/"
+  },
+  {
+   "slug": "lego",
+   "name": "LEGO",
+   "domains": [
+    "lego.com"
+   ],
+   "url": "https://www.lego.com/es-cl",
+   "baseColor": "#e3000b",
+   "palette": [
+    "#ffcf00"
+   ]
+  },
+  {
+   "slug": "hm",
+   "name": "H&M",
+   "domains": [
+    "hm.com"
+   ],
+   "url": "https://www2.hm.com/es_cl/index.html",
+   "baseColor": "#e50010",
+   "palette": []
+  },
+  {
+   "slug": "zara",
+   "name": "Zara",
+   "domains": [
+    "zara.com"
+   ],
+   "url": "https://www.zara.com/cl/",
+   "baseColor": "#111111",
+   "palette": [],
+   "nameStyle": {
+    "font": "serif",
+    "isUppercase": true
+   }
+  },
+  {
+   "slug": "mango",
+   "name": "Mango",
+   "domains": [
+    "mango.com"
+   ],
+   "url": "https://shop.mango.com/cl",
+   "baseColor": "#111111",
+   "palette": []
+  },
+  {
+   "slug": "bershka",
+   "name": "Bershka",
+   "domains": [
+    "bershka.com"
+   ],
+   "url": "https://www.bershka.com/cl/",
+   "baseColor": "#111111",
+   "palette": []
+  },
+  {
+   "slug": "pull-and-bear",
+   "name": "Pull&Bear",
+   "domains": [
+    "pullandbear.com"
+   ],
+   "url": "https://www.pullandbear.com/cl/",
+   "baseColor": "#1a1a1a",
+   "palette": []
+  },
+  {
+   "slug": "gap",
+   "name": "Gap",
+   "domains": [
+    "gap.cl"
+   ],
+   "url": "https://www.gap.cl/",
+   "nameStyle": {
+    "isHidden": true
+   }
+  },
+  {
+   "slug": "banana-republic",
+   "name": "Banana Republic",
+   "domains": [
+    "bananarepublic.cl"
+   ],
+   "url": "https://www.bananarepublic.cl/",
+   "nameStyle": {
+    "font": "serif"
+   }
+  },
+  {
+   "slug": "old-navy",
+   "name": "Old Navy",
+   "domains": [
+    "oldnavy.cl"
+   ],
+   "url": "https://www.oldnavy.cl/",
+   "hasLogo": false,
+   "baseColor": "#003764",
+   "palette": []
+  },
+  {
+   "slug": "brooks-brothers",
+   "name": "Brooks Brothers",
+   "domains": [
+    "brooksbrothers.cl"
+   ],
+   "url": "https://www.brooksbrothers.cl/",
+   "nameStyle": {
+    "font": "serif"
+   }
+  },
+  {
+   "slug": "tommy-hilfiger",
+   "name": "Tommy Hilfiger",
+   "domains": [
+    "tommy.cl",
+    "tommy.com"
+   ],
+   "url": "https://www.tommy.cl/",
+   "baseColor": "#00174f",
+   "palette": [
+    "#cc0c2f"
+   ]
+  },
+  {
+   "slug": "calvin-klein",
+   "name": "Calvin Klein",
+   "domains": [
+    "calvinklein.cl"
+   ],
+   "url": "https://www.calvinklein.cl/",
+   "baseColor": "#111111",
+   "palette": []
+  },
+  {
+   "slug": "lacoste",
+   "name": "Lacoste",
+   "domains": [
+    "lacoste.cl",
+    "lacoste.com"
+   ],
+   "url": "https://www.lacoste.cl/"
+  },
+  {
+   "slug": "levis",
+   "name": "Levi's",
+   "domains": [
+    "levi.cl",
+    "levi.com"
+   ],
+   "url": "https://www.levi.cl/",
+   "hasLogo": false,
+   "baseColor": "#c41230",
+   "palette": []
+  },
+  {
+   "slug": "guess",
+   "name": "Guess",
+   "domains": [
+    "guess.cl"
+   ],
+   "url": "https://www.guess.cl/"
+  },
+  {
+   "slug": "diesel",
+   "name": "Diesel",
+   "domains": [
+    "diesel.cl"
+   ],
+   "url": "https://www.diesel.cl/",
+   "baseColor": "#d7141a",
+   "palette": []
+  },
+  {
+   "slug": "nike",
+   "name": "Nike",
+   "domains": [
+    "nike.cl",
+    "nike.com"
+   ],
+   "url": "https://www.nike.cl/",
+   "baseColor": "#111111",
+   "palette": []
+  },
+  {
+   "slug": "adidas",
+   "name": "adidas",
+   "domains": [
+    "adidas.cl",
+    "adidas.com"
+   ],
+   "url": "https://www.adidas.cl/",
+   "baseColor": "#111111",
+   "palette": []
+  },
+  {
+   "slug": "puma",
+   "name": "PUMA",
+   "domains": [
+    "puma.com",
+    "puma.cl"
+   ],
+   "url": "https://cl.puma.com/",
+   "hasLogo": false,
+   "baseColor": "#111111",
+   "palette": []
+  },
+  {
+   "slug": "skechers",
+   "name": "Skechers",
+   "domains": [
+    "skechers.cl"
+   ],
+   "url": "https://www.skechers.cl/"
+  },
+  {
+   "slug": "under-armour",
+   "name": "Under Armour",
+   "domains": [
+    "underarmour.cl"
+   ],
+   "url": "https://www.underarmour.cl/",
+   "baseColor": "#1a1a1a",
+   "palette": []
+  },
+  {
+   "slug": "new-balance",
+   "name": "New Balance",
+   "domains": [
+    "newbalance.cl"
+   ],
+   "url": "https://www.newbalance.cl/"
+  },
+  {
+   "slug": "reebok",
+   "name": "Reebok",
+   "domains": [
+    "reebok.cl"
+   ],
+   "url": "https://www.reebok.cl/",
+   "nameStyle": {
+    "isHidden": false
+   }
+  },
+  {
+   "slug": "converse",
+   "name": "Converse",
+   "domains": [
+    "converse.cl"
+   ],
+   "url": "https://www.converse.cl/"
+  },
+  {
+   "slug": "vans",
+   "name": "Vans",
+   "domains": [
+    "vans.cl"
+   ],
+   "url": "https://www.vans.cl/"
+  },
+  {
+   "slug": "fila",
+   "name": "FILA",
+   "domains": [
+    "fila.cl"
+   ],
+   "url": "https://www.fila.cl/",
+   "nameStyle": {
+    "isUppercase": true
+   }
+  },
+  {
+   "slug": "columbia",
+   "name": "Columbia",
+   "domains": [
+    "columbia.cl"
+   ],
+   "url": "https://www.columbia.cl/",
+   "baseColor": "#1c4b9a",
+   "palette": []
+  },
+  {
+   "slug": "the-north-face",
+   "name": "The North Face",
+   "domains": [
+    "thenorthface.cl"
+   ],
+   "url": "https://www.thenorthface.cl/",
+   "nameStyle": {
+    "isHidden": true
+   }
+  },
+  {
+   "slug": "patagonia",
+   "name": "Patagonia",
+   "domains": [
+    "patagonia.cl",
+    "patagonia.com"
+   ],
+   "url": "https://www.patagonia.cl/"
+  },
+  {
+   "slug": "lippi",
+   "name": "Lippi",
+   "domains": [
+    "lippioutdoor.com"
+   ],
+   "url": "https://www.lippioutdoor.com/"
+  },
+  {
+   "slug": "doite",
+   "name": "Doite",
+   "domains": [
+    "doite.cl"
+   ],
+   "url": "https://www.doite.cl/"
+  },
+  {
+   "slug": "andesgear",
+   "name": "Andesgear",
+   "domains": [
+    "andesgear.cl"
+   ],
+   "url": "https://www.andesgear.cl/"
+  },
+  {
+   "slug": "marmot",
+   "name": "Marmot",
+   "domains": [
+    "marmot.cl"
+   ],
+   "url": "https://www.marmot.cl/"
+  },
+  {
+   "slug": "mammut",
+   "name": "Mammut",
+   "domains": [
+    "mammut.cl"
+   ],
+   "url": "https://www.mammut.cl/"
+  },
+  {
+   "slug": "kipling",
+   "name": "Kipling",
+   "domains": [
+    "kipling.cl"
+   ],
+   "url": "https://www.kipling.cl/"
+  },
+  {
+   "slug": "dc-shoes",
+   "name": "DC Shoes",
+   "domains": [
+    "dcshoes.cl"
+   ],
+   "url": "https://www.dcshoes.cl/",
+   "baseColor": "#111111",
+   "palette": []
+  },
+  {
+   "slug": "quiksilver",
+   "name": "Quiksilver",
+   "domains": [
+    "quiksilver.cl"
+   ],
+   "url": "https://www.quiksilver.cl/"
+  },
+  {
+   "slug": "billabong",
+   "name": "Billabong",
+   "domains": [
+    "billabong.cl"
+   ],
+   "url": "https://www.billabong.cl/"
+  },
+  {
+   "slug": "jansport",
+   "name": "JanSport",
+   "domains": [
+    "jansport.cl"
+   ],
+   "url": "https://www.jansport.cl/",
+   "nameStyle": {
+    "isHidden": true
+   }
+  },
+  {
+   "slug": "hush-puppies",
+   "name": "Hush Puppies",
+   "domains": [
+    "hushpuppies.cl"
+   ],
+   "url": "https://www.hushpuppies.cl/",
+   "nameStyle": {
+    "isHidden": true
+   }
+  },
+  {
+   "slug": "caterpillar",
+   "name": "CAT",
+   "domains": [
+    "cat.cl"
+   ],
+   "url": "https://www.cat.cl/",
+   "baseColor": "#ffcd11",
+   "palette": []
+  },
+  {
+   "slug": "bata",
+   "name": "Bata",
+   "domains": [
+    "bata.cl"
+   ],
+   "url": "https://www.bata.cl/",
+   "baseColor": "#e2231a",
+   "palette": []
+  },
+  {
+   "slug": "guante",
+   "name": "Guante",
+   "domains": [
+    "guante.cl"
+   ],
+   "url": "https://www.guante.cl/"
+  },
+  {
+   "slug": "rockford",
+   "name": "Rockford",
+   "domains": [
+    "rockford.cl"
+   ],
+   "url": "https://www.rockford.cl/"
+  },
+  {
+   "slug": "crocs",
+   "name": "Crocs",
+   "domains": [
+    "crocs.cl"
+   ],
+   "url": "https://www.crocs.cl/",
+   "baseColor": "#6aab1e",
+   "palette": []
+  },
+  {
+   "slug": "foster",
+   "name": "Foster",
+   "domains": [
+    "foster.cl"
+   ],
+   "url": "https://www.foster.cl/",
+   "hasLogo": false
+  },
+  {
+   "slug": "decathlon",
+   "name": "Decathlon",
+   "domains": [
+    "decathlon.cl"
+   ],
+   "url": "https://www.decathlon.cl/",
+   "baseColor": "#3643ba",
+   "palette": []
+  },
+  {
+   "slug": "swarovski",
+   "name": "Swarovski",
+   "domains": [
+    "swarovski.com"
+   ],
+   "url": "https://www.swarovski.com/es-CL/",
+   "baseColor": "#111111",
+   "palette": []
+  },
+  {
+   "slug": "pandora",
+   "name": "Pandora",
+   "domains": [
+    "pandora.net",
+    "pandorajoyas.cl"
+   ],
+   "url": "https://cl.pandora.net/",
+   "baseColor": "#1a1a1a",
+   "palette": [
+    "#f4c6d0"
+   ]
+  },
+  {
+   "slug": "tous",
+   "name": "TOUS",
+   "domains": [
+    "tous.com",
+    "tous.cl"
+   ],
+   "url": "https://www.tous.cl/",
+   "nameStyle": {
+    "isUppercase": true
+   }
+  },
+  {
+   "slug": "cruz-verde",
+   "name": "Cruz Verde",
+   "domains": [
+    "cruzverde.cl"
+   ],
+   "url": "https://www.cruzverde.cl/",
+   "baseColor": "#00843d",
+   "palette": []
+  },
+  {
+   "slug": "salcobrand",
+   "name": "Salcobrand",
+   "domains": [
+    "salcobrand.cl"
+   ],
+   "url": "https://salcobrand.cl/",
+   "hasLogo": false
+  },
+  {
+   "slug": "farmacias-ahumada",
+   "name": "Farmacias Ahumada",
+   "domains": [
+    "farmaciasahumada.cl"
+   ],
+   "url": "https://www.farmaciasahumada.cl/"
+  },
+  {
+   "slug": "dr-simi",
+   "name": "Dr. Simi",
+   "domains": [
+    "drsimi.cl"
+   ],
+   "url": "https://www.drsimi.cl/"
+  },
+  {
+   "slug": "preunic",
+   "name": "Preunic",
+   "domains": [
+    "preunic.cl"
+   ],
+   "url": "https://preunic.cl/"
+  },
+  {
+   "slug": "dbs",
+   "name": "DBS Beauty Store",
+   "domains": [
+    "dbs.cl"
+   ],
+   "url": "https://dbs.cl/"
+  },
+  {
+   "slug": "maicao",
+   "name": "Maicao",
+   "domains": [
+    "maicao.cl"
+   ],
+   "url": "https://www.maicao.cl/"
+  },
+  {
+   "slug": "mac",
+   "name": "M·A·C",
+   "domains": [
+    "maccosmetics.cl"
+   ],
+   "url": "https://www.maccosmetics.cl/",
+   "baseColor": "#111111",
+   "palette": []
+  },
+  {
+   "slug": "natura",
+   "name": "Natura",
+   "domains": [
+    "natura.cl"
+   ],
+   "url": "https://www.natura.cl/",
+   "baseColor": "#f47b20",
+   "palette": []
+  },
+  {
+   "slug": "loccitane",
+   "name": "L'Occitane",
+   "domains": [
+    "loccitane.com",
+    "loccitane.cl"
+   ],
+   "url": "https://cl.loccitane.com/"
+  },
+  {
+   "slug": "the-body-shop",
+   "name": "The Body Shop",
+   "domains": [
+    "thebodyshop.cl"
+   ],
+   "url": "https://www.thebodyshop.cl/"
+  },
+  {
+   "slug": "avon",
+   "name": "Avon",
+   "domains": [
+    "avon.cl"
+   ],
+   "url": "https://www.avon.cl/"
+  },
+  {
+   "slug": "esika",
+   "name": "Ésika",
+   "domains": [
+    "esika.com"
+   ],
+   "url": "https://esika.com/cl/",
+   "nameStyle": {
+    "isHidden": true
+   }
+  },
+  {
+   "slug": "rotter-y-krauss",
+   "name": "Rotter & Krauss",
+   "domains": [
+    "rotterykrauss.cl"
+   ],
+   "url": "https://www.rotterykrauss.cl/"
+  },
+  {
+   "slug": "gmo",
+   "name": "GMO",
+   "domains": [
+    "gmo.cl"
+   ],
+   "url": "https://www.gmo.cl/"
+  },
+  {
+   "slug": "place-vendome",
+   "name": "Place Vendôme",
+   "domains": [
+    "placevendome.cl"
+   ],
+   "url": "https://www.placevendome.cl/",
+   "hasLogo": false,
+   "nameStyle": {
+    "font": "serif"
+   }
+  }
+ ]
+}

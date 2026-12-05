@@ -1,0 +1,22 @@
+/** Spanish texts: avatar. */
+export const avatar = {
+  confirmRemove: 'Quitar foto',
+  confirmRemoveMessage: 'En su lugar se mostrará la imagen predeterminada.',
+  confirmRemoveTitle: '¿Quitar tu foto de perfil?',
+  confirmChange: 'Cambiar foto',
+  confirmChangeMessage: 'La foto actual se reemplazará por la nueva.',
+  confirmChangeTitle: '¿Cambiar tu foto de perfil?',
+  upload: 'Subir foto',
+  selfie: 'Selfie',
+  webcam: 'Webcam',
+  crop: 'Recorta tu foto',
+  zoom: 'Zoom',
+  useCrop: 'Usar este recorte',
+  cropAria: 'Recorte del avatar. Arrastra para mover, usa la rueda o las flechas para ajustar',
+  openFailed: 'No se pudo abrir la imagen.',
+  cropFailed: 'No se pudo recortar.',
+  photoOf: 'Foto de {name}',
+  placeholderOf: 'Sin foto: {name}',
+  updated: 'Foto actualizada',
+  removed: 'Foto quitada',
+}

@@ -1,0 +1,87 @@
+<script setup lang="ts">
+/** Logo (gift + star) as inline SVG; unique ids that are stable between SSR and client (useId). */
+const idPrefix = useId()
+</script>
+
+<template>
+  <svg
+    viewBox="0 0 512 512"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <defs>
+      <linearGradient
+        :id="`${idPrefix}-bg`"
+        x1="0"
+        y1="0"
+        x2="1"
+        y2="1"
+      >
+        <stop
+          offset="0"
+          stop-color="#0f3d2e"
+        />
+        <stop
+          offset="1"
+          stop-color="#07251b"
+        />
+      </linearGradient>
+      <linearGradient
+        :id="`${idPrefix}-box`"
+        x1="0"
+        y1="0"
+        x2="0"
+        y2="1"
+      >
+        <stop
+          offset="0"
+          stop-color="#e2405a"
+        />
+        <stop
+          offset="1"
+          stop-color="#a50f2a"
+        />
+      </linearGradient>
+    </defs>
+    <rect
+      width="512"
+      height="512"
+      rx="112"
+      :fill="`url(#${idPrefix}-bg)`"
+    />
+    <rect
+      x="128"
+      y="236"
+      width="256"
+      height="176"
+      rx="22"
+      :fill="`url(#${idPrefix}-box)`"
+    />
+    <rect
+      x="110"
+      y="192"
+      width="292"
+      height="64"
+      rx="20"
+      fill="#e2405a"
+    />
+    <rect
+      x="236"
+      y="192"
+      width="40"
+      height="220"
+      fill="#d4a017"
+    />
+    <path
+      d="M256 192c-30-58-104-62-104-22 0 28 52 26 104 22zM256 192c30-58 104-62 104-22 0 28-52 26-104 22z"
+      fill="#e8bd4a"
+      stroke="#b8860b"
+      stroke-width="6"
+      stroke-linejoin="round"
+    />
+    <polygon
+      fill="#ffe066"
+      points="392,40 402,72 436,72 408,92 419,124 392,104 365,124 376,92 348,72 382,72"
+    />
+  </svg>
+</template>

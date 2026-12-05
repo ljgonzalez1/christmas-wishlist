@@ -1,0 +1,5863 @@
+{
+ "version": 1,
+ "brands": [
+  {
+   "slug": "abcdin",
+   "name": "abcdin",
+   "domains": [
+    "abc.cl",
+    "abcdin.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://www.abc.cl/on/demandware.static/-/Library-Sites-abc-shared-library/default/dwa6e1fb5c/images/logo-abc.cl--1200x630px.png",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#fe0202",
+    "palette": [
+     "#007bff",
+     "#438afe",
+     "#ffc107",
+     "#17a2b8"
+    ],
+    "ink": "#000000",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#000000",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "acuenta",
+   "name": "Acuenta",
+   "domains": [
+    "acuenta.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": null,
+    "palette": [],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "adidas",
+   "name": "adidas",
+   "domains": [
+    "adidas.cl",
+    "adidas.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#111111",
+    "palette": [],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "airbnb",
+   "name": "Airbnb",
+   "domains": [
+    "airbnb.cl",
+    "airbnb.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": "https://a0.muscache.com/airbnb/static/icons/android-icon-192x192-c0465f9f0380893768972a31a614b670.png",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#a3150f",
+    "palette": [
+     "#a3150f",
+     "#da1249",
+     "#d7251c",
+     "#c13515"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "alvi",
+   "name": "Alvi",
+   "domains": [
+    "alvi.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": "https://www.alvi.cl/images/android-chrome-512x512.png",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#064b8d",
+    "palette": [
+     "#02498e",
+     "#da291c",
+     "#c00000",
+     "#d9291c"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "amazon",
+   "name": "Amazon",
+   "domains": [
+    "amazon.com",
+    "amazon.cl",
+    "amazon.com.mx",
+    "amazon.es"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#2162a1",
+    "palette": [
+     "#2162a1",
+     "#c7511f",
+     "#1c89e3",
+     "#ff9900"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "andesgear",
+   "name": "Andesgear",
+   "domains": [
+    "andesgear.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://www.andesgear.cl/static/version1793930448/frontend/Omnipro/andesgear/default/images/logo.svg",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#ff6a00",
+    "palette": [
+     "#ff6a00",
+     "#ce142c",
+     "#e7541a",
+     "#007aff"
+    ],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "antartica",
+   "name": "Antártica",
+   "domains": [
+    "antartica.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#004e59",
+    "palette": [
+     "#004e59",
+     "#006bb4",
+     "#ff5501",
+     "#0f898f"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "apple",
+   "name": "Apple",
+   "domains": [
+    "apple.com",
+    "icloud.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": false,
+   "theme": {
+    "baseColor": "#1d1d1f",
+    "palette": [],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "arte59",
+   "name": "Arte59",
+   "domains": [
+    "arte59.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://www.arte59.cl/cdn/shop/files/Logo-Arte59c_Mesa_de_trabajo_1.png?v=1737741326&width=500",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#0f3429",
+    "palette": [
+     "#eb2996",
+     "#e17855"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "artel",
+   "name": "Artel",
+   "domains": [
+    "artel.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#f7b529",
+    "palette": [
+     "#f7b529",
+     "#007bff",
+     "#334fb4",
+     "#009fda"
+    ],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": true
+   }
+  },
+  {
+   "slug": "atrapalo",
+   "name": "Atrápalo",
+   "domains": [
+    "atrapalo.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#1a6fdb",
+    "palette": [
+     "#1a6fdb",
+     "#3b1a1a",
+     "#0069d6"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "audible",
+   "name": "Audible",
+   "domains": [
+    "audible.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": "https://m.media-amazon.com/images/G/01/SearchExcellence/QueryTriage/Signpost/audible.png",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#ffb333",
+    "palette": [
+     "#ffb333",
+     "#ffa000",
+     "#702b00",
+     "#142538"
+    ],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": true
+   }
+  },
+  {
+   "slug": "avon",
+   "name": "Avon",
+   "domains": [
+    "avon.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://www.avon.cl/cdn/shop/files/AVON_NEW_LOGO_PINK_AVON.png?v=1781110575&width=500",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#e5004b",
+    "palette": [
+     "#e5004b",
+     "#0047bb",
+     "#3273dc",
+     "#df2c21"
+    ],
+    "ink": "#ffffff",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#ffffff",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "banana-republic",
+   "name": "Banana Republic",
+   "domains": [
+    "bananarepublic.cl"
+   ],
+   "nameStyle": {
+    "font": "serif",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#a01c14",
+    "palette": [
+     "#a01c14",
+     "#db3a00",
+     "#00b0f0",
+     "#9c2333"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "bata",
+   "name": "Bata",
+   "domains": [
+    "bata.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#e2231a",
+    "palette": [],
+    "ink": "#ffffff",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#ffffff",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "bershka",
+   "name": "Bershka",
+   "domains": [
+    "bershka.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#111111",
+    "palette": [],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "bigbox",
+   "name": "Bigbox",
+   "domains": [
+    "bigbox.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#81038e",
+    "palette": [
+     "#81038e",
+     "#cc9b00",
+     "#5858da",
+     "#2e2ed1"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "billabong",
+   "name": "Billabong",
+   "domains": [
+    "billabong.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#8bc34a",
+    "palette": [
+     "#8bc34a",
+     "#ffb100",
+     "#dd1659",
+     "#ff4c4c"
+    ],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "blizzard",
+   "name": "Blizzard",
+   "domains": [
+    "blizzard.com",
+    "battle.net"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#000b3a",
+    "palette": [
+     "#000b3a",
+     "#5d7198",
+     "#1888ef",
+     "#009dff"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "booking",
+   "name": "Booking.com",
+   "domains": [
+    "booking.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#003580",
+    "palette": [
+     "#febb02"
+    ],
+    "ink": "#febb02",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "bravissimo",
+   "name": "Bravissimo",
+   "domains": [
+    "bravissimo.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": null,
+    "palette": [],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "brooks-brothers",
+   "name": "Brooks Brothers",
+   "domains": [
+    "brooksbrothers.cl"
+   ],
+   "nameStyle": {
+    "font": "serif",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#9c2333",
+    "palette": [
+     "#9c2333",
+     "#323952",
+     "#a01c14",
+     "#db3a00"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "buin-zoo",
+   "name": "Buin Zoo",
+   "domains": [
+    "buinzoo.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://www.buinzoo.cl/wp-content/themes/bioparque/img/bioparque/logo.png",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#a7ca4f",
+    "palette": [
+     "#007cba",
+     "#006ba1",
+     "#005a87",
+     "#ea7e35"
+    ],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "burger-king",
+   "name": "Burger King",
+   "domains": [
+    "burgerking.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#d62300",
+    "palette": [
+     "#ff8732"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "buscalibre",
+   "name": "Buscalibre",
+   "domains": [
+    "buscalibre.cl",
+    "buscalibre.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": null,
+    "palette": [],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "cabify",
+   "name": "Cabify",
+   "domains": [
+    "cabify.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://cabify.com/static/lo_cabify_primary.svg",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#7145d6",
+    "palette": [
+     "#7145d6",
+     "#3c3e55",
+     "#4b4c6a",
+     "#5e6088"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "cafe-haiti",
+   "name": "Café Haití",
+   "domains": [
+    "cafehaiti.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": "https://cafehaiti.cl/wp-content/themes/cafe_haiti_2.0.3/assets/images/logo_haiti.svg",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#880000",
+    "palette": [
+     "#da532c",
+     "#007cba",
+     "#006ba1",
+     "#005a87"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "calvin-klein",
+   "name": "Calvin Klein",
+   "domains": [
+    "calvinklein.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://calvinchile.vtexassets.com/assets/vtex/assets-builder/calvinchile.resilient-theme/6.0.1/layout/brand-calvinklein___371fbf00489e681546e776859607ffd4.png",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#111111",
+    "palette": [],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "casaideas",
+   "name": "Casaideas",
+   "domains": [
+    "casaideas.cl",
+    "casaideas.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#f12a34",
+    "palette": [
+     "#2b5797",
+     "#007aff",
+     "#ef2a34",
+     "#d50032"
+    ],
+    "ink": "#000000",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#000000",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "casaroyal",
+   "name": "Casaroyal",
+   "domains": [
+    "casaroyal.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": "https://casaroyal.vteximg.com.br/arquivos/favicon_.png",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#0e5ca0",
+    "palette": [
+     "#0e5ca0",
+     "#2b568e",
+     "#b33330",
+     "#8bc34a"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "castano",
+   "name": "Castaño",
+   "domains": [
+    "castano.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://tofuu.getjusto.com/orioneat-local/resized2/Sz2wu3cL6j2tcHXvB-x-300.webp",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#bb9b6d",
+    "palette": [
+     "#fe003b",
+     "#ac8fde",
+     "#1d4ed8",
+     "#6545bb"
+    ],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": true
+   }
+  },
+  {
+   "slug": "caterpillar",
+   "name": "CAT",
+   "domains": [
+    "cat.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#ffcd11",
+    "palette": [],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": true
+   }
+  },
+  {
+   "slug": "cenco-malls",
+   "name": "Cenco Malls",
+   "domains": [
+    "cencomalls.cl",
+    "costaneracenter.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#280071",
+    "palette": [
+     "#280071"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "cic",
+   "name": "CIC",
+   "domains": [
+    "cic.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": "https://www.cic.cl/on/demandware.static/-/Sites-CIC_CL-Library/default/dwb7eac844/worlds/cic_2026_white.svg",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#ffa400",
+    "palette": [
+     "#ffa400",
+     "#007bff",
+     "#dc3545",
+     "#28a745"
+    ],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": true
+   }
+  },
+  {
+   "slug": "cinemark",
+   "name": "Cinemark",
+   "domains": [
+    "cinemark.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#007aff",
+    "palette": [
+     "#007aff",
+     "#dd0000",
+     "#6b0d0d",
+     "#29cc6a"
+    ],
+    "ink": "#000000",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#000000",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "cineplanet",
+   "name": "Cineplanet",
+   "domains": [
+    "cineplanet.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#0d1f40",
+    "palette": [
+     "#0d1f40",
+     "#e50246",
+     "#f2374c",
+     "#0050b2"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "cinepolis",
+   "name": "Cinépolis",
+   "domains": [
+    "cinepolischile.cl",
+    "cinepolis.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#0b2e5a",
+    "palette": [
+     "#f2b705"
+    ],
+    "ink": "#f2b705",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "claro",
+   "name": "Claro",
+   "domains": [
+    "clarochile.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#da291c",
+    "palette": [],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "club-de-perros-y-gatos",
+   "name": "Club de Perros y Gatos",
+   "domains": [
+    "clubdeperrosygatos.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": "https://www.clubdeperrosygatos.cl/wp-content/uploads/2025/11/favicon-300x300.png",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#ff3322",
+    "palette": [
+     "#ff3324",
+     "#071c51",
+     "#ffd21e",
+     "#3e2237"
+    ],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "cocha",
+   "name": "Cocha",
+   "domains": [
+    "cocha.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://static-cdn-prod.cocha.cloud/images/logo/cocha-white.png",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#88000a",
+    "palette": [
+     "#88000a",
+     "#f8a8a5",
+     "#d41b00",
+     "#fcd4d3"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "color-animal",
+   "name": "Color Animal",
+   "domains": [
+    "coloranimal.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://www.coloranimal.cl/web/image/website/1/logo/Color%20Animal?unique=3ea116d",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#e5273c",
+    "palette": [],
+    "ink": "#000000",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#000000",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "columbia",
+   "name": "Columbia",
+   "domains": [
+    "columbia.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#1c4b9a",
+    "palette": [],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "concha-y-toro",
+   "name": "Concha y Toro",
+   "domains": [
+    "conchaytoro.com"
+   ],
+   "nameStyle": {
+    "font": "serif",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": false,
+   "theme": {
+    "baseColor": "#1a1a1a",
+    "palette": [],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "construmart",
+   "name": "Construmart",
+   "domains": [
+    "construmart.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://www.construmart.cl/media/logo/stores/1/logo.png",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#ff9635",
+    "palette": [
+     "#ff9635",
+     "#3a55d1",
+     "#2a5db9",
+     "#214a94"
+    ],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "contrapunto",
+   "name": "Contrapunto",
+   "domains": [
+    "contrapunto.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": false,
+   "theme": {
+    "baseColor": "#ec7071",
+    "palette": [
+     "#eb4242",
+     "#dc9e00",
+     "#c8102e",
+     "#1d4ed8"
+    ],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "converse",
+   "name": "Converse",
+   "domains": [
+    "converse.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": "https://www.converse.cl/media/favicon/stores/10/CONVERSE_36x36px.png",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#ff9635",
+    "palette": [
+     "#ff9635",
+     "#e03e2d",
+     "#ff8400",
+     "#ffdf66"
+    ],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "copec",
+   "name": "Copec",
+   "domains": [
+    "copec.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://copec.cdn.modyo.com/cdn-cgi/image/quality=90,format=auto,width=250/uploads/20a38b2b-7270-4489-af52-a1cc121363e6/original/cobranding_copecxlaroja_actualizado.svg",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#146cfd",
+    "palette": [
+     "#146cfd",
+     "#9ac0fe",
+     "#d21611",
+     "#072c54"
+    ],
+    "ink": "#000000",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#000000",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "coursera",
+   "name": "Coursera",
+   "domains": [
+    "coursera.org"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": "https://d3njjcbhbojbot.cloudfront.net/web/images/favicons/favicon-v2-194x194.png",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#0056d3",
+    "palette": [
+     "#0056d2",
+     "#2d89ef",
+     "#21021a",
+     "#450736"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "crocs",
+   "name": "Crocs",
+   "domains": [
+    "crocs.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#6aab1e",
+    "palette": [],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "crunchyroll",
+   "name": "Crunchyroll",
+   "domains": [
+    "crunchyroll.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#f47521",
+    "palette": [],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "cruz-verde",
+   "name": "Cruz Verde",
+   "domains": [
+    "cruzverde.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": "https://www.cruzverde.cl/assets/favicon/favicon-32x32.png",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#00843d",
+    "palette": [],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "dafiti",
+   "name": "Dafiti",
+   "domains": [
+    "dafiti.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#6769fd",
+    "palette": [
+     "#6769fd"
+    ],
+    "ink": "#000000",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#000000",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "dbs",
+   "name": "DBS Beauty Store",
+   "domains": [
+    "dbs.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://dbs.cl/media/logo/stores/1/logo_dbs_1.png",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#856404",
+    "palette": [
+     "#856404",
+     "#00e88d",
+     "#cb80ef",
+     "#f4b4af"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "dc-shoes",
+   "name": "DC Shoes",
+   "domains": [
+    "dcshoes.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": "https://www.dcshoes.cl/static/version1794445759/frontend/Omnipro/dc/default/images/logo.svg",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#111111",
+    "palette": [],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "decathlon",
+   "name": "Decathlon",
+   "domains": [
+    "decathlon.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#3643ba",
+    "palette": [],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "deezer",
+   "name": "Deezer",
+   "domains": [
+    "deezer.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://cdn-files.dzcdn.net/cache/images/common/logos/logo-horizontal-white-text.c409af08ede4db772948.svg",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#a338ff",
+    "palette": [
+     "#2f7c90",
+     "#96f9f3",
+     "#a238ff",
+     "#9333e8"
+    ],
+    "ink": "#ffffff",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#ffffff",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "despegar",
+   "name": "Despegar",
+   "domains": [
+    "despegar.cl",
+    "despegar.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#4b1fd1",
+    "palette": [],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "didi",
+   "name": "DiDi",
+   "domains": [
+    "didiglobal.com",
+    "didi.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": false,
+   "theme": {
+    "baseColor": "#fc4c02",
+    "palette": [
+     "#fc4c02",
+     "#0056ef",
+     "#ffb300",
+     "#3aa537"
+    ],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "diesel",
+   "name": "Diesel",
+   "domains": [
+    "diesel.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#d7141a",
+    "palette": [],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "disney-plus",
+   "name": "Disney+",
+   "domains": [
+    "disneyplus.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": "https://static-assets.bamgrid.com/product/disneyplus/favicons/mask-icon-aurora.86b2f302cf50180b25ddd8835041b1c3.svg",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#056d85",
+    "palette": [
+     "#056d85",
+     "#33ddff",
+     "#d1f7ff",
+     "#124954"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "doggis",
+   "name": "Doggis",
+   "domains": [
+    "doggis.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://tofuu.getjusto.com/orioneat-local/resized2/gDrQjKdkXB6W3u3Mp-300-x.webp",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#e30929",
+    "palette": [
+     "#fe003b",
+     "#ac8fde",
+     "#1d4ed8",
+     "#6545bb"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "doite",
+   "name": "Doite",
+   "domains": [
+    "doite.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://www.doite.cl/cdn/shop/files/LOGOBLANCOW1_c81faef8-c63a-4079-8f95-2a536f6b93bf.png?v=1786734466&width=400",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#f4900c",
+    "palette": [
+     "#e88008",
+     "#fd5700",
+     "#ff6600",
+     "#e55a00"
+    ],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "domestika",
+   "name": "Domestika",
+   "domains": [
+    "domestika.org"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://www.domestika.org/logo-domestika.svg",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#e8392f",
+    "palette": [],
+    "ink": "#000000",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#000000",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "domino",
+   "name": "Dominó",
+   "domains": [
+    "domino.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://domino.cl/wp-content/themes/theme-domino-act/src/img/logo-domino-white.svg",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#007bff",
+    "palette": [
+     "#007bff",
+     "#dc3545",
+     "#28a745",
+     "#ffc107"
+    ],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "dominos",
+   "name": "Domino's",
+   "domains": [
+    "dominos.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#006491",
+    "palette": [
+     "#e31837"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "dr-simi",
+   "name": "Dr. Simi",
+   "domains": [
+    "drsimi.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": "https://farmaciasdeldrsimicl.vtexassets.com/assets/vtex.file-manager-graphql/images/6d4e906b-42de-441f-b6db-4f1ac5965482___3333eb04584e299f9b8c5fbda4d2af43.png",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#235197",
+    "palette": [
+     "#8bc34a",
+     "#ffb100",
+     "#dd1659",
+     "#ff4c4c"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "dunkin",
+   "name": "Dunkin'",
+   "domains": [
+    "dunkin.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#ff671f",
+    "palette": [
+     "#da1884"
+    ],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "duolingo",
+   "name": "Duolingo",
+   "domains": [
+    "duolingo.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": "https://d35aaqx5ub95lt.cloudfront.net/images/pwa-icon-circle-512.png",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#51c706",
+    "palette": [
+     "#00b086"
+    ],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "ea",
+   "name": "EA",
+   "domains": [
+    "ea.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://drop-assets.ea.com/images/1hcjtkozsJjkJy76dH1bij/21d69cae6ed2625991f7256b8c161319/EA_Logo_WH.svg",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#0070f3",
+    "palette": [
+     "#0070f3"
+    ],
+    "ink": "#000000",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#000000",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "easy",
+   "name": "Easy",
+   "domains": [
+    "easy.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#e30613",
+    "palette": [],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "el-mundo-del-vino",
+   "name": "El Mundo del Vino",
+   "domains": [
+    "elmundodelvino.cl"
+   ],
+   "nameStyle": {
+    "font": "serif",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#d2283c",
+    "palette": [
+     "#d2283c",
+     "#c21329",
+     "#d02e2e",
+     "#d2283b"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "emporio-la-rosa",
+   "name": "Emporio La Rosa",
+   "domains": [
+    "emporiolarosa.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": null,
+    "palette": [],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "enjoy",
+   "name": "Enjoy",
+   "domains": [
+    "enjoy.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#ff7a00",
+    "palette": [
+     "#ff7a00",
+     "#007bff",
+     "#dc3545",
+     "#28a745"
+    ],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "entel",
+   "name": "Entel",
+   "domains": [
+    "entel.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": "https://entel.cdn.modyo.com/uploads/2bdf0650-482f-45b7-a340-2d9700e880ea/original/Size_Extra_large_xl_22_.png",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#002eff",
+    "palette": [
+     "#002eff",
+     "#23d8a0",
+     "#a8f0c3",
+     "#25d366"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "epic-games",
+   "name": "Epic Games",
+   "domains": [
+    "epicgames.com",
+    "fortnite.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#202024",
+    "palette": [],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "esika",
+   "name": "Ésika",
+   "domains": [
+    "esika.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://belcorp.vteximg.com.br/arquivos/esika-logo-seo.svg",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#8bc34a",
+    "palette": [
+     "#8bc34a",
+     "#ffb100",
+     "#dd1659",
+     "#ff4c4c"
+    ],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "falabella",
+   "name": "Falabella",
+   "domains": [
+    "falabella.com",
+    "falabella.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": "https://images.falabella.com/v3/assets/blt7c5c2f2f888a7cc3/blt4c8eb5b1a3fcf71e/falabella.com@256px.png",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#aad500",
+    "palette": [
+     "#0c2941",
+     "#4299e1",
+     "#007bff",
+     "#aad500"
+    ],
+    "ink": "#0c2941",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "family-shop",
+   "name": "Family Shop",
+   "domains": [
+    "familyshop.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://assets.jumpseller.com/store/familyshop/themes/1035808/settings/61359f0c3730a1208de6/logo-f.png?1794410770",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#ff8400",
+    "palette": [
+     "#ff8400",
+     "#a42d2f",
+     "#4f3a2c",
+     "#eb5d12"
+    ],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "fantasilandia",
+   "name": "Fantasilandia",
+   "domains": [
+    "fantasilandia.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://www.fantasilandia.cl/on/demandware.static/Sites-Fantasilandia-Site/-/default/dw923c53f8/images/logo.svg",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#4bacd2",
+    "palette": [
+     "#4bacd2",
+     "#25d366",
+     "#da291c",
+     "#cfd626"
+    ],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "farmacias-ahumada",
+   "name": "Farmacias Ahumada",
+   "domains": [
+    "farmaciasahumada.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#ed1c24",
+    "palette": [
+     "#ed1c24",
+     "#ff0000",
+     "#a92525",
+     "#e4002b"
+    ],
+    "ink": "#000000",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#000000",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "fashions-park",
+   "name": "Fashion's Park",
+   "domains": [
+    "fashionspark.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": "https://fashionspark.com/cdn/shop/files/FP_1_32x32.webp?v=1746023662",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#ab1639",
+    "palette": [
+     "#de5757",
+     "#6d52ff",
+     "#d02e2e",
+     "#ffddbf"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "feria-chilena-del-libro",
+   "name": "Feria Chilena del Libro",
+   "domains": [
+    "feriachilenadellibro.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": null,
+    "palette": [],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "fila",
+   "name": "FILA",
+   "domains": [
+    "fila.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": true,
+    "isHidden": false
+   },
+   "logoUrl": "https://fila.cl/media/wysiwyg/LogoWhite.png",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#ff9635",
+    "palette": [
+     "#ff9635",
+     "#e03e2d",
+     "#ff8400",
+     "#ffdf66"
+    ],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "foster",
+   "name": "Foster",
+   "domains": [
+    "foster.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": false,
+   "theme": {
+    "baseColor": "#006dff",
+    "palette": [
+     "#006dff",
+     "#aeccff",
+     "#065bdc",
+     "#0c49b9"
+    ],
+    "ink": "#000000",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#000000",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "free-fire",
+   "name": "Free Fire",
+   "domains": [
+    "ff.garena.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#62b0ee",
+    "palette": [
+     "#62b0ee",
+     "#ffba00",
+     "#5eaff1",
+     "#0078a8"
+    ],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "gap",
+   "name": "Gap",
+   "domains": [
+    "gap.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://www.gap.cl/static/version1794445759/frontend/Omnipro/Gap/default/images/logo.svg",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#223377",
+    "palette": [
+     "#223377",
+     "#224433",
+     "#a01c14",
+     "#ce132d"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "gmo",
+   "name": "GMO",
+   "domains": [
+    "gmo.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://gmo.cl/cdn/shop/files/gmo_logo.png?v=1748609779&width=600",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#007aff",
+    "palette": [
+     "#007aff",
+     "#334fb4",
+     "#cf010b",
+     "#335577"
+    ],
+    "ink": "#000000",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#000000",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "google-play",
+   "name": "Google Play",
+   "domains": [
+    "play.google.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": false,
+   "theme": {
+    "baseColor": "#1a73e8",
+    "palette": [
+     "#1a73e8",
+     "#174ea6",
+     "#6200ee",
+     "#018786"
+    ],
+    "ink": "#000000",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#000000",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "guante",
+   "name": "Guante",
+   "domains": [
+    "guante.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://guante.cl/cdn/shop/files/logo_guante.webp?v=1774563475&width=200",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#334fb4",
+    "palette": [
+     "#334fb4"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "guess",
+   "name": "Guess",
+   "domains": [
+    "guess.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://www.guess.cl/static/version1794445759/frontend/Omnipro/guess/default/images/logo.svg",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#222255",
+    "palette": [
+     "#222255",
+     "#223377",
+     "#a01c14",
+     "#224433"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "happyland",
+   "name": "Happyland",
+   "domains": [
+    "happyland.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": "https://www.happyland.cl/wp-content/uploads/2019/06/cropped-lll-1.png",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#0887c6",
+    "palette": [
+     "#337ab7",
+     "#3c763d",
+     "#8a6d3b",
+     "#a94442"
+    ],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "hites",
+   "name": "Hites",
+   "domains": [
+    "hites.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://www.hites.com/on/demandware.static/Sites-HITES-Site/-/default/dwc30537d2/images/logo.svg",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#ffa823",
+    "palette": [
+     "#0042ac",
+     "#ff8a00",
+     "#00a1e0",
+     "#668ecd"
+    ],
+    "ink": "#0042ac",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": true
+   }
+  },
+  {
+   "slug": "hm",
+   "name": "H&M",
+   "domains": [
+    "hm.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#e50010",
+    "palette": [],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "hp",
+   "name": "HP",
+   "domains": [
+    "hp.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": false,
+   "theme": {
+    "baseColor": "#0096d6",
+    "palette": [],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "hush-puppies",
+   "name": "Hush Puppies",
+   "domains": [
+    "hushpuppies.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://www.hushpuppies.cl/cdn/shop/files/HP_Logo_horiz_large_2019_TM.png?crop=center&height=105&v=1768937255&width=420",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#c7aa94",
+    "palette": [
+     "#79341b",
+     "#a54545",
+     "#487394",
+     "#3e180a"
+    ],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "ikea",
+   "name": "IKEA",
+   "domains": [
+    "ikea.com",
+    "ikea.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#0058a3",
+    "palette": [
+     "#ffdb00"
+    ],
+    "ink": "#ffdb00",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "imperial",
+   "name": "Imperial",
+   "domains": [
+    "imperial.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": null,
+    "palette": [],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "jansport",
+   "name": "JanSport",
+   "domains": [
+    "jansport.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://jansportcl.vtexassets.com/assets/vtex.file-manager-graphql/images/jansport___ddd8019803f8ccee789f2a42dd99f7bf.png",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#4f98b0",
+    "palette": [
+     "#4f98b0",
+     "#8bc34a",
+     "#ffb100",
+     "#ff4c4c"
+    ],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "jetsmart",
+   "name": "JetSMART",
+   "domains": [
+    "jetsmart.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://jetsmart.com/images/header/jetsmart-logo-colored-simple.svg",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#0a396d",
+    "palette": [
+     "#0a396d",
+     "#00aec7",
+     "#b2292e",
+     "#163a70"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "juan-maestro",
+   "name": "Juan Maestro",
+   "domains": [
+    "juanmaestro.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://tofuu.getjusto.com/orioneat-local/resized2/opWzc7vb6hCtLjnEc-x-300.webp",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#ff0101",
+    "palette": [
+     "#fe003b",
+     "#ac8fde",
+     "#1d4ed8",
+     "#6545bb"
+    ],
+    "ink": "#000000",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#000000",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "juan-valdez",
+   "name": "Juan Valdez",
+   "domains": [
+    "juanvaldez.cl",
+    "juanvaldezcafe.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://www.juanvaldez.cl/cdn/shop/files/LOGOS_JV-02_2x_6f0253d2-1f9a-481c-929e-8546859be071.png?v=1720102326&width=600",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#c4292c",
+    "palette": [
+     "#c4292c",
+     "#e1c0e5",
+     "#f3ff9d",
+     "#bfd900"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "jumbo",
+   "name": "Jumbo",
+   "domains": [
+    "jumbo.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://www.jumbo.cl/images/logo-jumbo-50.svg?dpl=bmwvjvpkg",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#1fa02e",
+    "palette": [
+     "#1fa02e",
+     "#046017",
+     "#0a8920",
+     "#00330d"
+    ],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "kfc",
+   "name": "KFC",
+   "domains": [
+    "kfc.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#e4002b",
+    "palette": [],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "kidzania",
+   "name": "KidZania",
+   "domains": [
+    "kidzania.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#bd234d",
+    "palette": [
+     "#bd234d",
+     "#f18b21",
+     "#f5821f",
+     "#e07608"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "kipling",
+   "name": "Kipling",
+   "domains": [
+    "kipling.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://www.kipling.cl/media/logo/stores/7/Logo_paginaweb_Mesa_de_trabajo_1.png",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#ff73be",
+    "palette": [
+     "#ff73be",
+     "#ff6eb3",
+     "#ce142c",
+     "#006bb4"
+    ],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "la-fete",
+   "name": "La Fête",
+   "domains": [
+    "lafete.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": null,
+    "palette": [],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "la-polar",
+   "name": "La Polar",
+   "domains": [
+    "lapolar.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": false,
+   "theme": {
+    "baseColor": "#fe0202",
+    "palette": [
+     "#007bff",
+     "#438afe",
+     "#ffc107",
+     "#17a2b8"
+    ],
+    "ink": "#000000",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#000000",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "la-vinoteca",
+   "name": "La Vinoteca",
+   "domains": [
+    "lavinoteca.cl"
+   ],
+   "nameStyle": {
+    "font": "serif",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": "https://lavinoteca.vtexassets.com/assets/vtex.file-manager-graphql/images/21a8272e-1180-4e8d-967c-9496c2e2b319___114709a4f6d250b1cc787014bef12b5e.png",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#8bc34a",
+    "palette": [
+     "#8bc34a",
+     "#ffb100",
+     "#dd1659",
+     "#ff4c4c"
+    ],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "lacoste",
+   "name": "Lacoste",
+   "domains": [
+    "lacoste.cl",
+    "lacoste.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": "https://www.lacoste.cl/static/version1793928427/frontend/Omnipro/lacoste/es_CL/images/logo.svg",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#002d18",
+    "palette": [
+     "#082415",
+     "#118833",
+     "#224433",
+     "#223377"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "lapiz-lopez",
+   "name": "Lápiz López",
+   "domains": [
+    "lapizlopez.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": "https://lapizlopez.cl/wp-content/uploads/2023/12/Logo.png",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#ff5916",
+    "palette": [
+     "#ff5916",
+     "#007cba",
+     "#006ba1",
+     "#005a87"
+    ],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "latam",
+   "name": "LATAM",
+   "domains": [
+    "latamairlines.com",
+    "latam.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#1b0088",
+    "palette": [
+     "#ed1650"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "lego",
+   "name": "LEGO",
+   "domains": [
+    "lego.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#e3000b",
+    "palette": [
+     "#ffcf00"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "lenovo",
+   "name": "Lenovo",
+   "domains": [
+    "lenovo.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#e2231a",
+    "palette": [],
+    "ink": "#ffffff",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#ffffff",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "levis",
+   "name": "Levi's",
+   "domains": [
+    "levi.cl",
+    "levi.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": false,
+   "theme": {
+    "baseColor": "#c41230",
+    "palette": [],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "lg",
+   "name": "LG",
+   "domains": [
+    "lg.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://www.lg.com/content/dam/lge/common/logo/logo-lg-100-44.svg",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#a70637",
+    "palette": [
+     "#ea1917",
+     "#8227ff",
+     "#ff4560",
+     "#be19c6"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "lider",
+   "name": "Lider",
+   "domains": [
+    "lider.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://i5.walmartimages.com/dfw/63fd9f59-d262/67b16aa4-b90c-4967-b084-ac9d9f16991c/v1/chile-lider-logo.svg",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#fcbc2e",
+    "palette": [
+     "#0053e2",
+     "#002e99",
+     "#0071dc",
+     "#2a8703"
+    ],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": true
+   }
+  },
+  {
+   "slug": "lippi",
+   "name": "Lippi",
+   "domains": [
+    "lippioutdoor.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#e83313",
+    "palette": [
+     "#e83313",
+     "#334fb4",
+     "#d72c0d",
+     "#7c5cff"
+    ],
+    "ink": "#000000",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#000000",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "loccitane",
+   "name": "L'Occitane",
+   "domains": [
+    "loccitane.com",
+    "loccitane.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://cl.loccitane.com/cdn/shop/files/main-logo-loccitane-noir-des-terres.svg?v=1758547806&width=300",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#001022",
+    "palette": [
+     "#001022",
+     "#ffcb00",
+     "#73748b",
+     "#fbcd0a"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "mac",
+   "name": "M·A·C",
+   "domains": [
+    "maccosmetics.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#111111",
+    "palette": [],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "maconline",
+   "name": "MacOnline",
+   "domains": [
+    "maconline.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#007cb7",
+    "palette": [
+     "#007cb7",
+     "#005a9c",
+     "#1c5c92",
+     "#e23311"
+    ],
+    "ink": "#ffffff",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#ffffff",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "maicao",
+   "name": "Maicao",
+   "domains": [
+    "maicao.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": "https://www.maicao.cl/mobify/bundle/92/static/brands/maicao/app-icon-512.png",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#d40e7c",
+    "palette": [
+     "#e2007a",
+     "#0176d3",
+     "#b42577",
+     "#a50068"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "mall-plaza",
+   "name": "Mall Plaza",
+   "domains": [
+    "mallplaza.com",
+    "mallplaza.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://images.ctfassets.net/gxc4u4llwrnk/3eyfXOffJFPaZnn3kK4Ep6/f6af32a84995e98ecb213b5c52c6e16c/Mallplaza-Salir-es-vivir.svg",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#e9004a",
+    "palette": [
+     "#e9004b",
+     "#007aff",
+     "#ff4326",
+     "#ffecd1"
+    ],
+    "ink": "#ffffff",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#ffffff",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "mall-sport",
+   "name": "Mall Sport",
+   "domains": [
+    "mallsport.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://www.mallsport.cl/wp-content/themes/hello-elementor/assets/images/LogoMS.png",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#927388",
+    "palette": [
+     "#e74c3c",
+     "#ff6900",
+     "#dc3232",
+     "#cf2e2e"
+    ],
+    "ink": "#000000",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#000000",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "mammut",
+   "name": "Mammut",
+   "domains": [
+    "mammut.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://www.mammut.cl/static/version1794445759/frontend/Omnipro/mammut/default/images/logo.svg",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#224433",
+    "palette": [
+     "#224433",
+     "#222255",
+     "#223377",
+     "#117700"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "mampato",
+   "name": "Mampato",
+   "domains": [
+    "mampato.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": "https://static.wixstatic.com/media/97d537_70405f5264dd427ab32fc9ea83f8d8d3%7Emv2.png/v1/fill/w_192%2Ch_192%2Clg_1%2Cusm_0.66_1.00_0.01/97d537_70405f5264dd427ab32fc9ea83f8d8d3%7Emv2.png",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#ff4502",
+    "palette": [
+     "#3f7652",
+     "#116dff",
+     "#ff3e00",
+     "#551e41"
+    ],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "mamut",
+   "name": "Mamut",
+   "domains": [
+    "mamut.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#467c45",
+    "palette": [
+     "#467c45",
+     "#2db742",
+     "#ffc21f",
+     "#dd9933"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "mango",
+   "name": "Mango",
+   "domains": [
+    "mango.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#111111",
+    "palette": [],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "marmot",
+   "name": "Marmot",
+   "domains": [
+    "marmot.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://www.marmot.cl/static/version1794445759/frontend/Omnipro/marmot/default/images/logo.svg",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#86d1d4",
+    "palette": [
+     "#86d1d4",
+     "#ce142c",
+     "#d12727",
+     "#006bb4"
+    ],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "masterclass",
+   "name": "MasterClass",
+   "domains": [
+    "masterclass.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#111111",
+    "palette": [
+     "#e32652"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "max",
+   "name": "Max",
+   "domains": [
+    "max.com",
+    "hbomax.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": "https://www.hbomax.com/dotcom/img/hbomax/logo_nav_bar.png",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#508fc3",
+    "palette": [
+     "#508fc3",
+     "#71b8f2",
+     "#007bff",
+     "#acd5f5"
+    ],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "mayorista-10",
+   "name": "Mayorista 10",
+   "domains": [
+    "mayorista10.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": "https://images.ctfassets.net/63tonbtz0lhl/15NFBD4GhyKsRlVeECmMOC/5648e66a51dab5dd7c61e1517b5def29/logo-s10-v2.png",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#ec662c",
+    "palette": [
+     "#0d6efd",
+     "#dc3545",
+     "#198754",
+     "#ffc107"
+    ],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "mcdonalds",
+   "name": "McDonald's",
+   "domains": [
+    "mcdonalds.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": "https://mcd-landings-q-static.appmcdonalds.com/uploads-quality/48px_86952f326f.svg",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#da291c",
+    "palette": [
+     "#ffc72c"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "mercado-libre",
+   "name": "Mercado Libre",
+   "domains": [
+    "mercadolibre.cl",
+    "mercadolibre.com",
+    "mercadolivre.com.br"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": "https://http2.mlstatic.com/frontend-assets/ml-web-navigation/ui-navigation/5.21.22/mercadolibre/favicon.svg",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#fcd202",
+    "palette": [
+     "#2968c8",
+     "#3483fa",
+     "#00a650",
+     "#f23d4f"
+    ],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": true
+   }
+  },
+  {
+   "slug": "microplay",
+   "name": "Microplay",
+   "domains": [
+    "microplay.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": null,
+    "palette": [],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "microsoft",
+   "name": "Microsoft",
+   "domains": [
+    "microsoft.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://uhf.microsoft.com/images/microsoft/RE1Mu3b.png",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#2f2f2f",
+    "palette": [],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "minecraft",
+   "name": "Minecraft",
+   "domains": [
+    "minecraft.net"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#3c8527",
+    "palette": [],
+    "ink": "#ffffff",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#ffffff",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "movistar",
+   "name": "Movistar",
+   "domains": [
+    "movistar.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": "https://ww2.movistar.cl/base/img/iconografia-menu/logo-movistar.svg",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#019df4",
+    "palette": [
+     "#019df4",
+     "#0097ee",
+     "#e63780",
+     "#5cb615"
+    ],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "natura",
+   "name": "Natura",
+   "domains": [
+    "natura.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#f47b20",
+    "palette": [],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "netflix",
+   "name": "Netflix",
+   "domains": [
+    "netflix.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#b1060e",
+    "palette": [
+     "#eb3942",
+     "#2bb871",
+     "#d89d31",
+     "#e50914"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "new-balance",
+   "name": "New Balance",
+   "domains": [
+    "newbalance.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": "https://newbalance.cl/static/version1795609568/frontend/Improntus/newbalance/es_CL/images/logo.svg",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#cf092b",
+    "palette": [
+     "#ff9635",
+     "#ff8400",
+     "#ffdf66",
+     "#f98b25"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "nike",
+   "name": "Nike",
+   "domains": [
+    "nike.cl",
+    "nike.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#111111",
+    "palette": [],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "nintendo",
+   "name": "Nintendo",
+   "domains": [
+    "nintendo.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": "https://assets.nintendo.com/image/upload/ncom/icons/fav-icons/android-chrome-512x512.png",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#e60012",
+    "palette": [
+     "#e60012",
+     "#3946a0",
+     "#660000",
+     "#ac000d"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "niu-sushi",
+   "name": "Niu Sushi",
+   "domains": [
+    "niusushi.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#0d6efd",
+    "palette": [
+     "#0d6efd",
+     "#ef1010",
+     "#cfe2ff",
+     "#6ea8fe"
+    ],
+    "ink": "#000000",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#000000",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "old-navy",
+   "name": "Old Navy",
+   "domains": [
+    "oldnavy.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": false,
+   "theme": {
+    "baseColor": "#003764",
+    "palette": [],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "pandora",
+   "name": "Pandora",
+   "domains": [
+    "pandora.net",
+    "pandorajoyas.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#1a1a1a",
+    "palette": [
+     "#f4c6d0"
+    ],
+    "ink": "#f4c6d0",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "papa-johns",
+   "name": "Papa John's",
+   "domains": [
+    "papajohns.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://www.papajohns.cl/icons/favicon-32x32.png",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#da532c",
+    "palette": [
+     "#da532c",
+     "#65a17a",
+     "#2d5d2a",
+     "#128d59"
+    ],
+    "ink": "#000000",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#000000",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "paramount-plus",
+   "name": "Paramount+",
+   "domains": [
+    "paramountplus.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#000000",
+    "palette": [],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "paris",
+   "name": "Paris",
+   "domains": [
+    "paris.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": "https://www.paris.cl/images/icons/favicon-32x32.png",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#006dff",
+    "palette": [
+     "#006dff",
+     "#aeccff",
+     "#065bdc",
+     "#0c49b9"
+    ],
+    "ink": "#000000",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#000000",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "parque-arauco",
+   "name": "Parque Arauco",
+   "domains": [
+    "parquearauco.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://cdn.modyo.cloud/uploads/9e5b0123-e90f-406e-94f7-da2d352b44dc/original/ParqueArauco-logo-h36.svg",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#c07e68",
+    "palette": [
+     "#2cc84d",
+     "#001489",
+     "#3343a1",
+     "#2f2d97"
+    ],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "patagonia",
+   "name": "Patagonia",
+   "domains": [
+    "patagonia.cl",
+    "patagonia.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://cl.patagonia.com/cdn/shop/files/Logo_-_Patagonia.png?v=1753831338&width=600",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#500778",
+    "palette": [
+     "#500778",
+     "#003da5",
+     "#fa4616",
+     "#0e203f"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "pc-factory",
+   "name": "PC Factory",
+   "domains": [
+    "pcfactory.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://assets-v3.pcfactory.cl/uploads/ad1f50c8-60b6-402f-bb06-19c25cd71162/original/pcfactory-logotipo-oscuro.svg",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#43db7f",
+    "palette": [
+     "#007bff",
+     "#dc3545",
+     "#28a745",
+     "#00d879"
+    ],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "pedidosya",
+   "name": "PedidosYa",
+   "domains": [
+    "pedidosya.cl",
+    "pedidosya.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#ea004b",
+    "palette": [],
+    "ink": "#000000",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#000000",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "place-vendome",
+   "name": "Place Vendôme",
+   "domains": [
+    "placevendome.cl"
+   ],
+   "nameStyle": {
+    "font": "serif",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": false,
+   "theme": {
+    "baseColor": "#007aff",
+    "palette": [
+     "#007aff",
+     "#cd5854",
+     "#334fb4"
+    ],
+    "ink": "#000000",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#000000",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "playstation",
+   "name": "PlayStation",
+   "domains": [
+    "playstation.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#0070cc",
+    "palette": [
+     "#0070cc",
+     "#5200ff",
+     "#c0fe04",
+     "#ffb619"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "preunic",
+   "name": "Preunic",
+   "domains": [
+    "preunic.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#53b1fd",
+    "palette": [
+     "#53b1fd",
+     "#e40d2c",
+     "#4f7b10",
+     "#fe0000"
+    ],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "prime-video",
+   "name": "Prime Video",
+   "domains": [
+    "primevideo.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://m.media-amazon.com/images/G/01/digital/video/web/logo-min-remaster.png",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#0070f0",
+    "palette": [
+     "#0070f0",
+     "#045ed9",
+     "#ffd62c",
+     "#1375ec"
+    ],
+    "ink": "#ffffff",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#ffffff",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "pull-and-bear",
+   "name": "Pull&Bear",
+   "domains": [
+    "pullandbear.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#1a1a1a",
+    "palette": [],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "pullman",
+   "name": "Pullman Bus",
+   "domains": [
+    "pullman.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": "https://www.pullman.cl/favicon.png",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#ff8f45",
+    "palette": [
+     "#ff8f45",
+     "#003ba7",
+     "#fa5e00",
+     "#ff5c60"
+    ],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "puma",
+   "name": "PUMA",
+   "domains": [
+    "puma.com",
+    "puma.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": false,
+   "theme": {
+    "baseColor": "#111111",
+    "palette": [],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "puntoticket",
+   "name": "Puntoticket",
+   "domains": [
+    "puntoticket.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://cdnp.puntoticket.com/content/assets/landing-2021/logo.svg",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#fc6c22",
+    "palette": [
+     "#007bff",
+     "#28a745",
+     "#fc5a0f",
+     "#dc3545"
+    ],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "que-leo",
+   "name": "Qué Leo",
+   "domains": [
+    "queleo.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": null,
+    "palette": [],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "quiksilver",
+   "name": "Quiksilver",
+   "domains": [
+    "quiksilver.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": null,
+    "palette": [],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "rappi",
+   "name": "Rappi",
+   "domains": [
+    "rappi.cl",
+    "rappi.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": "https://www.rappi.cl/favico@3x.png",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#ff441f",
+    "palette": [],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "razer-gold",
+   "name": "Razer Gold",
+   "domains": [
+    "gold.razer.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#44d62c",
+    "palette": [
+     "#44d62c",
+     "#fd4949",
+     "#6d9df7",
+     "#007aff"
+    ],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "reebok",
+   "name": "Reebok",
+   "domains": [
+    "reebok.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": "https://reebokcl.vtexassets.com/assets/vtex/assets-builder/reebokcl.store-theme/9.0.6/header/header-logo___07be22b80d9b25ef824cfcb6c5d06c5a.svg",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#244486",
+    "palette": [
+     "#244486",
+     "#8bc34a",
+     "#ffb100",
+     "#ff4c4c"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "reifstore",
+   "name": "Reifstore",
+   "domains": [
+    "reifstore.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": null,
+    "palette": [],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "rhein",
+   "name": "Rhein",
+   "domains": [
+    "rhein.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": false,
+   "theme": {
+    "baseColor": "#434960",
+    "palette": [
+     "#434960",
+     "#ff6900",
+     "#cf2e2e",
+     "#fcb900"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "riot-games",
+   "name": "Riot Games",
+   "domains": [
+    "riotgames.com",
+    "leagueoflegends.com",
+    "playvalorant.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": "https://www.riotgames.com/darkroom/350/f2d4898883bd23a03a47251b5c033325:03d0021b0dedf3e04d62cad99f9e6869/lol-homepagecarousellogo.png",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#d1363a",
+    "palette": [
+     "#d1363a",
+     "#a38e40",
+     "#0bc4e2",
+     "#ff0000"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "ripley",
+   "name": "Ripley",
+   "domains": [
+    "ripley.cl",
+    "ripley.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": null,
+    "palette": [],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "roblox",
+   "name": "Roblox",
+   "domains": [
+    "roblox.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": "https://images.rbxcdn.com/905bd722ee0a6ceda3caacde54c0b081.png",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#335fff",
+    "palette": [],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "rockford",
+   "name": "Rockford",
+   "domains": [
+    "rockford.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": null,
+    "palette": [],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "rosen",
+   "name": "Rosen",
+   "domains": [
+    "rosen.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://www.rosen.cl/media/wysiwyg/Logo-Rosen-22jul.webp",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#224433",
+    "palette": [
+     "#224433",
+     "#c12637",
+     "#660000",
+     "#223377"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "rotter-y-krauss",
+   "name": "Rotter & Krauss",
+   "domains": [
+    "rotterykrauss.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://www.ryk.cl/on/demandware.static/-/Library-Sites-RyKSharedLibrary/default/dw1310f38d/logos/main-logo-svg.svg",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#0857c3",
+    "palette": [
+     "#0857c3",
+     "#00a1e0",
+     "#008827",
+     "#cc0000"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "salcobrand",
+   "name": "Salcobrand",
+   "domains": [
+    "salcobrand.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": false,
+   "theme": {
+    "baseColor": "#0074c8",
+    "palette": [
+     "#0074c8",
+     "#c90188",
+     "#06a7e2",
+     "#007aff"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "samsung",
+   "name": "Samsung",
+   "domains": [
+    "samsung.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": "https://resources.samsung.com/etc.clientlibs/samsung/clientlibs/consumer/global/clientlib-common/resources/images/app_ico.png",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#008aff",
+    "palette": [],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "santa-isabel",
+   "name": "Santa Isabel",
+   "domains": [
+    "santaisabel.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://www.santaisabel.cl/images/sisa-logo-vertical.svg?dpl=bmwwtgkg8",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#d91e18",
+    "palette": [
+     "#d91e18",
+     "#a2120f",
+     "#5d0100",
+     "#ffdedf"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "shell",
+   "name": "Shell",
+   "domains": [
+    "shell.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": "https://www.shell.cl/etc.clientlibs/amidala/clientlibs/theme-base/resources/favicon/google-touch-icon.png",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#fbcf07",
+    "palette": [],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": true
+   }
+  },
+  {
+   "slug": "skechers",
+   "name": "Skechers",
+   "domains": [
+    "skechers.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#0063ba",
+    "palette": [
+     "#0063ba",
+     "#0176d3",
+     "#d31717",
+     "#db8d05"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "sky-airline",
+   "name": "SKY Airline",
+   "domains": [
+    "skyairline.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://cdn.buttercms.com/cache=expiry:31506000/7EJmQEbQAGBktkXLarE3",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#46df28",
+    "palette": [
+     "#50015c"
+    ],
+    "ink": "#50015c",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "sky-costanera",
+   "name": "Sky Costanera",
+   "domains": [
+    "skycostanera.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://www.skycostanera.cl/sites/sky/files/styles/convert_webp/public/2022-10/Logo%20SKY%201%20%281%29.png.webp?itok=5-fcviiB",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#56929e",
+    "palette": [
+     "#26a3dd",
+     "#1a89c9",
+     "#70c3e9",
+     "#0071b8"
+    ],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "sodimac",
+   "name": "Sodimac",
+   "domains": [
+    "sodimac.cl",
+    "sodimac.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": true,
+    "isHidden": false
+   },
+   "logoUrl": "https://images.sodimac.com/v3/assets/blt6a203fe6c6a9b6dd/bltcf215412183f0b18/Sodimac192.png",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#df151f",
+    "palette": [
+     "#0072ce",
+     "#005192",
+     "#c2ddf3",
+     "#91c2ea"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "sp-digital",
+   "name": "SP Digital",
+   "domains": [
+    "spdigital.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": null,
+    "palette": [],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "spotify",
+   "name": "Spotify",
+   "domains": [
+    "spotify.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": "https://open.spotifycdn.com/cdn/images/favicon32.b64ecc03.png",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#1ed760",
+    "palette": [
+     "#1ed760",
+     "#127e38",
+     "#169f47",
+     "#590810"
+    ],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "starbucks",
+   "name": "Starbucks",
+   "domains": [
+    "starbucks.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#00704a",
+    "palette": [],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "steam",
+   "name": "Steam",
+   "domains": [
+    "steampowered.com",
+    "steamcommunity.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://store.fastly.steamstatic.com/public/shared/images/responsive/header_logo.png",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#67c1f5",
+    "palette": [
+     "#67c1f5",
+     "#66c0f4",
+     "#8ed629",
+     "#2f89bc"
+    ],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "subway",
+   "name": "Subway",
+   "domains": [
+    "subway.com",
+    "subway.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#008c15",
+    "palette": [
+     "#ffc600"
+    ],
+    "ink": "#000000",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#000000",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "superzoo",
+   "name": "SuperZoo",
+   "domains": [
+    "superzoo.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://www.superzoo.cl/on/demandware.static/Sites-SuperZoo-Site/-/default/dw05af320e/fonts/logo-superzoo.svg",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#e10600",
+    "palette": [
+     "#e10600",
+     "#016fe5",
+     "#008827",
+     "#007aff"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "swarovski",
+   "name": "Swarovski",
+   "domains": [
+    "swarovski.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#111111",
+    "palette": [],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "tarragona",
+   "name": "Tarragona",
+   "domains": [
+    "tarragona.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://tofuu.getjusto.com/orioneat-local/resized2/z5awxnNFftaE8azF2-x-300.webp",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#eb0043",
+    "palette": [
+     "#eb0043",
+     "#fe003b",
+     "#ac8fde",
+     "#1d4ed8"
+    ],
+    "ink": "#000000",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#000000",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "tavelli",
+   "name": "Tavelli",
+   "domains": [
+    "tavelli.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://tofuu.getjusto.com/orioneat-prod/PWNAFNtYxZb7TXL6K-Tavelli%20favicon.png",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#fe003b",
+    "palette": [
+     "#fe003b",
+     "#ac8fde",
+     "#1d4ed8",
+     "#6545bb"
+    ],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "the-body-shop",
+   "name": "The Body Shop",
+   "domains": [
+    "thebodyshop.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": "https://thebodyshop.cl/wp-content/themes/woocommerce-theme-2026/avalancha/assets/assets/a5ab502df45154f4f3437b0035400e48.png",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#e5e6cb",
+    "palette": [
+     "#e5e6cb",
+     "#004236",
+     "#007cba",
+     "#006ba1"
+    ],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "the-north-face",
+   "name": "The North Face",
+   "domains": [
+    "thenorthface.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://www.thenorthface.cl/static/version1794445759/frontend/Omnipro/north-face/default/images/logo.svg",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#ce142c",
+    "palette": [
+     "#ce142c",
+     "#d12727",
+     "#006bb4",
+     "#a21a10"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "ticketmaster",
+   "name": "Ticketmaster",
+   "domains": [
+    "ticketmaster.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://cdn.getcrowder.com/images/1660746541269-null-1649210706544-null-Ticketmaster-Logo-Azure_without_R.svg?w=300",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#026cdf",
+    "palette": [],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "tommy-hilfiger",
+   "name": "Tommy Hilfiger",
+   "domains": [
+    "tommy.cl",
+    "tommy.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#00174f",
+    "palette": [
+     "#cc0c2f"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "torre",
+   "name": "Torre",
+   "domains": [
+    "torre.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://www.torre.cl/wp-content/uploads/2019/12/logo-1.png",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#f51473",
+    "palette": [
+     "#009a22",
+     "#596681",
+     "#007cba",
+     "#006ba1"
+    ],
+    "ink": "#000000",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#000000",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "tottus",
+   "name": "Tottus",
+   "domains": [
+    "tottus.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": "https://images.falabella.com/v3/assets/blt7c5c2f2f888a7cc3/blt731539d15505e022/Tottus@192px.png",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#19ce4d",
+    "palette": [
+     "#19ce4d",
+     "#dafee3",
+     "#b8fac9",
+     "#80f5a0"
+    ],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "tous",
+   "name": "TOUS",
+   "domains": [
+    "tous.com",
+    "tous.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": true,
+    "isHidden": true
+   },
+   "logoUrl": "https://static.tous.com/21202/pub/directus/9499c2a6-5573-4956-ba23-81edd5270403.png",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#008827",
+    "palette": [
+     "#008827",
+     "#d12600",
+     "#007aff",
+     "#e2b11e"
+    ],
+    "ink": "#ffffff",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#ffffff",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "tricot",
+   "name": "Tricot",
+   "domains": [
+    "tricot.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://www.tricot.cl/on/demandware.static/-/Library-Sites-TRICOT_CLSharedLibrary/default/dw904b4f89/images/logo/logo-tricot-default.svg",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#f30000",
+    "palette": [
+     "#f30000",
+     "#1acd33",
+     "#ff3300",
+     "#007aff"
+    ],
+    "ink": "#000000",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#000000",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "turbus",
+   "name": "Turbus",
+   "domains": [
+    "turbus.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": "https://www.turbus.cl/favicon.png",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#4c9c2e",
+    "palette": [
+     "#0066cc",
+     "#1f2c4b",
+     "#8e99b4",
+     "#fc763b"
+    ],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "twitch",
+   "name": "Twitch",
+   "domains": [
+    "twitch.tv"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#9147ff",
+    "palette": [
+     "#9147ff",
+     "#a970ff",
+     "#772ce8",
+     "#5c16c5"
+    ],
+    "ink": "#ffffff",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#ffffff",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "uber",
+   "name": "Uber",
+   "domains": [
+    "uber.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": false,
+   "theme": {
+    "baseColor": "#000000",
+    "palette": [],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "uber-eats",
+   "name": "Uber Eats",
+   "domains": [
+    "ubereats.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": "https://www.ubereats.com/_static/9d965730ecb40206.png",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#06c067",
+    "palette": [
+     "#67e38c",
+     "#feac9c",
+     "#0e254a",
+     "#043779"
+    ],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "ubisoft",
+   "name": "Ubisoft",
+   "domains": [
+    "ubisoft.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#006ef5",
+    "palette": [
+     "#006ef5",
+     "#3da2ff",
+     "#2d8656",
+     "#cc2828"
+    ],
+    "ink": "#ffffff",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#ffffff",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "udemy",
+   "name": "Udemy",
+   "domains": [
+    "udemy.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#a435f0",
+    "palette": [],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "ulises",
+   "name": "Ulises",
+   "domains": [
+    "ulises.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#cc1818",
+    "palette": [
+     "#cc1818",
+     "#ff6900",
+     "#0693e3",
+     "#af7dd1"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "under-armour",
+   "name": "Under Armour",
+   "domains": [
+    "underarmour.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#1a1a1a",
+    "palette": [],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "unimarc",
+   "name": "Unimarc",
+   "domains": [
+    "unimarc.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#02498e",
+    "palette": [
+     "#02498e",
+     "#da291c",
+     "#c00000",
+     "#d9291c"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "vans",
+   "name": "Vans",
+   "domains": [
+    "vans.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://www.vans.cl/cdn/shop/files/Logo_Vans_1.svg?crop=center&height=48&v=1772543118&width=140",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#487394",
+    "palette": [
+     "#487394",
+     "#fbb922",
+     "#653c3c",
+     "#a21d30"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "varsovienne",
+   "name": "Varsovienne",
+   "domains": [
+    "varsovienne.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://www.varsovienne.cl/media/varsovienne/logo.png",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#ff9635",
+    "palette": [
+     "#ff9635",
+     "#ff8400",
+     "#ffdf66",
+     "#f98b25"
+    ],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "viajes-falabella",
+   "name": "Viajes Falabella",
+   "domains": [
+    "viajesfalabella.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": null,
+    "palette": [],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "vtr",
+   "name": "VTR",
+   "domains": [
+    "vtr.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": null,
+    "palette": [],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "weplay",
+   "name": "Weplay",
+   "domains": [
+    "weplay.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": null,
+    "palette": [],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "westwing",
+   "name": "Westwing",
+   "domains": [
+    "westwing.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": null,
+    "palette": [],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "winpy",
+   "name": "Winpy",
+   "domains": [
+    "winpy.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#4d3ae5",
+    "palette": [
+     "#4d3ae5",
+     "#4433ca",
+     "#02c39a",
+     "#4a5a6d"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "wom",
+   "name": "WOM",
+   "domains": [
+    "wom.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://1701336841.rsc.cdn77.org/_assets/img/logos/wom-m-indigo.svg",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#270046",
+    "palette": [
+     "#270046",
+     "#4d008c",
+     "#007aff",
+     "#e92070"
+    ],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "xbox",
+   "name": "Xbox",
+   "domains": [
+    "xbox.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": true
+   },
+   "logoUrl": "https://uhf.microsoft.com/images/xbox/RW4ESm.png",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#0078d4",
+    "palette": [
+     "#0078d4",
+     "#005a9e",
+     "#106ebe",
+     "#004578"
+    ],
+    "ink": "#000000",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#000000",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "xiaomi",
+   "name": "Xiaomi",
+   "domains": [
+    "mi.com",
+    "xiaomi.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": false,
+   "theme": {
+    "baseColor": "#ff6900",
+    "palette": [],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "youtube",
+   "name": "YouTube",
+   "domains": [
+    "youtube.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": "https://www.gstatic.com/youtube/img/branding/favicon/favicon_192x192_v2.png",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#ff0033",
+    "palette": [
+     "#ff0033"
+    ],
+    "ink": "#1b1424",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "zara",
+   "name": "Zara",
+   "domains": [
+    "zara.com"
+   ],
+   "nameStyle": {
+    "font": "serif",
+    "isUppercase": true,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#111111",
+    "palette": [],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "zara-home",
+   "name": "Zara Home",
+   "domains": [
+    "zarahome.com"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": null,
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#222222",
+    "palette": [],
+    "ink": "#fff7ea",
+    "nameOutline": "#1b1424",
+    "wordsInk": "#fff7ea",
+    "artOpacity": 0.5,
+    "isRibbonRed": false
+   }
+  },
+  {
+   "slug": "zmart",
+   "name": "Zmart",
+   "domains": [
+    "zmart.cl"
+   ],
+   "nameStyle": {
+    "font": "sansBold",
+    "isUppercase": false,
+    "isHidden": false
+   },
+   "logoUrl": "https://botin.cl/assets/iso.svg?v=1g",
+   "hasLogo": true,
+   "theme": {
+    "baseColor": "#e7b439",
+    "palette": [
+     "#192648",
+     "#06122c",
+     "#17233a",
+     "#e8b53a"
+    ],
+    "ink": "#192648",
+    "nameOutline": "#fff7ea",
+    "wordsInk": "#1b1424",
+    "artOpacity": 0.5,
+    "isRibbonRed": true
+   }
+  }
+ ]
+}
