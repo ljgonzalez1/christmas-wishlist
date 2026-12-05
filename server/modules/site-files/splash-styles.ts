@@ -1,0 +1,22 @@
+/** Styles of the start-up splash (inline: they must apply before any stylesheet loads). */
+export const SPLASH_STYLESHEET = [
+  '#ln-splash{position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483000;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;overscroll-behavior:contain;touch-action:none;-webkit-animation:ln-failsafe .6s ease 12s forwards;animation:ln-failsafe .6s ease 12s forwards}',
+  '#ln-splash.ln-live{-webkit-animation:none;animation:none}',
+  '.ln-veil{position:absolute;top:0;right:0;bottom:0;left:0;background:rgba(250,244,234,.93);-webkit-backdrop-filter:blur(48px) saturate(130%);backdrop-filter:blur(48px) saturate(130%);-webkit-transition:opacity 1s ease,-webkit-backdrop-filter 1s ease,backdrop-filter 1s ease;transition:opacity 1s ease,-webkit-backdrop-filter 1s ease,backdrop-filter 1s ease}',
+  'html.dark .ln-veil{background:rgba(6,11,20,.94)}',
+  '@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.ln-veil{background:#f6efe4}html.dark .ln-veil{background:#060b14}}',
+  '#ln-splash.ln-reveal .ln-veil{opacity:0;-webkit-backdrop-filter:blur(0) saturate(100%);backdrop-filter:blur(0) saturate(100%)}',
+  '#ln-splash.ln-reveal{pointer-events:none}',
+  '.ln-stage{position:relative;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-transition:-webkit-transform .45s cubic-bezier(.6,-.28,.735,.045),opacity .2s ease .3s;transition:transform .45s cubic-bezier(.6,-.28,.735,.045),opacity .2s ease .3s}',
+  '#ln-splash-anim{width:46vmin;height:46vmin;max-width:260px;max-height:260px;min-width:150px;min-height:150px;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center}',
+  '.ln-pre{-webkit-animation:ln-twinkle 1.4s ease-in-out infinite;animation:ln-twinkle 1.4s ease-in-out infinite}',
+  '.ln-name{margin:.4rem 0 0;font:700 clamp(1.4rem,1rem + 2.4vmin,2.2rem)/1.1 "Mountains of Christmas",Georgia,serif;color:#0f5e3d;opacity:0;-webkit-transform:translateY(6px);transform:translateY(6px);-webkit-transition:opacity .5s ease .35s,-webkit-transform .5s ease .35s;transition:opacity .5s ease .35s,transform .5s ease .35s;text-align:center;padding:0 1rem}',
+  'html.dark .ln-name{color:#ffe08a}',
+  '#ln-splash.ln-started .ln-name{opacity:1;-webkit-transform:none;transform:none}',
+  '#ln-splash.ln-exit .ln-stage{-webkit-transform:scale(0) rotate(-200deg);transform:scale(0) rotate(-200deg);opacity:0}',
+  '@-webkit-keyframes ln-twinkle{0%,100%{opacity:.35;-webkit-transform:scale(.8)}50%{opacity:1;-webkit-transform:scale(1.15)}}',
+  '@keyframes ln-twinkle{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}',
+  '@-webkit-keyframes ln-failsafe{to{opacity:0;visibility:hidden;pointer-events:none}}',
+  '@keyframes ln-failsafe{to{opacity:0;visibility:hidden;pointer-events:none}}',
+  'html.motion-off #ln-splash .ln-pre{-webkit-animation:none;animation:none}',
+].join('')

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="640" height="640" role="img" aria-labelledby="title desc">
+  <title id="title">Foto perdida</title>
+  <desc id="desc">Silueta de un regalo dentro de un marco punteado, con una foto rota: la imagen de este regalo ya no está.</desc>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fbf7f2"/><stop offset="1" stop-color="#efe7df"/></linearGradient>
+    <linearGradient id="box" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e9a0a0"/><stop offset="1" stop-color="#d27a7d"/></linearGradient>
+  </defs>
+  <rect width="640" height="640" fill="url(#paper)"/>
+  <rect x="64" y="64" width="512" height="512" rx="56" fill="none" stroke="#cdbdb2" stroke-width="10" stroke-dasharray="26 22" stroke-linecap="round"/>
+  <g opacity=".55">
+    <path d="M186 300h268v170a24 24 0 0 1-24 24H210a24 24 0 0 1-24-24z" fill="url(#box)"/>
+    <rect x="168" y="250" width="304" height="62" rx="16" fill="#e28e90"/>
+    <rect x="298" y="250" width="44" height="244" fill="#f1d38b"/>
+    <path d="M320 250c-38-62-104-70-104-32 0 30 58 34 104 32zm0 0c38-62 104-70 104-32 0 30-58 34-104 32z" fill="none" stroke="#e7bd5c" stroke-width="16" stroke-linejoin="round"/>
+  </g>
+  <path d="M172 168l9 24 24 9-24 9-9 24-9-24-24-9 24-9z" fill="#e3c27a" opacity=".55"/>
+  <circle cx="468" cy="178" r="9" fill="#e3c27a" opacity=".7"/>
+  <circle cx="505" cy="214" r="5" fill="#e3c27a" opacity=".6"/>
+  <g transform="translate(404 404)">
+    <circle r="78" fill="#fff" stroke="#e4d6cc" stroke-width="6"/>
+    <path d="M-40-30h80a8 8 0 0 1 8 8v52a8 8 0 0 1-8 8h-80a8 8 0 0 1-8-8v-52a8 8 0 0 1 8-8z" fill="none" stroke="#a8958a" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M-38 28l26-28 18 18 14-14 22 24" fill="none" stroke="#a8958a" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="20" cy="-12" r="7" fill="#a8958a"/>
+    <path d="M-6-44l12 30-14 16 14 20-8 26" fill="none" stroke="#fff" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M-6-44l12 30-14 16 14 20-8 26" fill="none" stroke="#d96a6a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+</svg>

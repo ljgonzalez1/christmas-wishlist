@@ -1,0 +1,21 @@
+# EXAMPLE: the app behind a reverse proxy that runs in Docker (Traefik, Caddy, nginx-proxy…) on an external network
+# called "web". The app stops publishing a port and joins that network.
+#   cp docker-compose.behind-proxy.example.yml docker-compose.override.yml   (and adjust)
+#   In the setup (or Administration → Infrastructure): add the public names, and under Proxies trust "docker" (or the
+#   subnet of the "web" network, e.g. 172.18.0.0/16) for each part the proxy fronts.
+services:
+  app:
+    ports: !reset []
+    networks: [default, web]
+    labels:
+      # Traefik (example)
+      traefik.enable: "true"
+      traefik.docker.network: web
+      traefik.http.routers.lista.rule: Host(`christmas.example.com`) || Host(`gifts.example.net`)
+      traefik.http.routers.lista.entrypoints: websecure
+      traefik.http.routers.lista.tls.certresolver: letsencrypt
+      traefik.http.services.lista.loadbalancer.server.port: "3000"
+
+networks:
+  web:
+    external: true

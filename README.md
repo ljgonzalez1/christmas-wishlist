@@ -36,31 +36,31 @@ cp .env.example .env
 
 Creating `.env` is optional. A standard Docker installation works with the built-in defaults. Edit it only if you need to customize the deployment.
 
-| Field | Required | Default value | Description |
-| --- | :---: | --- | --- |
-| `ENVIRONMENT` | ❌ | `production` | Application build mode. |
-| `HTTP_BIND` | ❌ | `0.0.0.0` | HTTP listening address on the host. |
-| `HTTP_PORT` | ❌ | `80` | Published HTTP port. |
-| `POSTGRES_USER` | ❌ | `lista` | Bundled database user. |
-| `POSTGRES_DB` | ❌ | `lista` | Bundled database name. |
-| `POSTGRES_PASSWORD` | ❌ | Auto-generated | Bundled database password. |
-| `STORAGE_DRIVER` | ❌ | `s3` | S3-compatible or local file storage. |
-| `STORAGE_ENDPOINT` | ❌ | `http://storage:3900` | Bundled S3 endpoint. |
-| `STORAGE_REGION` | ❌ | `garage` | S3 region. |
-| `STORAGE_ACCESS_KEY` | ❌ | Auto-generated | Bundled S3 access key. |
-| `STORAGE_SECRET_KEY` | ❌ | Auto-generated | Bundled S3 secret key. |
-| `STORAGE_FORCE_PATH_STYLE` | ❌ | `true` | Use path-style S3 addressing. |
-| `STORAGE_DIRECTORY` | ❌ | `/data/files` | Directory for local file storage. |
-| `STORAGE_BUCKET_ASSETS` | ❌ | `assets` | System assets bucket. |
-| `STORAGE_BUCKET_PROFILES` | ❌ | `profiles` | Profile files bucket. |
-| `STORAGE_BUCKET_GIFTS` | ❌ | `gifts` | Gift files bucket. |
-| `STORAGE_BUCKET_APP` | ❌ | `app` | Application files bucket. |
-| `SITE_HOSTS` | ❌ | Setup request origin and `*` | Allowed website hosts. |
-| `API_ENTRIES` | ❌ | `/api` | API addresses in priority order. |
-| `CDN_ENTRIES` | ❌ | `/cdn` | File delivery addresses. |
-| `JWT_SECRET` | ❌ | Auto-generated | Token signing secret. |
-| `PASSWORD_PEPPER` | ❌ | Auto-generated | Password hashing secret. |
-| `SETTINGS_KEY` | ❌ | Auto-generated | Settings encryption key. |
+| Field                      | Required | Default value                | Description                          |
+|----------------------------|:--------:|------------------------------|--------------------------------------|
+| `ENVIRONMENT`              |    ❌    | `production`                 | Application build mode.              |
+| `HTTP_BIND`                |    ❌    | `0.0.0.0`                    | HTTP listening address on the host.  |
+| `HTTP_PORT`                |    ❌    | `80`                         | Published HTTP port.                 |
+| `POSTGRES_USER`            |    ❌    | `lista`                      | Bundled database user.               |
+| `POSTGRES_DB`              |    ❌    | `lista`                      | Bundled database name.               |
+| `POSTGRES_PASSWORD`        |    ❌    | Auto-generated               | Bundled database password.           |
+| `STORAGE_DRIVER`           |    ❌    | `s3`                         | S3-compatible or local file storage. |
+| `STORAGE_ENDPOINT`         |    ❌    | `http://storage:3900`        | Bundled S3 endpoint.                 |
+| `STORAGE_REGION`           |    ❌    | `garage`                     | S3 region.                           |
+| `STORAGE_ACCESS_KEY`       |    ❌    | Auto-generated               | Bundled S3 access key.               |
+| `STORAGE_SECRET_KEY`       |    ❌    | Auto-generated               | Bundled S3 secret key.               |
+| `STORAGE_FORCE_PATH_STYLE` |    ❌    | `true`                       | Use path-style S3 addressing.        |
+| `STORAGE_DIRECTORY`        |    ❌    | `/data/files`                | Directory for local file storage.    |
+| `STORAGE_BUCKET_ASSETS`    |    ❌    | `assets`                     | System assets bucket.                |
+| `STORAGE_BUCKET_PROFILES`  |    ❌    | `profiles`                   | Profile files bucket.                |
+| `STORAGE_BUCKET_GIFTS`     |    ❌    | `gifts`                      | Gift files bucket.                   |
+| `STORAGE_BUCKET_APP`       |    ❌    | `app`                        | Application files bucket.            |
+| `SITE_HOSTS`               |    ❌    | Setup request origin and `*` | Allowed website hosts.               |
+| `API_ENTRIES`              |    ❌    | `/api`                       | API addresses in priority order.     |
+| `CDN_ENTRIES`              |    ❌    | `/cdn`                       | File delivery addresses.             |
+| `JWT_SECRET`               |    ❌    | Auto-generated               | Token signing secret.                |
+| `PASSWORD_PEPPER`          |    ❌    | Auto-generated               | Password hashing secret.             |
+| `SETTINGS_KEY`             |    ❌    | Auto-generated               | Settings encryption key.             |
 
 These are the main deployment settings. See [`.env.example`](.env.example) for the complete list, including optional ports, backups, performance tuning and logging. Custom database and storage credentials may be necessary when using external services. SMTP and administrator credentials are configured in the browser, not in `.env`.
 

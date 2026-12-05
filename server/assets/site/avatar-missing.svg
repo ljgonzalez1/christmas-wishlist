@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="640" height="640" role="img" aria-labelledby="title desc">
+  <title id="title">Foto perdida</title>
+  <desc id="desc">Silueta de una persona dentro de un marco punteado, con una foto rota: la foto de esta persona ya no está.</desc>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4f6fa"/><stop offset="1" stop-color="#e3e8f0"/></linearGradient>
+    <linearGradient id="person" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a9b8cc"/><stop offset="1" stop-color="#8b9cb4"/></linearGradient>
+    <clipPath id="frame"><circle cx="320" cy="320" r="256"/></clipPath>
+  </defs>
+  <rect width="640" height="640" fill="url(#paper)"/>
+  <g clip-path="url(#frame)" opacity=".55">
+    <circle cx="320" cy="262" r="92" fill="url(#person)"/>
+    <path d="M150 560c0-110 76-176 170-176s170 66 170 176z" fill="url(#person)"/>
+  </g>
+  <circle cx="320" cy="320" r="256" fill="none" stroke="#c3cbd8" stroke-width="10" stroke-dasharray="26 22" stroke-linecap="round"/>
+  <g transform="translate(452 452)">
+    <circle r="78" fill="#fff" stroke="#d6dce6" stroke-width="6"/>
+    <path d="M-40-30h80a8 8 0 0 1 8 8v52a8 8 0 0 1-8 8h-80a8 8 0 0 1-8-8v-52a8 8 0 0 1 8-8z" fill="none" stroke="#8a97ab" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M-38 28l26-28 18 18 14-14 22 24" fill="none" stroke="#8a97ab" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="20" cy="-12" r="7" fill="#8a97ab"/>
+    <path d="M-6-44l12 30-14 16 14 20-8 26" fill="none" stroke="#fff" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M-6-44l12 30-14 16 14 20-8 26" fill="none" stroke="#d96a6a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+</svg>

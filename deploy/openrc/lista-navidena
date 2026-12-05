@@ -1,0 +1,43 @@
+#!/sbin/openrc-run
+# Lista Navideña — the app, ONE Node process (Alpine / OpenRC): /etc/init.d/lista-navidena
+#   rc-update add lista-navidena default && rc-service lista-navidena start
+# supervise-daemon restarts it if it dies and when the health check fails. No resource limits (works in LXC).
+
+LISTA_DIR="${LISTA_DIR:-/opt/lista-navidena}"
+LISTA_ENV="${LISTA_ENV:-/etc/lista-navidena/lista.env}"
+
+name="Lista Navideña"
+description="Lista Navideña app"
+supervisor="supervise-daemon"
+command_user="lista:lista"
+directory="${LISTA_DIR}"
+respawn_delay=2
+respawn_max=0
+respawn_period=60
+healthcheck_delay=120
+healthcheck_timer=30
+
+command="/usr/bin/node"
+command_args="--env-file=${LISTA_ENV} ${LISTA_DIR}/.output/server/index.mjs"
+output_logger="logger -t ${RC_SVCNAME} -p daemon.info"
+error_logger="logger -t ${RC_SVCNAME} -p daemon.err"
+
+depend() {
+	need net
+	after postgresql
+	use logger
+}
+
+start_pre() {
+	[ -r "$LISTA_ENV" ] || { eerror "Missing $LISTA_ENV"; return 1; }
+	checkpath -d -o lista:lista -m 0750 /var/log/lista-navidena
+}
+
+healthcheck() {
+	port="$(sed -n 's/^PORT=//p' "$LISTA_ENV" | tail -n 1)"
+	wget -q -T 5 -O /dev/null "http://127.0.0.1:${port:-3000}/_api/v1/health"
+}
+
+unhealthy() {
+	ewarn "${RC_SVCNAME}: health check failed, restarting"
+}

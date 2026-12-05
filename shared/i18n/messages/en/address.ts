@@ -1,0 +1,53 @@
+/** English texts: address. */
+export const address = {
+  title: 'Delivery address',
+  shared: 'Share my address with the group (so they can send me gifts)',
+  country: 'Country',
+  countries: {
+    CL: 'Chile',
+    ES: 'Spain',
+    MX: 'Mexico',
+    US: 'United States',
+    GB: 'United Kingdom',
+  },
+  CL: {
+    line1: 'Street and number',
+    line2: 'Flat / house / block',
+    district: 'Comuna',
+    city: 'City',
+    region: 'Region',
+    postalCode: 'Postcode',
+  },
+  ES: {
+    line1: 'Address',
+    line2: 'Floor / door',
+    district: 'Neighbourhood',
+    city: 'Town',
+    region: 'Province',
+    postalCode: 'Postcode',
+  },
+  MX: {
+    line1: 'Street and number',
+    line2: 'Interior number',
+    district: 'Colonia',
+    city: 'Municipality',
+    region: 'State',
+    postalCode: 'Postcode',
+  },
+  US: {
+    line1: 'Address',
+    line2: 'Apartment / suite',
+    district: 'Neighbourhood',
+    city: 'City',
+    region: 'State',
+    postalCode: 'ZIP code',
+  },
+  GB: {
+    line1: 'Address line 1',
+    line2: 'Address line 2',
+    district: 'Locality',
+    city: 'Town / city',
+    region: 'County',
+    postalCode: 'Postcode',
+  },
+}

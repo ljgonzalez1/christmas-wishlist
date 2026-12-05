@@ -1,0 +1,37 @@
+# Lista Navideña — the app (pages + API + /cdn photos + /site files), ONE Node process:
+#   /etc/systemd/system/lista-navidena.service
+#   systemctl daemon-reload && systemctl enable --now lista-navidena
+# No CPU/memory/tasks/file limits and no namespace sandboxing on purpose: those fail inside unprivileged LXC
+# containers and some nested/VPS setups (status=226/NAMESPACE, cgroup or AppArmor denials). On a normal VM or
+# bare metal you may add your own with "systemctl edit lista-navidena" (see the commented block below).
+[Unit]
+Description=Lista Navideña
+Documentation=file:///opt/lista-navidena/DEPLOY.md
+After=network-online.target postgresql.service
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=lista
+Group=lista
+WorkingDirectory=/opt/lista-navidena
+# Image work shares Node's thread pool with file reads, DNS and password hashing (default: 4 threads)
+Environment=UV_THREADPOOL_SIZE=16
+EnvironmentFile=/etc/lista-navidena/lista.env
+ExecStart=/usr/bin/node /opt/lista-navidena/.output/server/index.mjs
+Restart=always
+RestartSec=2
+TimeoutStopSec=20
+KillSignal=SIGTERM
+NoNewPrivileges=yes
+UMask=0027
+
+# Optional hardening for VMs / bare metal (NOT for LXC):
+# ProtectSystem=strict
+# ProtectHome=yes
+# PrivateTmp=yes
+# ReadWritePaths=/var/log/lista-navidena /var/lib/lista-navidena (keys, files)
+
+[Install]
+WantedBy=multi-user.target
